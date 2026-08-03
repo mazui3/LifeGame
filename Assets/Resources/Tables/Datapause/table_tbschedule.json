@@ -1,0 +1,242 @@
+[
+  {
+    "id": -1,
+    "name": "NOTHING",
+    "scheduleCategory": 0,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 3,
+    "EventId": [
+      -1
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 0,
+    "name": "TESTING",
+    "scheduleCategory": 0,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 3,
+    "EventId": [
+      0
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 1,
+    "name": "Work",
+    "scheduleCategory": 3,
+    "preCondition": [
+      99
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      2
+    ],
+    "timeCost": 2,
+    "EventId": [
+      -1
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 2,
+    "name": "School",
+    "scheduleCategory": 3,
+    "preCondition": [
+      99
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      2
+    ],
+    "timeCost": 2,
+    "EventId": [
+      -1
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 3,
+    "name": "Gym",
+    "scheduleCategory": 3,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      3
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 4,
+    "name": "Grocery",
+    "scheduleCategory": 3,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      4
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 5,
+    "name": "Cleaning",
+    "scheduleCategory": 3,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      5
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 6,
+    "name": "CityWalk",
+    "scheduleCategory": 4,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      6
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 7,
+    "name": "NightSchool",
+    "scheduleCategory": 6,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      7
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 8,
+    "name": "Fishing",
+    "scheduleCategory": 4,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      1
+    ],
+    "timeCost": 1,
+    "EventId": [
+      8
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 9,
+    "name": "Rockclimbing",
+    "scheduleCategory": 5,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      1
+    ],
+    "timeCost": 1,
+    "EventId": [
+      9
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  },
+  {
+    "id": 10,
+    "name": "Yoga",
+    "scheduleCategory": 5,
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      10
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": ""
+  }
+]

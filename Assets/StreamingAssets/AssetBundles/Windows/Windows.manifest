@@ -1,0 +1,37 @@
+ManifestFileVersion: 0
+CRC: 1263580856
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: uiskillmappanel_prefab
+      Dependencies: {}
+    Info_1:
+      Name: uinewcharacterpanel_prefab
+      Dependencies: {}
+    Info_2:
+      Name: uistartpanel_prefab
+      Dependencies: {}
+    Info_3:
+      Name: uicalendarpanel_prefab
+      Dependencies: {}
+    Info_4:
+      Name: uiendpanel_prefab
+      Dependencies: {}
+    Info_5:
+      Name: uibasicpanel_prefab
+      Dependencies: {}
+    Info_6:
+      Name: uihomepanel_prefab
+      Dependencies: {}
+    Info_7:
+      Name: uiloadingpanel_prefab
+      Dependencies: {}
+    Info_8:
+      Name: uieventanimpanel_prefab
+      Dependencies: {}
+    Info_9:
+      Name: uimsgpanel_prefab
+      Dependencies: {}
+    Info_10:
+      Name: uigoalpanel_prefab
+      Dependencies: {}

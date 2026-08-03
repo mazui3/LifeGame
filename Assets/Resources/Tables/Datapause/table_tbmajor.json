@@ -1,0 +1,65 @@
+[
+  {
+    "id": 0,
+    "name": "STEM",
+    "baseSalary": 80000,
+    "dailySalary": 308,
+    "tuitionDebt": 200000
+  },
+  {
+    "id": 1,
+    "name": "Business",
+    "baseSalary": 67000,
+    "dailySalary": 258,
+    "tuitionDebt": 200000
+  },
+  {
+    "id": 2,
+    "name": "Health Sciences",
+    "baseSalary": 56000,
+    "dailySalary": 215,
+    "tuitionDebt": 200000
+  },
+  {
+    "id": 3,
+    "name": "Social Sciences",
+    "baseSalary": 47000,
+    "dailySalary": 181,
+    "tuitionDebt": 200000
+  },
+  {
+    "id": 4,
+    "name": "Humanities",
+    "baseSalary": 44000,
+    "dailySalary": 169,
+    "tuitionDebt": 200000
+  },
+  {
+    "id": 5,
+    "name": "Communications & Media",
+    "baseSalary": 47000,
+    "dailySalary": 181,
+    "tuitionDebt": 200000
+  },
+  {
+    "id": 6,
+    "name": "Fine & Performing Arts",
+    "baseSalary": 44000,
+    "dailySalary": 169,
+    "tuitionDebt": 200000
+  },
+  {
+    "id": 7,
+    "name": "Education",
+    "baseSalary": 44000,
+    "dailySalary": 169,
+    "tuitionDebt": 200000
+  },
+  {
+    "id": 8,
+    "name": "Pre-Law",
+    "baseSalary": 49000,
+    "dailySalary": 188,
+    "tuitionDebt": 200000
+  }
+]

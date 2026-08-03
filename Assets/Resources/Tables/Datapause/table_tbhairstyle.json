@@ -1,0 +1,17 @@
+[
+  {
+    "id": 0,
+    "name": "Hairstyle1",
+    "asset": "Sprites/Hairstyle1"
+  },
+  {
+    "id": 1,
+    "name": "Hairstyle2",
+    "asset": "Sprites/Hairstyle2"
+  },
+  {
+    "id": 2,
+    "name": "Hairstyle3",
+    "asset": "Sprites/Hairstyle3"
+  }
+]

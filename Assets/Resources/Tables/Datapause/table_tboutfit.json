@@ -1,0 +1,17 @@
+[
+  {
+    "id": 0,
+    "name": "Outift1",
+    "asset": "Sprites/Outfit1"
+  },
+  {
+    "id": 1,
+    "name": "Outift2",
+    "asset": "Sprites/Outfit2"
+  },
+  {
+    "id": 2,
+    "name": "Outift3",
+    "asset": "Sprites/Outfit3"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 0,
+    "name": "TestingPlaceHolder",
+    "descInfo": "TestingPlaceHolder",
+    "visibility": 3,
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": []
+  },
+  {
+    "id": 1,
+    "name": "Cash",
+    "descInfo": "Cash Desc",
+    "visibility": 1,
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": []
+  },
+  {
+    "id": 2,
+    "name": "Health",
+    "descInfo": "Health Desc",
+    "visibility": 1,
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": []
+  },
+  {
+    "id": 3,
+    "name": "Calorie",
+    "descInfo": "Calorie Desc",
+    "visibility": 1,
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": []
+  },
+  {
+    "id": 4,
+    "name": "Fatigue",
+    "descInfo": "Fatigue Desc",
+    "visibility": 1,
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": []
+  },
+  {
+    "id": 5,
+    "name": "Relationship with",
+    "descInfo": "Relationship Desc",
+    "visibility": 3,
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": []
+  },
+  {
+    "id": 6,
+    "name": "Knowledge in",
+    "descInfo": "Knowledge Desc",
+    "visibility": 2,
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": []
+  }
+]

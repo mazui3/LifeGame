@@ -1,0 +1,57 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using QFramework;
+
+public class PlayerModel : AbstractModel
+{
+    public BindableProperty<long> Today { get; } = new BindableProperty<long>(1735660800);
+    public BindableProperty<cfg.Data.WeatherConfig> TodaysWeatherData { get; } = new BindableProperty<cfg.Data.WeatherConfig>();
+
+    // 玩家当前选中的游戏胜利Goal，月结算的胜负判定按它来
+    public const string SelectedGoalKey = "PlayerModel_SelectedGoalId";
+    public const int DefaultGoalId = 1; // 开局默认Goal：liveTill50
+    public BindableProperty<int> SelectedGoalId { get; } = new BindableProperty<int>(DefaultGoalId);
+
+    public void SelectGoal(int goalId)
+    {
+        SelectedGoalId.Value = goalId;
+        ES3.Save(SelectedGoalKey, goalId); // 选择即存档
+    }
+
+    // ---- 角色创建信息（UINewCharacterPanel的创角流程写入）----
+    public const string NameKey = "Character_Name";
+    public const string HairstyleKey = "Character_Hairstyle";
+    public const string OutfitKey = "Character_Outfit";
+    // Major/LifeGoal存的是TbMajor/TbLifeGoal的id，显示名去表里查
+    public const string MajorKey = "Character_MajorId";
+    public const string LifeGoalKey = "Character_LifeGoalId";
+
+    public BindableProperty<string> CharacterName { get; } = new BindableProperty<string>("");
+    public BindableProperty<int> HairstyleId { get; } = new BindableProperty<int>();
+    public BindableProperty<int> OutfitId { get; } = new BindableProperty<int>();
+    public BindableProperty<int> MajorId { get; } = new BindableProperty<int>();
+    public BindableProperty<int> LifeGoalId { get; } = new BindableProperty<int>();
+
+    // 是否已创建过角色（有名字即视为创建过），首次进游戏时决定去创角面板还是HomePanel
+    public bool HasCharacter => !string.IsNullOrEmpty(CharacterName.Value);
+
+    public void SetCharacterName(string value) { CharacterName.Value = value; ES3.Save(NameKey, value); }
+    public void SetHairstyle(int id) { HairstyleId.Value = id; ES3.Save(HairstyleKey, id); }
+    public void SetOutfit(int id) { OutfitId.Value = id; ES3.Save(OutfitKey, id); }
+    public void SetMajor(int id) { MajorId.Value = id; ES3.Save(MajorKey, id); }
+    public void SetLifeGoal(int id) { LifeGoalId.Value = id; ES3.Save(LifeGoalKey, id); }
+
+    protected override void OnInit()
+    {
+        SelectedGoalId.Value = ES3.Load(SelectedGoalKey, DefaultGoalId);
+
+        // 用命名参数消歧义：T为string时，ES3.Load<T>(key, T defaultValue)会和
+        // ES3.Load<T>(key, string filePath)撞重载，不写defaultValue:会被当成文件名
+        CharacterName.Value = ES3.Load<string>(NameKey, defaultValue: "");
+        HairstyleId.Value = ES3.Load(HairstyleKey, 0);
+        OutfitId.Value = ES3.Load(OutfitKey, 0);
+        MajorId.Value = ES3.Load(MajorKey, 0);
+        LifeGoalId.Value = ES3.Load(LifeGoalKey, 0);
+    }
+}

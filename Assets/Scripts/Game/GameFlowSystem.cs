@@ -1,0 +1,60 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using cfg.Enum;
+using QFramework;
+using Unity.VisualScripting;
+using UnityEngine;
+
+public enum GameResult
+{
+    None,     // 游戏继续
+    Victory,
+    End
+}
+
+public class GameFlowSystem : AbstractSystem, IController
+{ 
+    public IArchitecture GetArchitecture() => Global.Interface;
+    protected override void OnInit()
+    {
+        // LiveTill：玩家年龄是否达到param指定的岁数，如param="50"即"活到50岁"
+        // 年龄 = 当前游戏年份 - 出生年(2000)。游戏进程类的条件归本System认领
+        this.GetSystem<ConditionSystem>().RegisterChecker(GameCondition.LiveTill, param =>
+        {
+            long todayUnixSeconds = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
+                ? ES3.Load<long>(LoadingSystem.PlayerTodayDateKey)
+                : LoadingSystem.DefaultStartDate;
+            int age = GameDate.ToDate(todayUnixSeconds).Year - LoadingSystem.PlayerBirthYear;
+            return age >= int.Parse(param);
+        });
+    }
+
+    public void Start()
+    {
+        //游戏Flow开始的地方
+        
+        //创建角色 -> 初始化学业背景 -> 初始化schedule判定 -> 进入daily gameplay
+        
+        //每月daily gameplay后结算game result
+    }
+    
+    // 月结算存档后被调用：按玩家当前选中的Goal的winCondition判定是否获胜
+    // 失败(Defeat/End)类的结束条件还没设计，暂时只有"赢/继续"两种结果
+    public GameResult CheckGameResult()
+    {
+        int goalId = this.GetModel<PlayerModel>().SelectedGoalId.Value;
+        var goalCfg = TableManager.Instance.Tables.TbGoal.GetOrDefault(goalId);
+        if (goalCfg == null)
+        {
+            Debug.LogWarning($"[CheckGameResult] 选中的Goal {goalId} 在TbGoal中不存在，跳过判定");
+            return GameResult.None;
+        }
+
+        bool win = this.GetSystem<ConditionSystem>()
+            .CheckAll(goalCfg.WinCondition, goalCfg.WinConditionParam, $"Goal {goalCfg.Id}({goalCfg.Name}) win");
+
+        return win ? GameResult.Victory : GameResult.None;
+    }
+    
+}
