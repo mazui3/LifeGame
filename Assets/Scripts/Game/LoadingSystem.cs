@@ -308,6 +308,10 @@ public class LoadingSystem : AbstractSystem, IController
                 Debug.LogWarning($"[ProcessDate] 未在 Weather 表中找到日期 {todayDate} 对应的数据");
             }
 
+            // 当月的预设日程（工作日上班等）在这里补齐，幂等，重进游戏不会重复填
+            var today = GameDate.ToDate(todayDate);
+            mOwner.GetSystem<ScheduleSystem>().EnsureDefaultSchedules(today.Year, today.Month);
+
             mFSM.ChangeState(LoadingSteps.LoadAsset);
         }
     }

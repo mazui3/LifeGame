@@ -67,9 +67,143 @@ public class ScheduleSystem : AbstractSystem
         return false;
     }
 
+    // 一天3个时段(早/午/晚)
+    public const int MaxTimePerDay = 3;
+
+    public int GetUsedTime(int year, int month, int day)
+    {
+        int used = 0;
+        foreach (var instance in this.GetModel<ScheduleModel>().GetSchedulesOn(year, month, day))
+        {
+            var cfg = TableManager.Instance.Tables.TbSchedule.GetOrDefault(instance.ScheduleConfigId);
+            if (cfg != null) used += cfg.TimeCost;
+        }
+        return used;
+    }
+
+    // 时间条件和时段容量都通过才真正写入。玩家拖拽和预设日程填充共用这一套规则
+    // context只用于日志，便于区分是谁在放
+    public bool TryPlaceSchedule(ScheduleConfig cfg, int year, int month, int day, string context)
+    {
+        if (!MatchesTimeCondition(cfg, year, month, day))
+        {
+            Debug.Log($"{context}: {cfg.Name} 的时间条件({string.Join("/", cfg.TimeCondition)})与 {year}-{month}-{day} 不匹配");
+            return false;
+        }
+
+        int used = GetUsedTime(year, month, day);
+        if (used + cfg.TimeCost > MaxTimePerDay)
+        {
+            Debug.Log($"{context}: {year}-{month}-{day} 时段不足，已占用{used}，{cfg.Name}需要{cfg.TimeCost}");
+            return false;
+        }
+
+        this.GetModel<ScheduleModel>().AddSchedule(year, month, day, cfg.Id);
+        return true;
+    }
+
+    // 按玩家当前状态(可同时有多个)把TbStatus里配的预设日程填进指定月份
+    // 幂等：靠ScheduleModel记录已填月份，重进游戏/反复调用都不会重复填
+    public void EnsureDefaultSchedules(int year, int month)
+    {
+        var scheduleModel = this.GetModel<ScheduleModel>();
+        if (scheduleModel.HasFilledDefaults(year, month)) return;
+
+        var tables = TableManager.Instance.Tables;
+        foreach (var statusId in this.GetModel<PlayerModel>().Statuses)
+        {
+            var statusCfg = tables.TbStatus.GetOrDefault((PlayerStatus)statusId);
+            if (statusCfg == null)
+            {
+                Debug.LogWarning($"[预设日程] TbStatus里找不到状态 {statusId}");
+                continue;
+            }
+
+            foreach (var pre in statusCfg.DefaultSchedules)
+            {
+                var scheduleCfg = tables.TbSchedule.GetOrDefault(pre.ScheduleId);
+                if (scheduleCfg == null)
+                {
+                    Debug.LogError($"[预设日程] 状态{statusCfg.Id}引用了不存在的Schedule: {pre.ScheduleId}");
+                    continue;
+                }
+
+                foreach (int day in ResolveTargetDays(pre, year, month, statusCfg.Id))
+                {
+                    TryPlaceSchedule(scheduleCfg, year, month, day, $"预设日程({statusCfg.Id})");
+                }
+            }
+        }
+
+        scheduleModel.MarkDefaultsFilled(year, month);
+    }
+
+    // 解析一条预设日程在该月落在哪几天。weekly/monthly/yearly三选一（空列表或全哨兵=没填）
+    // daily(早中晚)描述的是"一天中的哪一格"，和这三者是正交维度，目前不参与选日子
+    private List<int> ResolveTargetDays(PrePlannedSchedule pre, int year, int month, PlayerStatus status)
+    {
+        var days = new List<int>();
+        int daysInMonth = DateTime.DaysInMonth(year, month);
+
+        bool hasWeekly = pre.Weekly != null && pre.Weekly.Count > 0;
+        bool hasMonthly = pre.Monthly != null && pre.Monthly.Count > 0;
+        bool hasYearly = pre.Yearly != null && pre.Yearly.Count > 0;
+
+        int ruleCount = (hasWeekly ? 1 : 0) + (hasMonthly ? 1 : 0) + (hasYearly ? 1 : 0);
+        if (ruleCount == 0)
+        {
+            Debug.LogError($"[预设日程] 状态{status}的Schedule {pre.ScheduleId} 没填任何重复规则(weekly/monthly/yearly)，已跳过");
+            return days;
+        }
+        if (ruleCount > 1)
+        {
+            Debug.LogError($"[预设日程] 状态{status}的Schedule {pre.ScheduleId} 同时填了多个重复规则，三者只能填一个，已跳过");
+            return days;
+        }
+
+        if (hasWeekly)
+        {
+            for (int day = 1; day <= daysInMonth; day++)
+            {
+                // cfg.Enum.DayofWeek与System.DayOfWeek的取值一致(周日=0)
+                var dayOfWeek = (DayofWeek)(int)new DateTime(year, month, day).DayOfWeek;
+                if (pre.Weekly.Contains(dayOfWeek)) days.Add(day);
+            }
+        }
+        else if (hasMonthly)
+        {
+            foreach (int day in pre.Monthly)
+            {
+                if (day < 1 || day > daysInMonth)
+                {
+                    Debug.LogWarning($"[预设日程] {year}-{month}没有{day}号，Schedule {pre.ScheduleId} 本月跳过");
+                    continue;
+                }
+                days.Add(day);
+            }
+        }
+        else // yearly: MMDD，如315=3月15日
+        {
+            foreach (int mmdd in pre.Yearly)
+            {
+                if (mmdd / 100 != month) continue; // 不是本月的忽略
+
+                int day = mmdd % 100;
+                if (day < 1 || day > daysInMonth)
+                {
+                    Debug.LogWarning($"[预设日程] yearly配置{mmdd}在{year}-{month}不是有效日期，已跳过");
+                    continue;
+                }
+                days.Add(day);
+            }
+        }
+
+        return days;
+    }
+
     // 本月结算：按周统计Calendar上安排的Schedule。一条Schedule可关联多个Event(EventId与TriggerRate按下标对应)，
     // 每个Event先按TriggerRate roll是否触发，触发后再按Event自身的SuccessRate roll成功/失败
-    // 统计结果整理成MonthSettleReport返回（同时在Console打印），由调用方决定怎么展示
+    // 注意：这里只产出结果报告，不改任何数值——数值由播放报告的一方逐条应用
     public MonthSettleReport SettleMonth(int year, int month)
     {
         var scheduleModel = this.GetModel<ScheduleModel>();
@@ -120,8 +254,9 @@ public class ScheduleSystem : AbstractSystem
                     if (UnityEngine.Random.value > scheduleCfg.TriggerRate[j]) continue; // 未触发
                     result.Triggered++;
 
-                    // 触发后的结算(cost/成败roll/earn/damage)统一走GameEventSystem，与其他Event来源共用
-                    if (gameEventSystem.ResolveEvent(eventCfg))
+                    // 这里只掷骰子，数值不动。cost/earn/damage由UIEventAnimPanel播到哪一条就应用哪一条
+                    // （见GameEventSystem.ApplyEventOutcome），这样玩家能看着数字一周周变化
+                    if (gameEventSystem.RollEventSuccess(eventCfg))
                     {
                         result.Succeeded++;
                     }
@@ -187,10 +322,46 @@ public class SettleMonthCommand : AbstractCommand
         var today = GameDate.ToDate(todayUnixSeconds); // 归一后取年月，容忍存档里带时区偏移的旧值
 
         var scheduleSystem = this.GetSystem<ScheduleSystem>();
+        // 只掷骰子出结果，数值一分不动
         var report = scheduleSystem.SettleMonth(today.Year, today.Month);
 
-        // 结算完把日期推进到下个月1号并存档（存的是归一后的DayKey）
-        var nextMonth = new DateTime(today.Year, today.Month, 1).AddMonths(1);
+        // 有结算内容就交给过场面板：它每播一条就应用那一条的数值，播完回调收尾
+        // 没有内容则直接收尾
+        if (report.Weeks.Count > 0)
+        {
+            UIKit.OpenPanelAsync<QFramework.Example.UIEventAnimPanel>(
+                    uiData: new QFramework.Example.UIEventAnimPanelData
+                    {
+                        Report = report,
+                        // 不捕获Command自己，避免它被回收后回调仍持有引用
+                        OnFinished = () => Global.Interface.SendCommand(
+                            new FinishMonthSettlementCommand(today.Year, today.Month))
+                    })
+                .ToAction().StartCurrentScene();
+        }
+        else
+        {
+            this.SendCommand(new FinishMonthSettlementCommand(today.Year, today.Month));
+        }
+    }
+}
+
+// 月结算的收尾：等过场播完、数值都应用完了才做——推进日期、清日历、落盘、判胜负
+public class FinishMonthSettlementCommand : AbstractCommand
+{
+    private readonly int _settledYear, _settledMonth;
+
+    public FinishMonthSettlementCommand(int settledYear, int settledMonth)
+    {
+        _settledYear = settledYear; _settledMonth = settledMonth;
+    }
+
+    protected override void OnExecute()
+    {
+        var scheduleSystem = this.GetSystem<ScheduleSystem>();
+
+        // 日期推进到下个月1号并存档（存的是归一后的DayKey）
+        var nextMonth = new DateTime(_settledYear, _settledMonth, 1).AddMonths(1);
         long nextMonthUnix = GameDate.ToUnix(nextMonth.Year, nextMonth.Month, 1);
         ES3.Save(LoadingSystem.PlayerTodayDateKey, nextMonthUnix);
 
@@ -200,8 +371,11 @@ public class SettleMonthCommand : AbstractCommand
         if (weather != null) playerModel.TodaysWeatherData.Value = weather;
         else Debug.LogWarning($"[SettleMonth] Weather表中没有 {nextMonth.Year}-{nextMonth.Month}-1 的数据");
 
-        // 清掉已结算月份的所有Schedule并存档（过场面板播放用的是report快照，不受影响）
-        this.GetModel<ScheduleModel>().ClearMonth(today.Year, today.Month);
+        // 清掉已结算月份的所有Schedule并存档
+        this.GetModel<ScheduleModel>().ClearMonth(_settledYear, _settledMonth);
+
+        // 新的一个月：把当前状态的预设日程(如工作日上班)先填上
+        scheduleSystem.EnsureDefaultSchedules(nextMonth.Year, nextMonth.Month);
 
         // 把各系统数值落盘（日期与日历数据在上面已各自存过）
         this.GetModel<MoneyModel>().Save();
@@ -210,20 +384,10 @@ public class SettleMonthCommand : AbstractCommand
         this.GetModel<KnowledgeModel>().Save();
 
         // 先存储再判定：判定只读不改数据，放在存档后能保证"判定看到的"与"存档里的"完全一致
-        // 胜负条件还没定，CheckGameResult目前恒返回None，占位而已
         var gameResult = this.GetSystem<GameFlowSystem>().CheckGameResult();
         if (gameResult != GameResult.None)
         {
             Debug.Log($"[SettleMonth] 达成游戏结束条件: {gameResult}。TODO: 走ending流程（打开UIEndPanel、锁操作等），当前先照常继续");
-            // return; // ending流程做好后，在这里决定是否中断后续的过场播放
-        }
-
-        // 有结算内容才播过场动画；面板播完所有周会自己关闭
-        if (report.Weeks.Count > 0)
-        {
-            UIKit.OpenPanelAsync<QFramework.Example.UIEventAnimPanel>(
-                    uiData: new QFramework.Example.UIEventAnimPanelData { Report = report })
-                .ToAction().StartCurrentScene();
         }
     }
 }
@@ -253,30 +417,8 @@ public class AddScheduleToCalendarCommand : AbstractCommand
             return;
         }
 
-        // 时间条件不匹配（比如只能Weekdays的Schedule拖到了周末/假日）直接拒绝
-        if (!scheduleSystem.MatchesTimeCondition(cfg, _year, _month, _day))
-        {
-            Debug.Log($"{cfg.Name} 的时间条件({string.Join("/", cfg.TimeCondition)})与 {_year}-{_month}-{_day} 不匹配");
-            return;
-        }
-
-        var scheduleModel = this.GetModel<ScheduleModel>();
-
-        // 一天最多3个time(早/午/晚)：当天已占用的TimeCost加上本次的超过上限就拒绝
-        const int maxTimePerDay = 3;
-        int usedTime = 0;
-        foreach (var instance in scheduleModel.GetSchedulesOn(_year, _month, _day))
-        {
-            var existingCfg = TableManager.Instance.Tables.TbSchedule.Get(instance.ScheduleConfigId);
-            if (existingCfg != null) usedTime += existingCfg.TimeCost;
-        }
-        if (usedTime + cfg.TimeCost > maxTimePerDay)
-        {
-            Debug.Log($"{_year}-{_month}-{_day} 时段不足: 已占用{usedTime}, {cfg.Name}需要{cfg.TimeCost}");
-            // this.SendEvent(new ScheduleAddFailedEvent(_scheduleConfigId)); // UI层订阅这个event弹Toast
-            return;
-        }
-
-        scheduleModel.AddSchedule(_year, _month, _day, _scheduleConfigId);
+        // 时间条件 + 时段容量的校验和写入都在TryPlaceSchedule里，与预设日程填充共用
+        // this.SendEvent(new ScheduleAddFailedEvent(_scheduleConfigId)); // 失败时UI层想弹Toast可在这里发事件
+        scheduleSystem.TryPlaceSchedule(cfg, _year, _month, _day, "玩家安排");
     }
 }

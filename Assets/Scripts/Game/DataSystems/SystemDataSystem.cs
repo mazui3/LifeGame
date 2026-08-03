@@ -32,9 +32,27 @@ public class SystemDataSystem : AbstractSystem
         _getters[type] = getter;
     }
 
+    // 数值本身就是BindableProperty的（Cash/Health等标量），注册属性而不是取值函数，
+    // UI就能订阅变化实时刷新。算出来的数值(如总资产)注册不了属性，仍用上面的getter
+    private Dictionary<SystemDataType, IReadonlyBindableProperty<int>> _properties
+        = new Dictionary<SystemDataType, IReadonlyBindableProperty<int>>();
+
+    public void RegisterSystemDataProperty(SystemDataType type, IReadonlyBindableProperty<int> property)
+    {
+        _properties[type] = property;
+    }
+
+    // 没有可订阅属性时返回null，调用方自行降级为"只在打开时取一次值"
+    public IReadonlyBindableProperty<int> GetSystemDataProperty(SystemDataType type)
+    {
+        return _properties.TryGetValue(type, out var property) ? property : null;
+    }
+
     public int GetSystemDataValue(SystemDataType type)
     {
+        if (_properties.TryGetValue(type, out var property)) return property.Value;
         if (_getters.TryGetValue(type, out var getter)) return getter();
+
         Debug.LogError($"没有注册SystemDataType读取器: {type}");
         return 0;
     }
@@ -44,6 +62,31 @@ public class SystemDataSystem : AbstractSystem
     public bool IsSystemDataUnlocked(SystemDataType type)
     {
         return false;
+    }
+
+    // BuiltInVariable -> 取值器。配表里填不死的数值(如随专业变化的日薪)靠它在运行时算出来
+    private Dictionary<BuiltInVariable, Func<int>> _variables
+        = new Dictionary<BuiltInVariable, Func<int>>();
+
+    public void RegisterVariable(BuiltInVariable variable, Func<int> getter)
+    {
+        _variables[variable] = getter;
+    }
+
+    public int GetVariableValue(BuiltInVariable variable)
+    {
+        if (variable == BuiltInVariable.None) return 0;
+        if (_variables.TryGetValue(variable, out var getter)) return getter();
+
+        Debug.LogError($"没有注册BuiltInVariable取值器: {variable}");
+        return 0;
+    }
+
+    // 一条DataEffect的最终数值：变量值 + amount
+    // amount在有变量时当偏移量用（填0=就用变量本身，填100=变量再加100）
+    public int ResolveAmount(DataEffect effect)
+    {
+        return GetVariableValue(effect.Variable) + effect.Amount;
     }
 
     // 按配表的DataEffect列表调整各系统数值。context用于报错时定位是哪个Event的哪组配置
@@ -60,7 +103,7 @@ public class SystemDataSystem : AbstractSystem
                 Debug.LogError($"{context}: 没有注册SystemDataType处理器: {effect.Type}");
                 continue;
             }
-            handler(effect.Target, effect.Amount);
+            handler(effect.Target, ResolveAmount(effect));
         }
     }
 }

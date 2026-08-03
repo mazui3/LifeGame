@@ -13,6 +13,7 @@ namespace cfg.Enum
 { 
     public enum DayofWeek
     {
+        NA = -1,
         Sunday = 0,
         Monday = 1,
         Tuesday = 2,

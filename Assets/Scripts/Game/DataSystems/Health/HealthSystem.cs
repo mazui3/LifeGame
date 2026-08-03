@@ -26,12 +26,10 @@ public class HealthSystem : DataSystems
         systemDataSystem.RegisterSystemDataHandler(SystemDataType.Calorie,
             (_, delta) => this.GetModel<HealthModel>().Calorie.Value += delta);
 
-        systemDataSystem.RegisterSystemDataGetter(SystemDataType.Health,
-            () => this.GetModel<HealthModel>().HealthValue.Value);
-        systemDataSystem.RegisterSystemDataGetter(SystemDataType.Fatigue,
-            () => this.GetModel<HealthModel>().Fatigue.Value);
-        systemDataSystem.RegisterSystemDataGetter(SystemDataType.Calorie,
-            () => this.GetModel<HealthModel>().Calorie.Value);
+        var healthModel = this.GetModel<HealthModel>();
+        systemDataSystem.RegisterSystemDataProperty(SystemDataType.Health, healthModel.HealthValue);
+        systemDataSystem.RegisterSystemDataProperty(SystemDataType.Fatigue, healthModel.Fatigue);
+        systemDataSystem.RegisterSystemDataProperty(SystemDataType.Calorie, healthModel.Calorie);
     }
 
     //Schedule Condition functions

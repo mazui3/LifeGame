@@ -11,6 +11,12 @@ namespace QFramework.Example
 		public void Bind(SystemDataConfig config, int value)
 		{
 			Name.text = config.Name;
+			SetValue(value);
+		}
+
+		// 数值变化时只刷数字，不动名字
+		public void SetValue(int value)
+		{
 			Number.text = value.ToString();
 		}
 	}

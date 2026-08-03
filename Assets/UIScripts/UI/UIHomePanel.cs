@@ -19,8 +19,8 @@ namespace QFramework.Example
 			mData = uiData as UIHomePanelData ?? new UIHomePanelData();
 
 			// 三个按钮都只是在 Home 之上再开一个面板，不会关掉 HomePanel
-			ViewMissions.onClick.RemoveAllListeners();
-			ViewMissions.onClick.AddListener(() =>
+			ViewGoals.onClick.RemoveAllListeners();
+			ViewGoals.onClick.AddListener(() =>
 			{
 				UIKit.OpenPanelAsync<UIGoalPanel>().ToAction().Start(this);
 			});

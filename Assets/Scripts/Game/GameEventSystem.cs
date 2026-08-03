@@ -9,23 +9,44 @@ public class GameEventSystem : AbstractSystem
 {
     protected override void OnInit() { }
 
-    // 返回该Event是否成功。数值变化通过SystemDataSystem立即生效
-    // 成功的定义：先通过SuccessCondition（不满足直接失败，不roll），再过SuccessRate的概率roll
+    // 立即结算一个Event：roll成败并马上应用数值。地图探索等"即时反馈"的场景用这个
     public bool ResolveEvent(EventConfig eventCfg)
     {
+        bool success = RollEventSuccess(eventCfg);
+        ApplyEventOutcome(eventCfg, triggered: 1, succeeded: success ? 1 : 0);
+        return success;
+    }
+
+    // 只掷骰子，不改任何数值。月结算先用它把整月结果算出来，
+    // 数值留给UIEventAnimPanel边播边应用，玩家才能看到钱一周周涨上去
+    // 成功的定义：先通过SuccessCondition（不满足直接失败，不roll），再过SuccessRate的概率roll
+    public bool RollEventSuccess(EventConfig eventCfg)
+    {
+        return this.GetSystem<ConditionSystem>()
+                   .CheckAll(eventCfg.SuccessCondition, eventCfg.SuccessConditionParam,
+                       $"Event {eventCfg.Id}({eventCfg.Name}) success-condition")
+               && Random.value <= eventCfg.SuccessRate;
+    }
+
+    // 按次数应用结算结果：触发几次付几份cost，成功几次付几份earn，其余次数付damage
+    public void ApplyEventOutcome(EventConfig eventCfg, int triggered, int succeeded)
+    {
+        if (triggered <= 0) return;
+
         var systemData = this.GetSystem<SystemDataSystem>();
         string context = $"Event {eventCfg.Id}({eventCfg.Name})";
 
-        systemData.ApplySystemData(eventCfg.Cost, $"{context} cost");
-
-        bool success = this.GetSystem<ConditionSystem>()
-                           .CheckAll(eventCfg.SuccessCondition, eventCfg.SuccessConditionParam, $"{context} success-condition")
-                       && Random.value <= eventCfg.SuccessRate;
-
-        systemData.ApplySystemData(
-            success ? eventCfg.Earn : eventCfg.Damage,
-            success ? $"{context} earn" : $"{context} damage");
-
-        return success;
+        for (int i = 0; i < triggered; i++)
+        {
+            systemData.ApplySystemData(eventCfg.Cost, $"{context} cost");
+        }
+        for (int i = 0; i < succeeded; i++)
+        {
+            systemData.ApplySystemData(eventCfg.Earn, $"{context} earn");
+        }
+        for (int i = 0; i < triggered - succeeded; i++)
+        {
+            systemData.ApplySystemData(eventCfg.Damage, $"{context} damage");
+        }
     }
 }

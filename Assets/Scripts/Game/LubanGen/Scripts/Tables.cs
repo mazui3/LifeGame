@@ -23,6 +23,7 @@ public partial class Tables
     public Table.TbLifeGoal TbLifeGoal {get; }
     public Table.TbOutfit TbOutfit {get; }
     public Table.TbHairstyle TbHairstyle {get; }
+    public Table.TbStatus TbStatus {get; }
     public demo.Tbitem Tbitem {get; }
 
     public Tables(System.Func<string, JSONNode> loader)
@@ -36,6 +37,7 @@ public partial class Tables
         TbLifeGoal = new Table.TbLifeGoal(loader("table_tblifegoal"));
         TbOutfit = new Table.TbOutfit(loader("table_tboutfit"));
         TbHairstyle = new Table.TbHairstyle(loader("table_tbhairstyle"));
+        TbStatus = new Table.TbStatus(loader("table_tbstatus"));
         Tbitem = new demo.Tbitem(loader("demo_tbitem"));
         ResolveRef();
     }
@@ -51,6 +53,7 @@ public partial class Tables
         TbLifeGoal.ResolveRef(this);
         TbOutfit.ResolveRef(this);
         TbHairstyle.ResolveRef(this);
+        TbStatus.ResolveRef(this);
         Tbitem.ResolveRef(this);
     }
 }

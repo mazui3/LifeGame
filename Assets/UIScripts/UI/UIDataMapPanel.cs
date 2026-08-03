@@ -14,9 +14,7 @@ namespace QFramework.Example
 	{
 		public IArchitecture GetArchitecture() => Global.Interface;
 
-		// PinData还没走QF bind，先用SerializeField在Inspector里连（挂在PinData物体上的PinSystemDataGridView）
-		[SerializeField] private PinSystemDataGridView pinGrid;
-
+		// PinData是自给自足的组件：自己读收藏、自己刷新，本面板不用管它
 		protected override void OnInit(IUIData uiData = null)
 		{
 			mData = uiData as UIDataMapPanelData ?? new UIDataMapPanelData();
@@ -35,7 +33,6 @@ namespace QFramework.Example
 		{
 			DataInfoText.text = ""; // 还没点任何条目时不显示说明
 			RenderDataList();
-			RenderPinList();
 		}
 
 		private void HandleFavouriteClicked(SystemDataConfig config)
@@ -48,9 +45,8 @@ namespace QFramework.Example
 				return;
 			}
 
-			// 收藏态变了：主列表刷星星颜色，Pin列表刷条目
+			// 主列表刷星星颜色；Pin列表由它自己订阅OnFavouritesChanged刷新
 			RenderDataList();
-			RenderPinList();
 		}
 
 		// AlwaysVisible直接显示；NeedUnlock只显示已解锁的；Hidden永不显示
@@ -78,28 +74,6 @@ namespace QFramework.Example
 			}
 
 			DataGrid.Render(entries);
-		}
-
-		// 按收藏顺序渲染Pin小列表；没有收藏时自然渲染为空
-		private void RenderPinList()
-		{
-			var systemDataSystem = this.GetSystem<SystemDataSystem>();
-			var tables = TableManager.Instance.Tables;
-
-			var entries = new List<PinSystemDataGridView.Entry>();
-			foreach (var typeId in this.GetModel<SystemDataModel>().Favourites)
-			{
-				var config = tables.TbSystemData.GetOrDefault((SystemDataType)typeId);
-				if (config == null) continue;
-
-				entries.Add(new PinSystemDataGridView.Entry
-				{
-					Config = config,
-					Value = systemDataSystem.GetSystemDataValue((SystemDataType)typeId)
-				});
-			}
-
-			pinGrid.Render(entries);
 		}
 
 		protected override void OnShow()

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using cfg.Enum;
 using UnityEngine;
 using QFramework;
 
@@ -42,9 +43,47 @@ public class PlayerModel : AbstractModel
     public void SetMajor(int id) { MajorId.Value = id; ES3.Save(MajorKey, id); }
     public void SetLifeGoal(int id) { LifeGoalId.Value = id; ES3.Save(LifeGoalKey, id); }
 
+    // ---- 玩家状态（可同时成立多个，如"打工人"+"已婚"）----
+    // 每个状态在TbStatus里可以挂预设日程，见ScheduleSystem.EnsureDefaultSchedules
+    public const string StatusesKey = "Player_Statuses";
+
+    // 存int而不是枚举，ES3序列化更省事
+    private List<int> _statuses = new List<int>();
+
+    // 状态变化时Pin/日历等界面可以订阅刷新
+    public event System.Action OnStatusesChanged;
+
+    public IReadOnlyList<int> Statuses => _statuses;
+
+    public bool HasStatus(PlayerStatus status) => _statuses.Contains((int)status);
+
+    public void AddStatus(PlayerStatus status)
+    {
+        if (HasStatus(status)) return;
+        _statuses.Add((int)status);
+        SaveStatuses();
+    }
+
+    public void RemoveStatus(PlayerStatus status)
+    {
+        if (!_statuses.Remove((int)status)) return;
+        SaveStatuses();
+    }
+
+    private void SaveStatuses()
+    {
+        ES3.Save(StatusesKey, _statuses);
+        OnStatusesChanged?.Invoke();
+    }
+
     protected override void OnInit()
     {
         SelectedGoalId.Value = ES3.Load(SelectedGoalKey, DefaultGoalId);
+
+        // 没有存档时默认是打工人：开局玩家已毕业上班
+        _statuses = ES3.KeyExists(StatusesKey)
+            ? ES3.Load<List<int>>(StatusesKey)
+            : new List<int> { (int)PlayerStatus.Employed };
 
         // 用命名参数消歧义：T为string时，ES3.Load<T>(key, T defaultValue)会和
         // ES3.Load<T>(key, string filePath)撞重载，不写defaultValue:会被当成文件名

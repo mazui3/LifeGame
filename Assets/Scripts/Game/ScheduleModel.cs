@@ -39,6 +39,7 @@ public interface IScheduleModel : IModel
 public class ScheduleModel : AbstractModel, IScheduleModel
 {
     public const string SaveKey = "ScheduleModel_data";
+    public const string DefaultsFilledKey = "ScheduleModel_defaultsFilledMonths";
 
     public BindableProperty<int> CurrentYear { get; } = new BindableProperty<int>();
     public BindableProperty<int> CurrentMonth { get; } = new BindableProperty<int>();
@@ -55,9 +56,28 @@ public class ScheduleModel : AbstractModel, IScheduleModel
         // 存档加载放这里，比如:
         if (ES3.KeyExists(SaveKey))
             _monthlyData = ES3.Load<Dictionary<string, Dictionary<int, List<ScheduleInstance>>>>(SaveKey);
+
+        if (ES3.KeyExists(DefaultsFilledKey))
+            _defaultsFilledMonths = ES3.Load<List<string>>(DefaultsFilledKey);
     }
 
     private string MonthKey(int year, int month) => $"{year}_{month}";
+
+    // 已经填过预设日程的月份，保证EnsureDefaultSchedules幂等（重进游戏、反复打开日历都不会重复填）
+    private List<string> _defaultsFilledMonths = new List<string>();
+
+    public bool HasFilledDefaults(int year, int month)
+        => _defaultsFilledMonths.Contains(MonthKey(year, month));
+
+    public void MarkDefaultsFilled(int year, int month)
+    {
+        var key = MonthKey(year, month);
+        if (_defaultsFilledMonths.Contains(key)) return;
+
+        _defaultsFilledMonths.Add(key);
+        ES3.Save(DefaultsFilledKey, _defaultsFilledMonths);
+        ES3.Save(SaveKey, _monthlyData); // 预设日程本身也要落盘
+    }
 
     // 该月是否安排了至少一条Schedule（跳月前的空月二次确认用）
     public bool HasAnySchedule(int year, int month)

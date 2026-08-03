@@ -5,7 +5,7 @@ using QFramework;
 
 namespace QFramework.Example
 {
-	// Generate Id:5989b801-4ed1-4c24-922e-5a815d231fcb
+	// Generate Id:ce3d61eb-d81b-4670-991f-362053a9e78c
 	public partial class UIHomePanel
 	{
 		public const string Name = "UIHomePanel";
@@ -15,7 +15,7 @@ namespace QFramework.Example
 		[SerializeField]
 		public UnityEngine.UI.Button DesignNextMonth;
 		[SerializeField]
-		public UnityEngine.UI.Button ViewMissions;
+		public UnityEngine.UI.Button ViewGoals;
 		[SerializeField]
 		public TMPro.TextMeshProUGUI TodaysDate;
 		[SerializeField]
@@ -27,7 +27,7 @@ namespace QFramework.Example
 		{
 			CheckSystemData = null;
 			DesignNextMonth = null;
-			ViewMissions = null;
+			ViewGoals = null;
 			TodaysDate = null;
 			GoToNextMonth = null;
 			

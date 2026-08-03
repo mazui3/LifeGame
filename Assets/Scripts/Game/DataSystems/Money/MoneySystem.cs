@@ -28,8 +28,34 @@ public class MoneySystem : DataSystems
         // Cash是标量数据，忽略target
         systemDataSystem.RegisterSystemDataHandler(SystemDataType.Cash,
             (_, delta) => this.GetModel<MoneyModel>().CashAmount.Value += delta);
-        systemDataSystem.RegisterSystemDataGetter(SystemDataType.Cash,
-            () => this.GetModel<MoneyModel>().CashAmount.Value);
+        systemDataSystem.RegisterSystemDataProperty(SystemDataType.Cash,
+            this.GetModel<MoneyModel>().CashAmount);
+
+        // 钱相关的内置变量：都取决于玩家创角时选的专业
+        systemDataSystem.RegisterVariable(BuiltInVariable.DailySalary,
+            () => CalculateSalary());
+        systemDataSystem.RegisterVariable(BuiltInVariable.TuitionDebt,
+            () => GetMajorConfig()?.TuitionDebt ?? 0);
+    }
+
+    private int CalculateSalary()
+    {
+        var major = GetMajorConfig();
+        if (major == null) return 0;
+
+        // TODO RaiseRate & RaiseCount
+        int RaiseRate = 1, RaiseCount = 1;
+        
+        var money = this.GetModel<MoneyModel>();
+        return Mathf.RoundToInt(major.DailySalary * Mathf.Pow(1 + RaiseRate, RaiseCount));
+    }
+
+    private cfg.Data.MajorConfig GetMajorConfig()
+    {
+        int majorId = this.GetModel<PlayerModel>().MajorId.Value;
+        var cfg = TableManager.Instance.Tables.TbMajor.GetOrDefault(majorId);
+        if (cfg == null) Debug.LogWarning($"[Money] TbMajor里找不到专业 {majorId}，相关变量按0算");
+        return cfg;
     }
 
     protected override void OnDataSystemInit()

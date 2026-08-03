@@ -32,8 +32,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7792414222986689244}
-  - {fileID: 8424726265442063361}
   - {fileID: 1592991886527355149}
+  - {fileID: 8424726265442063361}
   - {fileID: 5605797455523454450}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -284,7 +284,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -231.46, y: -67.34831}
+  m_AnchoredPosition: {x: 230.53998, y: -82.34833}
   m_SizeDelta: {x: 1351.8972, y: 1035.8032}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2949950997121689461
@@ -377,8 +377,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 256.55292, y: -619.6758}
-  m_SizeDelta: {x: 749.3008, y: 741.7542}
+  m_AnchoredPosition: {x: 281.79596, y: -619.6758}
+  m_SizeDelta: {x: 653.9383, y: 741.7542}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2324080586581627671
 MonoBehaviour:
@@ -484,7 +484,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -648, y: 152}
+  m_AnchoredPosition: {x: -186, y: 137}
   m_SizeDelta: {x: 598.3067, y: 543.1542}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1287222161716045501
@@ -595,11 +595,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4553951408390763526, guid: f828a4d484ea56d4997ed14242695881, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 666.75
+      value: -666.75
       objectReference: {fileID: 0}
     - target: {fileID: 4553951408390763526, guid: f828a4d484ea56d4997ed14242695881, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 64
+      value: 111.35
       objectReference: {fileID: 0}
     - target: {fileID: 4553951408390763526, guid: f828a4d484ea56d4997ed14242695881, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

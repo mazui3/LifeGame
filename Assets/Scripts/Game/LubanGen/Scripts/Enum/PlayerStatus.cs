@@ -15,7 +15,7 @@ namespace cfg.Enum
     {
         Testing = 0,
         Employed = 1,
-        Unemployed = 2,
+        FullTimeStudent = 2,
     }
 
 } 
