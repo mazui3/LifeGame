@@ -38,6 +38,7 @@ MonoBehaviour:
     - Assembly-CSharp
     - Assembly-CSharp-firstpass
     - AudioKit
+    - Cinemachine
     - Luban.Runtime
     - PlayFab
     - QFramework
