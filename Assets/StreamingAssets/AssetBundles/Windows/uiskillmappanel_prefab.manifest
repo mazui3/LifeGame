@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 3211629020
+CRC: 2976766562
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: e4a948258209502946ca8bb80a2c3c7b
+    Hash: a5734cd978b0b500501d69f5ee5b3efb
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 74ec87e500b42a3cd506540920babfeb
+    Hash: 0960630bb5a59b8929d5c7a13f3b40aa
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: e4a948258209502946ca8bb80a2c3c7b
+    Hash: a5734cd978b0b500501d69f5ee5b3efb
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -20,14 +20,18 @@ ClassTypes:
   Script: {instanceID: 0}
 - Class: 48
   Script: {instanceID: 0}
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 111
+  Script: {instanceID: 0}
 - Class: 114
   Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
 - Class: 114
-  Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
-- Class: 114
   Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: ab1d3a951501ecd499e3372034f0098e, type: 3}
 - Class: 114
@@ -53,6 +57,8 @@ ClassTypes:
 - Class: 222
   Script: {instanceID: 0}
 - Class: 224
+  Script: {instanceID: 0}
+- Class: 225
   Script: {instanceID: 0}
 SerializeReferenceClassIdentifiers:
 - AssemblyName: Unity.TextMeshPro

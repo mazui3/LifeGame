@@ -1,14 +1,16 @@
+using QFramework;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 // 3D地图上的角色移动：方向键/WASD/手柄摇杆，沿XZ平面走
 // 输入方向以相机为基准——按"上"就是朝画面里走，而不是朝世界坐标的+Z
 [DisallowMultipleComponent]
-public class Character : MonoBehaviour
+public class Character : MonoBehaviour, IController
 {
+    public IArchitecture GetArchitecture() => Global.Interface;
+
     [SerializeField] private float moveSpeed = 4f;
     [SerializeField] private Camera targetCamera;           // 留空则用MainCamera
-    [SerializeField] private SpriteRenderer spriteRenderer; // 留空则不做左右翻转
 
     [Header("点击移动")]
     [SerializeField] private LayerMask groundMask = ~0;      // 只有这些层的Collider会被当作可行走地面
@@ -29,6 +31,28 @@ public class Character : MonoBehaviour
         CacheCamera();
     }
 
+    private void Start()
+    {
+        // 向MapSystem登记自己：玩家是常驻物体，切图时由它负责挪位置
+        this.GetSystem<MapSystem>().RegisterPlayer(this);
+    }
+
+    // 切图时直接落到新位置，同时清掉上一张图残留的点击目标
+    public void TeleportTo(Vector3 position)
+    {
+        transform.position = position;
+        CancelClickTarget();
+        IsMoving = false;
+        MoveDirection = Vector3.zero;
+
+        CacheCamera(); // 新图带来了新的vcam，Camera.main底下的Brain还是同一个，这里顺手刷新引用
+    }
+
+    public void SetMoveSpeed(float speed)
+    {
+        moveSpeed = speed;
+    }
+
     private void CacheCamera()
     {
         var cam = targetCamera != null ? targetCamera : Camera.main;
@@ -41,6 +65,14 @@ public class Character : MonoBehaviour
 
     private void Update()
     {
+        // 过场（黑屏收拢那段）和对话期间不响应任何操作
+        if (this.GetSystem<MapSystem>().IsSwitching || this.GetSystem<DialogSystem>().IsTalking)
+        {
+            IsMoving = false;
+            MoveDirection = Vector3.zero;
+            return;
+        }
+
         HandleClickInput();
 
         // 旧版Input Manager的通用轴：方向键/WASD/手柄摇杆都映射到这两个轴上
@@ -141,7 +173,6 @@ public class Character : MonoBehaviour
         IsMoving = true;
         // TODO 碰撞与边界：之后换成CharacterController.Move或Rigidbody，现在先直接位移
         transform.position += direction * step;
-        UpdateFacing();
     }
 
     // 屏幕方向 -> 世界方向：取相机的水平前方和右方做基准
@@ -166,14 +197,5 @@ public class Character : MonoBehaviour
         return (right * input.x + forward * input.y).normalized;
     }
 
-    // 立绘朝向：按移动方向在屏幕上是往左还是往右来翻转
-    // （Billboard只管转向相机，左右朝向得靠flipX）
-    private void UpdateFacing()
-    {
-        if (spriteRenderer == null) return;
-
-        Vector3 screenRight = _cameraTransform != null ? _cameraTransform.right : Vector3.right;
-        float horizontal = Vector3.Dot(MoveDirection, screenRight);
-        if (Mathf.Abs(horizontal) > 0.01f) spriteRenderer.flipX = horizontal < 0f;
-    }
+    // 朝向、动画、特效等表现都归CharacterView管，本组件只负责"怎么走"
 }

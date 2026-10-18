@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "BankWorryCrowd",
+    "desc": "",
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": [],
+    "StatusEmoji": 2,
+    "StatusPeople": 2
+  },
+  {
+    "id": 2,
+    "name": "BankTalkingCrowd",
+    "desc": "",
+    "unlockCondition": [
+      8
+    ],
+    "unlockConditionParam": [],
+    "StatusEmoji": 3,
+    "StatusPeople": 2
+  },
+  {
+    "id": 3,
+    "name": "BankExcitingCrowd",
+    "desc": "",
+    "unlockCondition": [
+      2
+    ],
+    "unlockConditionParam": [
+      "Finance;10"
+    ],
+    "StatusEmoji": 1,
+    "StatusPeople": 1
+  }
+]

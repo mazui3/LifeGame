@@ -19,28 +19,42 @@ public class ConditionSystem : AbstractSystem
         _checkers[condition] = checker;
     }
 
+    // 本次判定针对哪一天(yyyyMMdd)，0表示没指定。
+    // 天气、假日这类逐日变化的条件在自己的checker里读它；与日期无关的条件不用管
+    public int CurrentDateKey { get; private set; }
+
     // 逐条检查，全过才算过。None直接放行，AlwaysFalse直接判负；
     // param没填(或数量不够)时以null传给checker，由checker自行处理
-    public bool CheckAll(List<GameCondition> conditions, List<string> conditionParams, string context)
+    // dateKey由调用方显式给出（月结算传当天、拖拽日程传目标日），漏传则退化为"看今天"
+    public bool CheckAll(List<GameCondition> conditions, List<string> conditionParams, string context, int dateKey = 0)
     {
         if (conditions == null) return true;
 
-        for (int i = 0; i < conditions.Count; i++)
+        int previousDateKey = CurrentDateKey; // 支持嵌套判定，结束后还原
+        CurrentDateKey = dateKey;
+        try
         {
-            var condition = conditions[i];
-
-            if (condition == GameCondition.None) return true;
-            if (condition == GameCondition.AlwaysFalse) return false;
-
-            string param = (conditionParams != null && i < conditionParams.Count) ? conditionParams[i] : null;
-
-            if (!_checkers.TryGetValue(condition, out var checker))
+            for (int i = 0; i < conditions.Count; i++)
             {
-                Debug.LogError($"{context}: 没有注册GameCondition检查器: {condition}");
-                return false;
+                var condition = conditions[i];
+
+                if (condition == GameCondition.None) return true;
+                if (condition == GameCondition.AlwaysFalse) return false;
+
+                string param = (conditionParams != null && i < conditionParams.Count) ? conditionParams[i] : null;
+
+                if (!_checkers.TryGetValue(condition, out var checker))
+                {
+                    Debug.LogError($"{context}: 没有注册GameCondition检查器: {condition}");
+                    return false;
+                }
+                if (!checker(param)) return false;
             }
-            if (!checker(param)) return false;
+            return true;
         }
-        return true;
+        finally
+        {
+            CurrentDateKey = previousDateKey;
+        }
     }
 }

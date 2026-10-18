@@ -1,0 +1,180 @@
+[
+  {
+    "id": 1,
+    "name": "Init",
+    "triggerType": 1,
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [],
+    "onceOnly": true,
+    "plots": [
+      {
+        "id": 1,
+        "text": "Welcome to Sandbox Town!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 2,
+        "text": "Here, the economy is calm and steady, and the town stays green all year round.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 3,
+        "text": "Our farmers are proud of the crop they bring in.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 4,
+        "text": "Our office workers find the purpose in keeping the town going.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 5,
+        "text": "Got a dream you want to come true? A life you've always wanted to live?",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 3
+      },
+      {
+        "id": 6,
+        "text": "Your story here begins at 25. You've just finished college, and now it's time to start your first job and your new life!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 7,
+        "text": "We hope that here in Sandbox Town, you'll find... the happy life you've always wished for!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Welcome",
+    "triggerType": 2,
+    "triggerCondition": [
+      13
+    ],
+    "triggerParam": [
+      "3"
+    ],
+    "onceOnly": true,
+    "plots": [
+      {
+        "id": 8,
+        "text": "Hello! How have your first three months been?",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 9,
+        "text": "We may be a small town, but we've got everything you could need.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 10,
+        "text": "Oh? Curious about what else there is to explore in town?",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 11,
+        "text": "Ah, that's one of the Sandbox's little secrets...",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 12,
+        "text": "SUPER DATA CORP! The intel forum made just for YOU!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 3
+      },
+      {
+        "id": 13,
+        "text": "So players like you never miss a single corner of the Sandbox, we've gathered all the hidden intel, and we'll send you the tips that suit you best!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 0
+      },
+      {
+        "id": 14,
+        "text": "Huh? What just happened?",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 0
+      },
+      {
+        "id": 15,
+        "text": "No, no, no... we were in the middle of greeting an important guest. ",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 0
+      },
+      {
+        "id": 16,
+        "text": "Hello! How have your first three months been?",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 17,
+        "text": "We may be a small town, but we've got everything you could need.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 18,
+        "text": "Keep your body in shape, and keep your money in check.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 19,
+        "text": "We hope you'll live the happy life you've always wished for here in Sandbox Town!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Previously",
+    "triggerType": 3,
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [],
+    "onceOnly": false,
+    "plots": [
+      {
+        "id": 20,
+        "text": "Previously in Sandbox city…",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      }
+    ]
+  }
+]

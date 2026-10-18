@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "npcName": "Carol",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 4,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 2,
+    "npcName": "Carol",
+    "trackId": 1,
+    "Order": 2,
+    "DialogId": 5,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 3,
+    "npcName": "Carol",
+    "trackId": 1,
+    "Order": 3,
+    "DialogId": 6,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 4,
+    "npcName": "Bob",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 7,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 5,
+    "npcName": "Bob",
+    "trackId": 1,
+    "Order": 2,
+    "DialogId": 8,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 6,
+    "npcName": "Bob",
+    "trackId": 1,
+    "Order": 3,
+    "DialogId": 9,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 7,
+    "npcName": "TV",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 1,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 8,
+    "npcName": "TV",
+    "trackId": 2,
+    "Order": 1,
+    "DialogId": 2,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 9,
+    "npcName": "Bath",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 3,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  }
+]

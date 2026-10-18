@@ -22,8 +22,14 @@ public partial class Tables
     public Table.TbGoal TbGoal {get; }
     public Table.TbLifeGoal TbLifeGoal {get; }
     public Table.TbOutfit TbOutfit {get; }
-    public Table.TbHairstyle TbHairstyle {get; }
     public Table.TbStatus TbStatus {get; }
+    public Table.TbArticle TbArticle {get; }
+    public Table.TbMap TbMap {get; }
+    public Table.TbPlot TbPlot {get; }
+    public Table.TbDialog TbDialog {get; }
+    public Table.TbCrowd TbCrowd {get; }
+    public Table.TbBuildingInteraction TbBuildingInteraction {get; }
+    public Table.TbScriptedDialog TbScriptedDialog {get; }
     public demo.Tbitem Tbitem {get; }
 
     public Tables(System.Func<string, JSONNode> loader)
@@ -36,8 +42,14 @@ public partial class Tables
         TbGoal = new Table.TbGoal(loader("table_tbgoal"));
         TbLifeGoal = new Table.TbLifeGoal(loader("table_tblifegoal"));
         TbOutfit = new Table.TbOutfit(loader("table_tboutfit"));
-        TbHairstyle = new Table.TbHairstyle(loader("table_tbhairstyle"));
         TbStatus = new Table.TbStatus(loader("table_tbstatus"));
+        TbArticle = new Table.TbArticle(loader("table_tbarticle"));
+        TbMap = new Table.TbMap(loader("table_tbmap"));
+        TbPlot = new Table.TbPlot(loader("table_tbplot"));
+        TbDialog = new Table.TbDialog(loader("table_tbdialog"));
+        TbCrowd = new Table.TbCrowd(loader("table_tbcrowd"));
+        TbBuildingInteraction = new Table.TbBuildingInteraction(loader("table_tbbuildinginteraction"));
+        TbScriptedDialog = new Table.TbScriptedDialog(loader("table_tbscripteddialog"));
         Tbitem = new demo.Tbitem(loader("demo_tbitem"));
         ResolveRef();
     }
@@ -52,8 +64,14 @@ public partial class Tables
         TbGoal.ResolveRef(this);
         TbLifeGoal.ResolveRef(this);
         TbOutfit.ResolveRef(this);
-        TbHairstyle.ResolveRef(this);
         TbStatus.ResolveRef(this);
+        TbArticle.ResolveRef(this);
+        TbMap.ResolveRef(this);
+        TbPlot.ResolveRef(this);
+        TbDialog.ResolveRef(this);
+        TbCrowd.ResolveRef(this);
+        TbBuildingInteraction.ResolveRef(this);
+        TbScriptedDialog.ResolveRef(this);
         Tbitem.ResolveRef(this);
     }
 }

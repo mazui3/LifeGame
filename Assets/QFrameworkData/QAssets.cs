@@ -16,10 +16,20 @@ namespace QAssetBundle
         public const string BundleName = "uibasicpanel_prefab";
         public const string UIBASICPANEL = "UIBasicPanel";
     }
+    public class Uibuildingpanel_prefab
+    {
+        public const string BundleName = "uibuildingpanel_prefab";
+        public const string UIBUILDINGPANEL = "UIBuildingPanel";
+    }
     public class Uicalendarpanel_prefab
     {
         public const string BundleName = "uicalendarpanel_prefab";
         public const string UICALENDARPANEL = "UICalendarPanel";
+    }
+    public class Uidialogpanel_prefab
+    {
+        public const string BundleName = "uidialogpanel_prefab";
+        public const string UIDIALOGPANEL = "UIDialogPanel";
     }
     public class Uiendpanel_prefab
     {
@@ -46,6 +56,11 @@ namespace QAssetBundle
         public const string BundleName = "uiloadingpanel_prefab";
         public const string UILOADINGPANEL = "UILoadingPanel";
     }
+    public class Uimonthlysummarypanel_prefab
+    {
+        public const string BundleName = "uimonthlysummarypanel_prefab";
+        public const string UIMONTHLYSUMMARYPANEL = "UIMonthlySummaryPanel";
+    }
     public class Uimsgpanel_prefab
     {
         public const string BundleName = "uimsgpanel_prefab";
@@ -55,6 +70,16 @@ namespace QAssetBundle
     {
         public const string BundleName = "uinewcharacterpanel_prefab";
         public const string UINEWCHARACTERPANEL = "UINewCharacterPanel";
+    }
+    public class Uiplotpanel_prefab
+    {
+        public const string BundleName = "uiplotpanel_prefab";
+        public const string UIPLOTPANEL = "UIPlotPanel";
+    }
+    public class Uipromptpanel_prefab
+    {
+        public const string BundleName = "uipromptpanel_prefab";
+        public const string UIPROMPTPANEL = "UIPromptPanel";
     }
     public class Uiskillmappanel_prefab
     {

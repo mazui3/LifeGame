@@ -1,48 +1,5 @@
 [
   {
-    "id": -1,
-    "name": "TESTING",
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "successCondition": [
-      0
-    ],
-    "successConditionParam": [],
-    "SuccessRate": 1,
-    "timeCondition": [
-      0
-    ],
-    "cost": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "earn": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "damage": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
-  },
-  {
     "id": 0,
     "name": "NOTHING",
     "preCondition": [
@@ -131,8 +88,8 @@
       }
     ],
     "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
+    "showCharSuccess": "Sprites/Char05_Working",
+    "showCharFailure": "Sprites/Char05_Working"
   },
   {
     "id": 2,
@@ -173,9 +130,9 @@
         "variable": 0
       }
     ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
+    "showBackground": "Sprites/Background_Library",
+    "showCharSuccess": "Sprites/Char05_Working",
+    "showCharFailure": "Sprites/Char05_Working"
   },
   {
     "id": 3,
@@ -216,9 +173,9 @@
         "variable": 0
       }
     ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
+    "showBackground": "Sprites/Background_Gym",
+    "showCharSuccess": "Sprites/Char05_Walk",
+    "showCharFailure": "Sprites/Char05_Walk"
   },
   {
     "id": 4,
@@ -259,58 +216,9 @@
         "variable": 0
       }
     ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
-  },
-  {
-    "id": 5,
-    "name": "Cleaning",
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "successCondition": [
-      0
-    ],
-    "successConditionParam": [],
-    "SuccessRate": 1,
-    "timeCondition": [
-      0
-    ],
-    "cost": [
-      {
-        "type": 2,
-        "target": 0,
-        "amount": 50,
-        "variable": 0
-      },
-      {
-        "type": 4,
-        "target": 0,
-        "amount": -50,
-        "variable": 0
-      }
-    ],
-    "earn": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "damage": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
+    "showBackground": "Sprites/Background_Gorcery2",
+    "showCharSuccess": "Sprites/Char05_Gorcery",
+    "showCharFailure": "Sprites/Char05_Gorcery"
   },
   {
     "id": 6,
@@ -320,7 +228,7 @@
     ],
     "preConditionParam": [],
     "successCondition": [
-      0
+      12
     ],
     "successConditionParam": [],
     "SuccessRate": 1,
@@ -345,15 +253,15 @@
     ],
     "damage": [
       {
-        "type": 0,
+        "type": 2,
         "target": 0,
-        "amount": 0,
+        "amount": -10,
         "variable": 0
       }
     ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
+    "showBackground": "Sprites/Background_City",
+    "showCharSuccess": "Sprites/Char05_Walk",
+    "showCharFailure": "Sprites/Char05_Walk"
   },
   {
     "id": 7,
@@ -394,95 +302,9 @@
         "variable": 0
       }
     ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
-  },
-  {
-    "id": 8,
-    "name": "Fishing",
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "successCondition": [
-      0
-    ],
-    "successConditionParam": [],
-    "SuccessRate": 1,
-    "timeCondition": [
-      0
-    ],
-    "cost": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "earn": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "damage": [
-      {
-        "type": 1,
-        "target": 0,
-        "amount": 50,
-        "variable": 0
-      }
-    ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
-  },
-  {
-    "id": 9,
-    "name": "Rockclimbing",
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "successCondition": [
-      0
-    ],
-    "successConditionParam": [],
-    "SuccessRate": 1,
-    "timeCondition": [
-      0
-    ],
-    "cost": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "earn": [
-      {
-        "type": 0,
-        "target": 0,
-        "amount": 0,
-        "variable": 0
-      }
-    ],
-    "damage": [
-      {
-        "type": 2,
-        "target": 0,
-        "amount": -50,
-        "variable": 0
-      }
-    ],
-    "showBackground": "Sprites/TestBackground",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
+    "showBackground": "Sprites/Background_Library",
+    "showCharSuccess": "Sprites/Char05_Working",
+    "showCharFailure": "Sprites/Char05_Working"
   },
   {
     "id": 10,
@@ -529,7 +351,203 @@
         "variable": 0
       }
     ],
-    "showBackground": "Sprites/TestBackground",
+    "showBackground": "Sprites/Background_Yoga",
+    "showCharSuccess": "Sprites/Char05_Yoga",
+    "showCharFailure": "Sprites/Char05_Yoga"
+  },
+  {
+    "id": 11,
+    "name": "Housework",
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "successCondition": [
+      0
+    ],
+    "successConditionParam": [],
+    "SuccessRate": 1,
+    "timeCondition": [
+      0
+    ],
+    "cost": [
+      {
+        "type": 2,
+        "target": 0,
+        "amount": 50,
+        "variable": 0
+      },
+      {
+        "type": 4,
+        "target": 0,
+        "amount": -50,
+        "variable": 0
+      }
+    ],
+    "earn": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "damage": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "showBackground": "Sprites/Background_Kitchen",
+    "showCharSuccess": "Sprites/Char05_Cleaning",
+    "showCharFailure": "Sprites/Char05_Cleaning"
+  },
+  {
+    "id": 12,
+    "name": "BallSports",
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "successCondition": [
+      0
+    ],
+    "successConditionParam": [],
+    "SuccessRate": 1,
+    "timeCondition": [
+      0
+    ],
+    "cost": [
+      {
+        "type": 2,
+        "target": 0,
+        "amount": 50,
+        "variable": 0
+      },
+      {
+        "type": 4,
+        "target": 0,
+        "amount": -50,
+        "variable": 0
+      }
+    ],
+    "earn": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "damage": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "showBackground": "Sprites/Background_Court",
+    "showCharSuccess": "Sprites/Char05_BallGame",
+    "showCharFailure": "Sprites/Char05_BallGame"
+  },
+  {
+    "id": 13,
+    "name": "Cooking",
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "successCondition": [
+      0
+    ],
+    "successConditionParam": [],
+    "SuccessRate": 1,
+    "timeCondition": [
+      0
+    ],
+    "cost": [
+      {
+        "type": 2,
+        "target": 0,
+        "amount": 50,
+        "variable": 0
+      },
+      {
+        "type": 4,
+        "target": 0,
+        "amount": -50,
+        "variable": 0
+      }
+    ],
+    "earn": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "damage": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "showBackground": "Sprites/Background_Kitchen",
+    "showCharSuccess": "Sprites/Char05_Cooking",
+    "showCharFailure": "Sprites/Char05_Cooking"
+  },
+  {
+    "id": 14,
+    "name": "Dating",
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "successCondition": [
+      0
+    ],
+    "successConditionParam": [],
+    "SuccessRate": 1,
+    "timeCondition": [
+      0
+    ],
+    "cost": [
+      {
+        "type": 2,
+        "target": 0,
+        "amount": 50,
+        "variable": 0
+      },
+      {
+        "type": 4,
+        "target": 0,
+        "amount": -50,
+        "variable": 0
+      }
+    ],
+    "earn": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "damage": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "showBackground": "Sprites/Background_Park",
     "showCharSuccess": "Sprites/TestCharacter",
     "showCharFailure": "Sprites/TestCharacter"
   }

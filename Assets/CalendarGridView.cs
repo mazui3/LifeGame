@@ -32,11 +32,13 @@ public class CalendarGridView : MonoBehaviour, IController
         {
             var cell = Instantiate(cellPrefab, gridRoot);
             cell.OnScheduleDropped += HandleScheduleDropped; // 订阅一次，Cell复用42次不用重复订阅
+            cell.OnScheduleRemoved += instanceId => OnScheduleRemoved?.Invoke(instanceId);
             _cellPool.Add(cell);
         }
     }
     // 自己也不发Command，继续往上抛，交给真正的Controller
     public event Action<int, int, int, int> OnScheduleDropped;
+    public event Action<int> OnScheduleRemoved; // 双击删除某条日程，参数是instanceId
     
     private void HandleScheduleDropped(int year, int month, int day, int scheduleConfigId)
     {

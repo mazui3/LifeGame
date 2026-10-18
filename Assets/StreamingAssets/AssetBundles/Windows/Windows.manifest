@@ -1,5 +1,5 @@
 ManifestFileVersion: 0
-CRC: 1170581519
+CRC: 9665948
 AssetBundleManifest:
   AssetBundleInfos:
     Info_0:
@@ -34,4 +34,19 @@ AssetBundleManifest:
       Dependencies: {}
     Info_10:
       Name: uigoalpanel_prefab
+      Dependencies: {}
+    Info_11:
+      Name: uiplotpanel_prefab
+      Dependencies: {}
+    Info_12:
+      Name: uimonthlysummarypanel_prefab
+      Dependencies: {}
+    Info_13:
+      Name: uidialogpanel_prefab
+      Dependencies: {}
+    Info_14:
+      Name: uipromptpanel_prefab
+      Dependencies: {}
+    Info_15:
+      Name: uibuildingpanel_prefab
       Dependencies: {}

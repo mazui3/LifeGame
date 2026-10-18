@@ -24,6 +24,9 @@ public class GameManager : MonoBehaviour, IController
         Instance = this;
         DontDestroyOnLoad(gameObject);
         Application.targetFrameRate = 60;
+
+        // 开局不需要黑幕了：地图和角色改成进入UIHomePanel时才加载/显形，
+        // 加载流程期间屏幕上本来就没东西可穿帮
     }
     
     // Start is called before the first frame update

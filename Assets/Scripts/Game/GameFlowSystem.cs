@@ -22,11 +22,25 @@ public class GameFlowSystem : AbstractSystem, IController
         // 年龄 = 当前游戏年份 - 出生年(2000)。游戏进程类的条件归本System认领
         this.GetSystem<ConditionSystem>().RegisterChecker(GameCondition.LiveTill, param =>
         {
-            long todayUnixSeconds = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
-                ? ES3.Load<long>(LoadingSystem.PlayerTodayDateKey)
+            int todayDateKey = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
+                ? ES3.Load<int>(LoadingSystem.PlayerTodayDateKey)
                 : LoadingSystem.DefaultStartDate;
-            int age = GameDate.ToDate(todayUnixSeconds).Year - LoadingSystem.PlayerBirthYear;
+            int age = GameDate.YearOf(todayDateKey) - LoadingSystem.PlayerBirthYear;
             return age >= int.Parse(param);
+        });
+
+        // AfterCertainMonths：距离开局过了param个月没有。如param="3"表示第3个月起满足
+        this.GetSystem<ConditionSystem>().RegisterChecker(GameCondition.AfterCertainMonths, param =>
+        {
+            int todayDateKey = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
+                ? ES3.Load<int>(LoadingSystem.PlayerTodayDateKey)
+                : LoadingSystem.DefaultStartDate;
+
+            int start = LoadingSystem.DefaultStartDate;
+            int monthsPassed = (GameDate.YearOf(todayDateKey) - GameDate.YearOf(start)) * 12
+                               + (GameDate.MonthOf(todayDateKey) - GameDate.MonthOf(start));
+
+            return monthsPassed >= int.Parse(param);
         });
     }
 

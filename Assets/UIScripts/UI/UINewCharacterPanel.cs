@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using cfg.Enum;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,7 +12,6 @@ namespace QFramework.Example
 	{
 		Idle,
 		Name,
-		Hairstyle,
 		Outfit,
 		Major,
 		LifeGoal,
@@ -32,15 +32,23 @@ namespace QFramework.Example
 		{
 			CreationStep.Idle,
 			CreationStep.Name,
-			CreationStep.Hairstyle,
-			CreationStep.Outfit,
 			CreationStep.Major,
 			CreationStep.LifeGoal,
+			CreationStep.Outfit,
 			CreationStep.Done,
 		};
 
 		private const float FadeInDuration = 0.3f;
 		private const float FadeOutDuration = 0.2f;
+
+		// 角色立绘随创建进度渐显（用0-255直觉值换算成0-1）：
+		// Name 120 -> Major 200 -> LifeGoal 255；Outfit 换Character的图(下一步做)
+		private const float CharacterAlphaName = 120f / 255f;
+		private const float CharacterAlphaMajor = 200f / 255f;
+		private const float CharacterAlphaLifeGoal = 255f / 255f;
+		private const float CharacterAlphaFadeDuration = 1f;
+		// Outfit选择时Character换立绘：淡出→换图→淡入，每半程时长
+		private const float CharacterSpriteFadeDuration = 0.2f;
 
 		// Dropdown第0项是"请选择"占位，没选时Confirm不可点
 		private const string DropdownPlaceholder = "- Select -";
@@ -53,6 +61,10 @@ namespace QFramework.Example
 		private Button _nameConfirmBtn;
 		private Button _majorConfirmBtn;
 		private Button _lifeGoalConfirmBtn;
+		private Button _outfitConfirmBtn;
+
+		// Outfit当前预览选中的id，-1表示还没选；点Confirm才真正提交并推进
+		private int _selectedOutfitId = -1;
 
 		protected override void OnInit(IUIData uiData = null)
 		{
@@ -60,7 +72,6 @@ namespace QFramework.Example
 
 			SetUpFsm();
 			SetUpNameStep();
-			SetUpHairstyleStep();
 			SetUpOutfitStep();
 			SetUpDropdownStep(MajorDropdown, MajorOptions(), _majorIds,
 				out _majorConfirmBtn, Major.gameObject, OnMajorConfirmed);
@@ -73,6 +84,8 @@ namespace QFramework.Example
 
 		protected override void OnOpen(IUIData uiData = null)
 		{
+			// 一开始角色立绘就停在120(不淡入)，之后每进一步渐渐提亮
+			SetCharacterAlphaImmediate(CharacterAlphaName);
 			mFSM.ChangeState(CreationStep.Name); // 从第一步开始问
 		}
 
@@ -85,7 +98,6 @@ namespace QFramework.Example
 		{
 			mFSM.AddState(CreationStep.Idle, new StateIdle(mFSM, this));
 			mFSM.AddState(CreationStep.Name, new StateName(mFSM, this));
-			mFSM.AddState(CreationStep.Hairstyle, new StateHairstyle(mFSM, this));
 			mFSM.AddState(CreationStep.Outfit, new StateOutfit(mFSM, this));
 			mFSM.AddState(CreationStep.Major, new StateMajor(mFSM, this));
 			mFSM.AddState(CreationStep.LifeGoal, new StateLifeGoal(mFSM, this));
@@ -111,27 +123,8 @@ namespace QFramework.Example
 			RefreshNameConfirmInteractable();
 		}
 
-		// 发型：prefab里写死3个选项按钮，按层级顺序与TbHairstyle的行一一对应，
-		// 图从表里的Asset路径load进按钮自己的Image，点击即选中并进入下一步(不需要Confirm)
-		private void SetUpHairstyleStep()
-		{
-			var configs = TableManager.Instance.Tables.TbHairstyle.DataList;
-			var buttons = HairstyleOptions.GetComponentsInChildren<Button>(true);
-			if (buttons.Length != configs.Count)
-			{
-				Debug.LogError($"[UINewCharacterPanel] Hairstyle选项按钮数({buttons.Length})与TbHairstyle行数({configs.Count})不一致");
-			}
-
-			int count = Mathf.Min(buttons.Length, configs.Count);
-			for (int i = 0; i < count; i++)
-			{
-				var cfg = configs[i]; // 闭包里要用，不能直接用循环变量i去索引
-				SetButtonSprite(buttons[i], cfg.Asset);
-				buttons[i].onClick.RemoveAllListeners();
-				buttons[i].onClick.AddListener(() => SelectHairstyle(cfg.Id));
-			}
-		}
-
+		// 选项按钮的图保持prefab里自己的，不再从表覆盖。点按钮=把Character立绘换成该服装的图(带淡入淡出)，
+		// 只是预览、不推进；玩家点Outfit下的Confirm才算这步完成
 		private void SetUpOutfitStep()
 		{
 			var configs = TableManager.Instance.Tables.TbOutfit.DataList;
@@ -145,24 +138,18 @@ namespace QFramework.Example
 			for (int i = 0; i < count; i++)
 			{
 				var cfg = configs[i];
-				SetButtonSprite(buttons[i], cfg.Asset);
 				buttons[i].onClick.RemoveAllListeners();
-				buttons[i].onClick.AddListener(() => SelectOutfit(cfg.Id));
+				buttons[i].onClick.AddListener(() => PreviewOutfit(cfg.Id, cfg.Asset));
 			}
-		}
 
-		// 表里的Asset是Resources相对路径(如Sprites/Hairstyle1)，不带扩展名
-		private void SetButtonSprite(Button button, string resourcesPath)
-		{
-			if (button.image == null) return;
-
-			var sprite = string.IsNullOrEmpty(resourcesPath) ? null : Resources.Load<Sprite>(resourcesPath);
-			if (sprite == null)
+			// Confirm在Outfit父物体下(与OutfitOptions同级)，没选前不可点
+			_outfitConfirmBtn = FindConfirmButton(Outfit);
+			if (_outfitConfirmBtn != null)
 			{
-				Debug.LogWarning($"[UINewCharacterPanel] 加载不到图片: {resourcesPath}（{button.name}）");
-				return;
+				_outfitConfirmBtn.interactable = false;
+				_outfitConfirmBtn.onClick.RemoveAllListeners();
+				_outfitConfirmBtn.onClick.AddListener(OnOutfitConfirmed);
 			}
-			button.image.sprite = sprite;
 		}
 
 		// Dropdown步骤通用：填选项(第0项占位) + 接Confirm + 没选时Confirm不可点
@@ -268,29 +255,12 @@ namespace QFramework.Example
 			{
 				Debug.Log("Name State");
 				mOwner.ShowStepObjects(mOwner.GetStepObjects(CreationStep.Name));
+				mOwner.ApplyStepAlpha(CreationStep.Name);
 			}
 
 			protected override void OnExit()
 			{
 				mOwner.HideStepObjects(mOwner.GetStepObjects(CreationStep.Name));
-			}
-		}
-
-		private class StateHairstyle : AbstractState<CreationStep, UINewCharacterPanel>
-		{
-			public StateHairstyle(FSM<CreationStep> fsm, UINewCharacterPanel target) : base(fsm, target)
-			{
-			}
-
-			protected override void OnEnter()
-			{
-				Debug.Log("Hairstyle State");
-				mOwner.ShowStepObjects(mOwner.GetStepObjects(CreationStep.Hairstyle));
-			}
-
-			protected override void OnExit()
-			{
-				mOwner.HideStepObjects(mOwner.GetStepObjects(CreationStep.Hairstyle));
 			}
 		}
 
@@ -322,6 +292,7 @@ namespace QFramework.Example
 			{
 				Debug.Log("Major State");
 				mOwner.ShowStepObjects(mOwner.GetStepObjects(CreationStep.Major));
+				mOwner.ApplyStepAlpha(CreationStep.Major);
 			}
 
 			protected override void OnExit()
@@ -340,6 +311,7 @@ namespace QFramework.Example
 			{
 				Debug.Log("LifeGoal State");
 				mOwner.ShowStepObjects(mOwner.GetStepObjects(CreationStep.LifeGoal));
+				mOwner.ApplyStepAlpha(CreationStep.LifeGoal);
 			}
 
 			protected override void OnExit()
@@ -370,25 +342,32 @@ namespace QFramework.Example
 			if (string.IsNullOrWhiteSpace(value)) return;
 
 			this.GetModel<PlayerModel>().SetCharacterName(value);
-			mFSM.ChangeState(CreationStep.Hairstyle);
+			mFSM.ChangeState(CreationStep.Major);
 		}
 
-		// 由SetUpHairstyleStep接到三个选项按钮上
-		public void SelectHairstyle(int hairstyleId)
-		{
-			if (mFSM.CurrentStateId != CreationStep.Hairstyle) return;
-
-			this.GetModel<PlayerModel>().SetHairstyle(hairstyleId);
-			mFSM.ChangeState(CreationStep.Outfit);
-		}
-
-		// 由SetUpOutfitStep接到三个选项按钮上
-		public void SelectOutfit(int outfitId)
+		// 点服装选项：把Character立绘换成该服装的图(带淡入淡出)做预览，并让Confirm可点。只预览、不推进
+		private void PreviewOutfit(int outfitId, string asset)
 		{
 			if (mFSM.CurrentStateId != CreationStep.Outfit) return;
 
-			this.GetModel<PlayerModel>().SetOutfit(outfitId);
-			mFSM.ChangeState(CreationStep.Major);
+			_selectedOutfitId = outfitId;
+
+			var sprite = string.IsNullOrEmpty(asset) ? null : Resources.Load<Sprite>(asset);
+			if (sprite == null)
+				Debug.LogWarning($"[UINewCharacterPanel] 加载不到服装立绘: {asset}（outfit id={outfitId}）");
+			SwapCharacterSpriteWithFade(sprite);
+
+			if (_outfitConfirmBtn != null) _outfitConfirmBtn.interactable = true;
+		}
+
+		// 点Outfit的Confirm：提交所选服装，进入Done
+		private void OnOutfitConfirmed()
+		{
+			if (mFSM.CurrentStateId != CreationStep.Outfit) return;
+			if (_selectedOutfitId < 0) return;
+
+			this.GetModel<PlayerModel>().SetOutfit(_selectedOutfitId);
+			mFSM.ChangeState(CreationStep.Done);
 		}
 
 		private void OnMajorConfirmed(int majorId)
@@ -404,7 +383,50 @@ namespace QFramework.Example
 			if (mFSM.CurrentStateId != CreationStep.LifeGoal) return;
 
 			this.GetModel<PlayerModel>().SetLifeGoal(lifeGoalId);
-			mFSM.ChangeState(CreationStep.Done);
+			mFSM.ChangeState(CreationStep.Outfit);
+		}
+
+		#endregion
+
+		#region 角色立绘渐显（DOTween）
+
+		// 每进入一步把角色立绘提亮到该步的透明度。Outfit不在这(它下一步改成换Character的图)
+		private void ApplyStepAlpha(CreationStep step)
+		{
+			switch (step)
+			{
+				case CreationStep.Name: TweenCharacterAlpha(CharacterAlphaName); break;
+				case CreationStep.Major: TweenCharacterAlpha(CharacterAlphaMajor); break;
+				case CreationStep.LifeGoal: TweenCharacterAlpha(CharacterAlphaLifeGoal); break;
+			}
+		}
+
+		private void TweenCharacterAlpha(float alpha)
+		{
+			if (Character == null) return;
+			Character.DOKill();
+			Character.DOFade(alpha, CharacterAlphaFadeDuration).SetEase(Ease.OutSine);
+		}
+
+		private void SetCharacterAlphaImmediate(float alpha)
+		{
+			if (Character == null) return;
+			Character.DOKill();
+			var color = Character.color;
+			color.a = alpha;
+			Character.color = color;
+		}
+
+		// 换服装立绘：淡出 -> 换图 -> 淡回全不透明(255)
+		private void SwapCharacterSpriteWithFade(Sprite sprite)
+		{
+			if (Character == null) return;
+
+			Character.DOKill();
+			DOTween.Sequence()
+				.Append(Character.DOFade(0f, CharacterSpriteFadeDuration))
+				.AppendCallback(() => Character.sprite = sprite)
+				.Append(Character.DOFade(CharacterAlphaLifeGoal, CharacterSpriteFadeDuration).SetEase(Ease.OutSine));
 		}
 
 		#endregion
@@ -417,8 +439,6 @@ namespace QFramework.Example
 			{
 				case CreationStep.Name:
 					return new[] { UserName };
-				case CreationStep.Hairstyle:
-					return new[] { Hairstyle };
 				case CreationStep.Outfit:
 					return new[] { Outfit };
 				case CreationStep.Major:
@@ -510,6 +530,7 @@ namespace QFramework.Example
 		protected override void OnClose()
 		{
 			KillAllStepTweens();
+			if (Character != null) Character.DOKill();
 		}
 
 		// 创建完成：进入HomePanel并关闭自己
@@ -518,8 +539,22 @@ namespace QFramework.Example
 		private void OnCreationDone()
 		{
 			Debug.Log("[UINewCharacterPanel] Character creation done.");
-			UIKit.OpenPanelAsync<UIHomePanel>().ToAction().StartCurrentScene();
-			CloseSelf();
+
+			// 走到Done才算真正建好角色；中途退出不会置这个标记，下次进游戏会重新创角
+			this.GetModel<PlayerModel>().MarkCharacterCreated();
+
+			// 新角色的专业/状态/日期同步给网页端，不用等到第一次月结算
+			this.GetSystem<PlayFabSyncSystem>().UploadPlayerState();
+
+			// 黑屏遮住创角界面的消失，再淡出到剧情。
+			// 剧情结束后的"黑屏->回主界面"由PlotSystem统一处理，这里只说明结束后去哪
+			this.GetSystem<ScreenTransitionSystem>().FadeThrough(onBlackout: () =>
+			{
+				CloseSelf();
+
+				this.SendCommand(new PlayPlotCommand(PlotTrigger.OnCreationDone,
+					onFinished: () => UIKit.OpenPanelAsync<UIHomePanel>().ToAction().StartCurrentScene()));
+			});
 		}
 	}
 }

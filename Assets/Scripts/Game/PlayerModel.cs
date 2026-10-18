@@ -6,7 +6,8 @@ using QFramework;
 
 public class PlayerModel : AbstractModel
 {
-    public BindableProperty<long> Today { get; } = new BindableProperty<long>(1735660800);
+    // 当前游戏日期，yyyyMMdd（与Weather表的dateToRead同格式）
+    public BindableProperty<int> Today { get; } = new BindableProperty<int>(LoadingSystem.DefaultStartDate);
     public BindableProperty<cfg.Data.WeatherConfig> TodaysWeatherData { get; } = new BindableProperty<cfg.Data.WeatherConfig>();
 
     // 玩家当前选中的游戏胜利Goal，月结算的胜负判定按它来
@@ -27,6 +28,8 @@ public class PlayerModel : AbstractModel
     // Major/LifeGoal存的是TbMajor/TbLifeGoal的id，显示名去表里查
     public const string MajorKey = "Character_MajorId";
     public const string LifeGoalKey = "Character_LifeGoalId";
+    // 只有真正走完创角(到Done)才置true；中途退出不算，下次重新创角
+    public const string CreatedKey = "Character_Created";
 
     public BindableProperty<string> CharacterName { get; } = new BindableProperty<string>("");
     public BindableProperty<int> HairstyleId { get; } = new BindableProperty<int>();
@@ -34,8 +37,13 @@ public class PlayerModel : AbstractModel
     public BindableProperty<int> MajorId { get; } = new BindableProperty<int>();
     public BindableProperty<int> LifeGoalId { get; } = new BindableProperty<int>();
 
-    // 是否已创建过角色（有名字即视为创建过），首次进游戏时决定去创角面板还是HomePanel
-    public bool HasCharacter => !string.IsNullOrEmpty(CharacterName.Value);
+    // 是否已【完整】创建过角色：只认"走完创角流程"这个标记，不看名字——
+    // 否则玩家刚填完名字就退出，下次会被当成已创建、带着残缺数据直接进游戏
+    private bool _created;
+    public bool HasCharacter => _created;
+
+    // 走到Done step时调用：标记创角真正完成并存档
+    public void MarkCharacterCreated() { _created = true; ES3.Save(CreatedKey, true); }
 
     public void SetCharacterName(string value) { CharacterName.Value = value; ES3.Save(NameKey, value); }
     public void SetHairstyle(int id) { HairstyleId.Value = id; ES3.Save(HairstyleKey, id); }
@@ -92,5 +100,6 @@ public class PlayerModel : AbstractModel
         OutfitId.Value = ES3.Load(OutfitKey, 0);
         MajorId.Value = ES3.Load(MajorKey, 0);
         LifeGoalId.Value = ES3.Load(LifeGoalKey, 0);
+        _created = ES3.Load(CreatedKey, false);
     }
 }

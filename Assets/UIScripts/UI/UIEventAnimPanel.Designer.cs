@@ -5,7 +5,7 @@ using QFramework;
 
 namespace QFramework.Example
 {
-	// Generate Id:dfea9597-1d2b-4580-8447-e11615bacdf3
+	// Generate Id:ce77a214-8785-4723-b21e-84d753298fd3
 	public partial class UIEventAnimPanel
 	{
 		public const string Name = "UIEventAnimPanel";
@@ -15,9 +15,21 @@ namespace QFramework.Example
 		[SerializeField]
 		public UnityEngine.UI.Image Character;
 		[SerializeField]
-		public TMPro.TextMeshProUGUI SumInfo;
+		public TMPro.TextMeshProUGUI WeekInfo;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI EventDataName;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI EventDataIncrease;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI EventDataDecrease;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI SuccessFailure;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI GoalDisplay;
 		[SerializeField]
 		public TMPro.TextMeshProUGUI TodaysDate;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI TodaysYear;
 		
 		private UIEventAnimPanelData mPrivateData = null;
 		
@@ -25,8 +37,14 @@ namespace QFramework.Example
 		{
 			Background = null;
 			Character = null;
-			SumInfo = null;
+			WeekInfo = null;
+			EventDataName = null;
+			EventDataIncrease = null;
+			EventDataDecrease = null;
+			SuccessFailure = null;
+			GoalDisplay = null;
 			TodaysDate = null;
+			TodaysYear = null;
 			
 			mData = null;
 		}

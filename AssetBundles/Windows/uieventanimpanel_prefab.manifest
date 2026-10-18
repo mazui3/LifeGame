@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 4146713624
+CRC: 536563390
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: ffc7ef8bc824ab0626c5b78817b9d145
+    Hash: 1be439ad528ee660624761c19ad70a4e
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 10dbe26717730ca03df7eeca973945e7
+    Hash: ac8213f5f79bb2a396928f6b5badb37e
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: ffc7ef8bc824ab0626c5b78817b9d145
+    Hash: 1be439ad528ee660624761c19ad70a4e
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -20,16 +20,26 @@ ClassTypes:
   Script: {instanceID: 0}
 - Class: 48
   Script: {instanceID: 0}
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 111
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
 - Class: 114
-  Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
-- Class: 114
   Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: ab1d3a951501ecd499e3372034f0098e, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: b4459be7c2957bb4fbb6fbb8eda09ee8, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: 0d51f3a7c41ab0346b49ae50d456bece, type: 3}
 - Class: 114

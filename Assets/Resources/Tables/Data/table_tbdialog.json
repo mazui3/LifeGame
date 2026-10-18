@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "name": "TalkToTV",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 1,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_flower"
+      },
+      {
+        "id": 2,
+        "text": "Aenean vitae lectus nibh. Maecenas vehicula sem sit amet pretium vulputate.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 3,
+        "text": "Phasellus et lacus leo.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 4,
+        "text": "Sed laoreet gravida est, vitae placerat elit euismod sit amet.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_star"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "ThoughtInBath",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 5,
+        "text": "Etiam id dictum magna, sed rhoncus dui.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_flower"
+      },
+      {
+        "id": 6,
+        "text": "Ut tempus condimentum lacus, ac mollis justo varius non. ",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 7,
+        "text": "Morbi pharetra ex nisl, vitae convallis lacus pellentesque tempor.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_sleep"
+      },
+      {
+        "id": 8,
+        "text": "Donec quis mauris sem. Nulla volutpat mattis mi, tincidunt feugiat nisl dictum ac.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 9,
+        "text": "Fusce ultricies dignissim enim, quis blandit ex.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_sleep"
+      },
+      {
+        "id": 10,
+        "text": "In sed lorem in ante vestibulum elementum.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  }
+]

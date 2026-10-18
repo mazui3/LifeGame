@@ -1,17 +1,27 @@
 [
   {
-    "id": 0,
-    "name": "Outift1",
-    "asset": "Sprites/Outfit1"
-  },
-  {
     "id": 1,
-    "name": "Outift2",
-    "asset": "Sprites/Outfit2"
+    "name": "Outift1",
+    "asset": "Sprites/Char01"
   },
   {
     "id": 2,
+    "name": "Outift2",
+    "asset": "Sprites/Char02"
+  },
+  {
+    "id": 3,
     "name": "Outift3",
-    "asset": "Sprites/Outfit3"
+    "asset": "Sprites/Char03"
+  },
+  {
+    "id": 4,
+    "name": "Outift2",
+    "asset": "Sprites/Char04"
+  },
+  {
+    "id": 5,
+    "name": "Outift3",
+    "asset": "Sprites/Char05"
   }
 ]

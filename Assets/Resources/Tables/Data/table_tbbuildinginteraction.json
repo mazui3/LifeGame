@@ -1,0 +1,94 @@
+[
+  {
+    "id": 1,
+    "name": "bank",
+    "greetingMsgDefault": "Hello, how can I help you today?",
+    "background": "Sprites/Background_Bank",
+    "interactOptions": [
+      {
+        "option": "option1",
+        "unlockCondition": [
+          0
+        ],
+        "unlockConditionParam": [
+          "None"
+        ],
+        "chosenContext": "msg for option1"
+      },
+      {
+        "option": "option2",
+        "unlockCondition": [
+          0
+        ],
+        "unlockConditionParam": [
+          "None"
+        ],
+        "chosenContext": "msg for option2"
+      },
+      {
+        "option": "option3",
+        "unlockCondition": [
+          0
+        ],
+        "unlockConditionParam": [
+          "None"
+        ],
+        "chosenContext": "msg for option3"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "hospital",
+    "greetingMsgDefault": "Do you need help?",
+    "background": "Sprites/Background_Hospital",
+    "interactOptions": [
+      {
+        "option": "option1",
+        "unlockCondition": [
+          0
+        ],
+        "unlockConditionParam": [
+          "None"
+        ],
+        "chosenContext": "msg for option1"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "grocery",
+    "greetingMsgDefault": "uhh?",
+    "background": "Sprites/Background_Gorcery",
+    "interactOptions": [
+      {
+        "option": "option1",
+        "unlockCondition": [
+          0
+        ],
+        "unlockConditionParam": [
+          "None"
+        ],
+        "chosenContext": "msg for option1"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "library",
+    "greetingMsgDefault": "…...",
+    "background": "Sprites/Background_Library",
+    "interactOptions": [
+      {
+        "option": "option2",
+        "unlockCondition": [
+          0
+        ],
+        "unlockConditionParam": [
+          "None"
+        ],
+        "chosenContext": "msg for option2"
+      }
+    ]
+  }
+]

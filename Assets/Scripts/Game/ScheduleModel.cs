@@ -143,6 +143,7 @@ public class ScheduleModel : AbstractModel, IScheduleModel
                 if (target != null)
                 {
                     dayList.Remove(target);
+                    ES3.Save(SaveKey, _monthlyData); // 玩家手动删掉的，立刻存档
                     return true;
                 }
             }

@@ -1,4 +1,4 @@
-// Generate Id:b69c3400-11c5-4aab-b088-d2c477610fc7
+// Generate Id:3bc8e0f3-e7b0-44f6-a379-6c4107ac23dd
 using UnityEngine;
 
 // 1.请在菜单 编辑器扩展/Namespace Settings 里设置命名空间
@@ -8,6 +8,8 @@ namespace QFramework.Example
 	public partial class GoalItem
 	{
 		public TMPro.TextMeshProUGUI Text;
+		
+		public UnityEngine.UI.Toggle Toggle;
 		
 	}
 }

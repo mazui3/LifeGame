@@ -6,6 +6,13 @@ using cfg.Enum;
 using QFramework;
 using UnityEngine;
 
+public enum TrendDirection
+{
+    Tie,
+    Up,
+    Down
+}
+
 // SystemData的访问总台：数值本体住在各领域Model里(MoneyModel/HealthModel/...)，
 // 各DataSystem启动时把自己管的枚举注册进来，这里只负责按枚举分发读写，不认识任何具体数值
 public class SystemDataSystem : AbstractSystem
@@ -50,11 +57,43 @@ public class SystemDataSystem : AbstractSystem
 
     public int GetSystemDataValue(SystemDataType type)
     {
-        if (_properties.TryGetValue(type, out var property)) return property.Value;
-        if (_getters.TryGetValue(type, out var getter)) return getter();
+        if (TryGetSystemDataValue(type, out int value)) return value;
 
         Debug.LogError($"没有注册SystemDataType读取器: {type}");
         return 0;
+    }
+
+    // 不报错版：Relationship/Knowledge这类还没有标量读取器的数据会返回false
+    public bool TryGetSystemDataValue(SystemDataType type, out int value)
+    {
+        if (_properties.TryGetValue(type, out var property)) { value = property.Value; return true; }
+        if (_getters.TryGetValue(type, out var getter)) { value = getter(); return true; }
+
+        value = 0;
+        return false;
+    }
+
+    // 月结算前拍一张所有数值的快照，之后UI就能显示"这个月涨了还是跌了"
+    public void TakeMonthlySnapshot()
+    {
+        var snapshot = new Dictionary<int, int>();
+        foreach (SystemDataType type in System.Enum.GetValues(typeof(SystemDataType)))
+        {
+            if (type == SystemDataType.None) continue;
+            if (TryGetSystemDataValue(type, out int value)) snapshot[(int)type] = value;
+        }
+        this.GetModel<SystemDataModel>().SaveSnapshot(snapshot);
+    }
+
+    // 与上月快照相比的涨跌。没有快照或读不到当前值时算持平
+    public TrendDirection GetTrend(SystemDataType type)
+    {
+        if (!TryGetSystemDataValue(type, out int current)) return TrendDirection.Tie;
+        if (!this.GetModel<SystemDataModel>().TryGetSnapshot(type, out int previous)) return TrendDirection.Tie;
+
+        if (current > previous) return TrendDirection.Up;
+        if (current < previous) return TrendDirection.Down;
+        return TrendDirection.Tie;
     }
 
     // 解锁状态占位：NeedUnlock的数据暂时一律视为未解锁

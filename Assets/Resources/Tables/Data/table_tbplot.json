@@ -1,0 +1,117 @@
+[
+  {
+    "id": 1,
+    "name": "Init",
+    "triggerType": 1,
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [],
+    "onceOnly": true,
+    "plots": [
+      {
+        "id": 1,
+        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      },
+      {
+        "id": 2,
+        "text": "Aenean vitae lectus nibh. Maecenas vehicula sem sit amet pretium vulputate.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 0
+      },
+      {
+        "id": 3,
+        "text": "Phasellus et lacus leo.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 4,
+        "text": "Sed laoreet gravida est, vitae placerat elit euismod sit amet.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 3
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Welcome",
+    "triggerType": 2,
+    "triggerCondition": [
+      13
+    ],
+    "triggerParam": [
+      "3"
+    ],
+    "onceOnly": true,
+    "plots": [
+      {
+        "id": 5,
+        "text": "Etiam id dictum magna, sed rhoncus dui.",
+        "background": "Sprites/TestBackground",
+        "anchor": 2,
+        "display": 0
+      },
+      {
+        "id": 6,
+        "text": "Ut tempus condimentum lacus, ac mollis justo varius non. ",
+        "background": "Sprites/TestBackground",
+        "anchor": 3,
+        "display": 0
+      },
+      {
+        "id": 7,
+        "text": "Morbi pharetra ex nisl, vitae convallis lacus pellentesque tempor.",
+        "background": "Sprites/TestBackground",
+        "anchor": 4,
+        "display": 0
+      },
+      {
+        "id": 8,
+        "text": "Donec quis mauris sem. Nulla volutpat mattis mi, tincidunt feugiat nisl dictum ac.",
+        "background": "Sprites/TestBackground",
+        "anchor": 5,
+        "display": 0
+      },
+      {
+        "id": 9,
+        "text": "Fusce ultricies dignissim enim, quis blandit ex.",
+        "background": "Sprites/TestBackground",
+        "anchor": 6,
+        "display": 0
+      },
+      {
+        "id": 10,
+        "text": "In sed lorem in ante vestibulum elementum.",
+        "background": "Sprites/TestBackground",
+        "anchor": 7,
+        "display": 0
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Previously",
+    "triggerType": 3,
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [],
+    "onceOnly": false,
+    "plots": [
+      {
+        "id": 11,
+        "text": "Previously in Sandbox city…",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      }
+    ]
+  }
+]

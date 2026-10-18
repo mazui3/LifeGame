@@ -12,6 +12,7 @@ public class Global : Architecture<Global>
         AudioKit.PlaySoundMode = AudioKit.PlaySoundModes.IgnoreSameSoundInSoundFrames;
         RegisterSystem(new GameFlowSystem());
         RegisterSystem(new LoadingSystem());
+        RegisterSystem(new PlayFabSyncSystem());
         RegisterModel(new PlayerModel());
         
         RegisterSystem(new ScheduleSystem());
@@ -19,6 +20,16 @@ public class Global : Architecture<Global>
 
         RegisterSystem(new SystemDataSystem());
         RegisterSystem(new ConditionSystem());
+        RegisterSystem(new SearchStatsSystem());
+        RegisterSystem(new ScreenTransitionSystem());
+        RegisterSystem(new MapSystem());
+
+        RegisterSystem(new PlotSystem());
+        RegisterModel(new PlotModel());
+
+        RegisterSystem(new DialogSystem());
+        RegisterSystem(new ScriptedDialogSystem());
+        RegisterSystem(new DialogCameraSystem());
         RegisterSystem(new GameEventSystem());
         
         RegisterSystem(new HealthSystem());

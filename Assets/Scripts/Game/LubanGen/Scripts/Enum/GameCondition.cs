@@ -40,6 +40,13 @@ namespace cfg.Enum
         WealthAbove = 9,
         WealthBelow = 10,
         LiveTill = 11,
+        GoodWeather = 12,
+        AfterCertainMonths = 13,
+        BackToSchool = 14,
+        /// <summary>
+        /// needParam, undergradate, master, college, phd
+        /// </summary>
+        AttachinDegree = 15,
         AlwaysFalse = 99,
     }
 

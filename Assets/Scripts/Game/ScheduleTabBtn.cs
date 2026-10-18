@@ -1,4 +1,7 @@
+using System;
+using cfg.Enum;
 using UnityEngine;
+using UnityEngine.UI;
 using QFramework;
 
 // 1.请在菜单 编辑器扩展/Namespace Settings 里设置命名空间
@@ -7,9 +10,23 @@ namespace QFramework.Example
 {
 	public partial class ScheduleTabBtn : ViewController
 	{
-		void Start()
+		public event Action<ScheduleType> OnClicked;
+
+		private ScheduleType _category;
+
+		private void Awake()
 		{
-			// Code Here
+			// Button和本脚本同挂在prefab根上，直接取
+			GetComponent<Button>().onClick.AddListener(() => OnClicked?.Invoke(_category));
+		}
+
+		// background为null时保持prefab里的原图
+		public void Bind(ScheduleType category, Sprite background)
+		{
+			_category = category;
+			Name.text = category.ToString();
+
+			if (background != null) GetComponent<Image>().sprite = background;
 		}
 	}
 }

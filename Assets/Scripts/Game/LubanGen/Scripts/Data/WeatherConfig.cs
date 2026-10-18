@@ -19,6 +19,7 @@ public sealed partial class WeatherConfig : Luban.BeanBase
     {
         { if(!_buf["id"].IsNumber) { throw new SerializationException(); }  Id = _buf["id"]; }
         { if(!_buf["date"].IsNumber) { throw new SerializationException(); }  Date = _buf["date"]; }
+        { if(!_buf["dateToRead"].IsNumber) { throw new SerializationException(); }  DateToRead = _buf["dateToRead"]; }
         { if(!_buf["DayofWeek"].IsNumber) { throw new SerializationException(); }  DayofWeek = (Enum.DayofWeek)_buf["DayofWeek"].AsInt; }
         { if(!_buf["isDayOff"].IsBoolean) { throw new SerializationException(); }  IsDayOff = _buf["isDayOff"]; }
         { if(!_buf["ifIsHoliday"].IsString) { throw new SerializationException(); }  IfIsHoliday = _buf["ifIsHoliday"]; }
@@ -34,6 +35,7 @@ public sealed partial class WeatherConfig : Luban.BeanBase
 
     public readonly int Id;
     public readonly long Date;
+    public readonly int DateToRead;
     public readonly Enum.DayofWeek DayofWeek;
     public readonly bool IsDayOff;
     public readonly string IfIsHoliday;
@@ -59,6 +61,7 @@ public sealed partial class WeatherConfig : Luban.BeanBase
         return "{ "
         + "id:" + Id + ","
         + "date:" + Date + ","
+        + "dateToRead:" + DateToRead + ","
         + "DayofWeek:" + DayofWeek + ","
         + "isDayOff:" + IsDayOff + ","
         + "ifIsHoliday:" + IfIsHoliday + ","

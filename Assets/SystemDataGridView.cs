@@ -20,6 +20,7 @@ public class SystemDataGridView : MonoBehaviour
         public SystemDataConfig Config;
         public int Value;
         public bool IsFavourite;
+        public Sprite Trend; // 与上月比的涨跌图标
     }
 
     public void Render(IReadOnlyList<Entry> entries)
@@ -39,7 +40,7 @@ public class SystemDataGridView : MonoBehaviour
             _itemPool[i].gameObject.SetActive(active);
             if (active)
             {
-                _itemPool[i].Bind(entries[i].Config, entries[i].Value, entries[i].IsFavourite);
+                _itemPool[i].Bind(entries[i].Config, entries[i].Value, entries[i].IsFavourite, entries[i].Trend);
             }
         }
     }

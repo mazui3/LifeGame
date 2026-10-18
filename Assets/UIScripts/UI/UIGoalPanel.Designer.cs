@@ -5,15 +5,15 @@ using QFramework;
 
 namespace QFramework.Example
 {
-	// Generate Id:1ac0c004-a79c-4ed3-9d2a-ddf6c7850a97
+	// Generate Id:5c6ab081-378e-43d5-8af7-b72b9029a94d
 	public partial class UIGoalPanel
 	{
 		public const string Name = "UIGoalPanel";
 		
 		[SerializeField]
-		public TMPro.TextMeshProUGUI TheGoal;
+		public TMPro.TextMeshProUGUI GoalExplanationText;
 		[SerializeField]
-		public TMPro.TextMeshProUGUI GoalExplanation;
+		public TMPro.TextMeshProUGUI TheGoalText;
 		[SerializeField]
 		public RectTransform GoalForSelect;
 		[SerializeField]
@@ -23,8 +23,8 @@ namespace QFramework.Example
 		
 		protected override void ClearUIComponents()
 		{
-			TheGoal = null;
-			GoalExplanation = null;
+			GoalExplanationText = null;
+			TheGoalText = null;
 			GoalForSelect = null;
 			BackBtn = null;
 			

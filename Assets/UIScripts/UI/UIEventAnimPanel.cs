@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 using QFramework;
@@ -18,12 +17,16 @@ namespace QFramework.Example
 	{
 		public IArchitecture GetArchitecture() => Global.Interface;
 
+		[SerializeField] private Button skipButton; // 播片时按它跳过剩余，直接去summary(保留计算)
+
 		// 每个Event的结算画面停留时长（秒）
 		private const float SecondsPerEvent = 2f;
 		private const float FadeDuration = 0.6f;  // 背景淡入/淡出时长
 		private const float SlideDuration = 0.5f; // 立绘滑入时长
+		private const float NewDateHoldSeconds = 1.5f; // 播完后停留、展示新日期的时长
 
 		private Vector2 _charHomePos; // 立绘在prefab里摆的原位，滑入动画的终点
+		private Animation _successFailureAnim; // SuccessFailure上挂的Animation(SuccessAnim)，成功时play一遍
 
 		// 报告里的Event被拍平成一条条待播内容，播到哪条就应用哪条的数值
 		private readonly List<EventSettleResult> _playQueue = new List<EventSettleResult>();
@@ -35,6 +38,13 @@ namespace QFramework.Example
 		{
 			mData = uiData as UIEventAnimPanelData ?? new UIEventAnimPanelData();
 			_charHomePos = Character.rectTransform.anchoredPosition;
+			if (SuccessFailure != null) _successFailureAnim = SuccessFailure.GetComponent<Animation>();
+
+			if (skipButton != null)
+			{
+				skipButton.onClick.RemoveAllListeners();
+				skipButton.onClick.AddListener(Skip);
+			}
 		}
 
 		protected override void OnOpen(IUIData uiData = null)
@@ -56,6 +66,54 @@ namespace QFramework.Example
 			_appliedCount++;
 		}
 
+		// 信息栏：第几周、event名、涨(++)/跌(--)的数据、成败。数据涨跌的计算在ScheduleSystem里，UI只负责显示
+		private void RenderEventInfo(EventSettleResult result, string weekLabel)
+		{
+			WeekInfo.text = weekLabel;
+			EventDataName.text = result.Config.Name;
+			// 成功不少于失败算成功，与上面选立绘的口径一致
+			bool succeeded = result.Succeeded >= result.Failed;
+			SuccessFailure.text = succeeded ? "Success!!" : "Failure!!";
+
+			// 成功时把SuccessAnim从头播一遍(每条event各播一次)；失败暂时不动
+			if (succeeded && _successFailureAnim != null)
+			{
+				_successFailureAnim.Rewind();
+				_successFailureAnim.Play();
+			}
+
+			// 本条event本周的净收支(算法在MonthSettleReport，播片和月总结共用)
+			var outcomes = MonthSettleReport.ComputeOutcomes(
+				result.Config, result.Triggered, result.Succeeded,
+				this.GetSystem<SystemDataSystem>(), TableManager.Instance.Tables.TbSystemData);
+
+			var increases = new List<string>();
+			var decreases = new List<string>();
+			foreach (var outcome in outcomes)
+			{
+				if (outcome.Amount > 0) increases.Add(outcome.DataField + "++");
+				else if (outcome.Amount < 0) decreases.Add(outcome.DataField + "--");
+			}
+
+			EventDataIncrease.text = string.Join(", ", increases);
+			EventDataDecrease.text = string.Join(", ", decreases);
+
+			// 改完字立刻重建一次布局：绕开TMP当帧preferred尺寸滞后，避免三段文字重叠。
+			// EventDataName等三个text同在DataInfo(挂Horizontal Layout Group)下，对它们的父级重建即可
+			if (EventDataName != null)
+				LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)EventDataName.transform.parent);
+		}
+
+		// 跳过剩余播片，但保留计算：把没播的event结算全部补齐再直接收场去summary
+		private void Skip()
+		{
+			if (_finished) return; // 已经播完/正在收尾就不重复
+
+			StopAllCoroutines();  // 停掉播片协程(不再逐条播)
+			FinishSettlement();   // 补齐剩余的ApplyResult(计算一条不落) + 通知OnFinished
+			CloseSelf();          // 直接关面板去summary(OnClose会再兜底一次，FinishSettlement幂等)
+		}
+
 		// 播放中途被关掉时，剩下没播的也要把账结清，否则玩家白干一个月
 		private void FinishSettlement()
 		{
@@ -72,10 +130,6 @@ namespace QFramework.Example
 
 		private IEnumerator PlayReport(MonthSettleReport report)
 		{
-			// "Jan 2025"这样的月份标签，和UIHomePanel的日期显示同风格
-			var monthLabel = new DateTime(report.Year, report.Month, 1)
-				.ToString("MMM yyyy", CultureInfo.InvariantCulture);
-
 			// 先拍平成播放队列：没触发的Event既不显示、也没有任何数值要结算，直接排除
 			_playQueue.Clear();
 			_weekLabels.Clear();
@@ -87,7 +141,7 @@ namespace QFramework.Example
 					if (result.Triggered == 0) continue;
 
 					_playQueue.Add(result);
-					_weekLabels.Add($"{monthLabel} {Ordinal(week.WeekIndex)} Week");
+					_weekLabels.Add($"{Ordinal(week.WeekIndex)} Week"); // WeekInfo只显示第几周
 				}
 			}
 
@@ -99,8 +153,8 @@ namespace QFramework.Example
 					// 播到这一条才结算这一条的数值，玩家能看着钱一周周涨上去
 					ApplyResult(result);
 
-					TodaysDate.text = _weekLabels[i];
-					SumInfo.text = $"{result.Config.Name} trigger{result.Triggered}/{result.Scheduled}(success{result.Succeeded}, fail{result.Failed})";
+					// 更新本条event的信息栏：第几周、event名、涨(++)跌(--)的数据、成败
+					RenderEventInfo(result, _weekLabels[i]);
 
 					// 成功不少于失败用成功立绘，否则用失败立绘；背景不分成败
 					var charPath = result.Succeeded >= result.Failed
@@ -115,7 +169,11 @@ namespace QFramework.Example
 					Background.color = new Color(bgColor.r, bgColor.g, bgColor.b, 0f);
 					Background.DOFade(1f, FadeDuration).SetEase(Ease.OutSine);
 
-					// 立绘从面板右侧外滑入到原位
+					// 立绘从面板右侧外滑入到原位（上一页把它淡出了，这里要复原）
+					Character.DOKill();
+					var charColor = Character.color;
+					Character.color = new Color(charColor.r, charColor.g, charColor.b, 1f);
+
 					var charRect = Character.rectTransform;
 					charRect.DOKill();
 					float slideOffset = 50f;//((RectTransform)transform).rect.width;
@@ -125,14 +183,22 @@ namespace QFramework.Example
 					// 停留展示
 					yield return new WaitForSeconds(SecondsPerEvent);
 
-					// 背景淡出，收尾后再切下一条
+					// 背景和立绘一起淡出，收尾后再切下一条
+					// （只淡背景的话，会出现"背景黑了但人还站着"的穿帮）
 					Background.DOKill();
+					Character.DOKill();
 					Background.DOFade(0f, FadeDuration).SetEase(Ease.InSine);
+					Character.DOFade(0f, FadeDuration).SetEase(Ease.InSine);
 					yield return new WaitForSeconds(FadeDuration);
 				}
 			}
 
-			FinishSettlement(); // 所有周播完，通知发起方收尾
+			// 所有周播完，通知发起方收尾：日期在这一刻推进到下个月，
+			// 面板里的Goals组件订阅了PlayerModel.Today，会立刻刷新成新日期
+			FinishSettlement();
+
+			// 停一下让玩家看清新日期，再关面板
+			yield return new WaitForSeconds(NewDateHoldSeconds);
 			CloseSelf();
 		}
 

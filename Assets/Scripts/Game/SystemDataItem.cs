@@ -36,12 +36,16 @@ namespace QFramework.Example
 			});
 		}
 
-		public void Bind(SystemDataConfig config, int value, bool isFavourite)
+		public void Bind(SystemDataConfig config, int value, bool isFavourite, Sprite trend)
 		{
 			_config = config;
 			Name.text = config.Name;
 			Number.text = value.ToString();
 			_favouriteButton.image.color = isFavourite ? FavouriteOnColor : _favouriteOffColor;
+
+			// 趋势图没加载到时隐藏，避免显示白块
+			Trend.sprite = trend;
+			Trend.enabled = trend != null;
 		}
 	}
 }

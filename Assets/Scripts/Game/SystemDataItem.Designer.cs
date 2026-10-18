@@ -1,4 +1,4 @@
-// Generate Id:c357b55f-a4e4-4ac2-b5d0-75b017a7bd0f
+// Generate Id:716575b7-aeca-4615-9701-6277911b23c0
 using UnityEngine;
 
 // 1.请在菜单 编辑器扩展/Namespace Settings 里设置命名空间
@@ -12,6 +12,8 @@ namespace QFramework.Example
 		public TMPro.TextMeshProUGUI Number;
 		
 		public RectTransform Favourite;
+		
+		public UnityEngine.UI.Image Trend;
 		
 	}
 }

@@ -1,17 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using cfg.Enum;
 using PlayFab;
 using PlayFab.ClientModels;
 using QFramework;
 using QFramework.Example;
 using UnityEngine;
 
+// 这一轮加载是为了什么。注意：切换地图不走这里——那是MapSystem的职责，
+// 它自己加载地图prefab并用圆形遮罩过场，不需要走登录/拉存档这套流程
 public enum LoadingType
 {
-    Init,
-    Map,
-    Date,
+    Init,   // 游戏刚启动
+    Date,   // 跨天/跨月，需要重新处理日期
     Default
 }
 	
@@ -35,10 +37,11 @@ public class LoadingSystem : AbstractSystem, IController
     public const string SearchKeywordDictKey = "SearchKeywordDict";
     public const string SearchCategoryDictKey = "SearchCategoryDict";
 
-    // 本地存档中玩家当前游戏日期（unix 时间戳，秒）的 ES3 key
-    public const string PlayerTodayDateKey = "PlayerTodayDate";
+    // 本地存档中玩家当前游戏日期（yyyyMMdd，与Weather表的dateToRead同格式）的 ES3 key
+    // 注：key换过名字，旧存档里"PlayerTodayDate"存的是unix时间戳，格式不同，不再读取
+    public const string PlayerTodayDateKey = "PlayerTodayDate_yyyyMMdd";
     // 首次进入游戏、存档中没有日期记录时，默认从 2025-01-01 开始
-    public const long DefaultStartDate = 1735660800;
+    public const int DefaultStartDate = 20250101;
     // 玩家出生年：2025年开局时25岁。年龄 = 当前游戏年份 - PlayerBirthYear
     public const int PlayerBirthYear = 2000;
 
@@ -59,6 +62,15 @@ public class LoadingSystem : AbstractSystem, IController
     public void ChangeState(LoadingSteps newState)
     {
         mFSM.ChangeState(newState);
+    }
+
+    // 与PlayFab同步完（成功或失败）之后该去哪一步：
+    // 只有 Init / Date 需要处理日期逻辑，其他情况直接去加载资源
+    private void GoToStateAfterSync(FSM<LoadingSteps> fsm)
+    {
+        fsm.ChangeState(_loadingType == LoadingType.Init || _loadingType == LoadingType.Date
+            ? LoadingSteps.ProcessDate
+            : LoadingSteps.LoadAsset);
     }
     
     private void SetUpFsm()
@@ -104,83 +116,20 @@ public class LoadingSystem : AbstractSystem, IController
     
     private class StateCallingPlayFab : AbstractState<LoadingSteps, LoadingSystem>
     {
-        string _playFabEmail;
         public StateCallingPlayFab(FSM<LoadingSteps> fsm, LoadingSystem target) : base(fsm, target)
         {
         }
-        
+
         protected override void OnEnter()
         {
             base.OnEnter();
             Debug.Log("CallingPlayFab State");
 
-            string deviceId = SystemInfo.deviceUniqueIdentifier;
-            
-#if UNITY_ANDROID
-        var request = new LoginWithAndroidDeviceIDRequest
-        {
-            AndroidDeviceId = deviceId,
-            CreateAccount = true // 关键：如果不存在，则自动注册
-        };
-        PlayFabClientAPI.LoginWithAndroidDeviceID(request, OnLoginSuccess, OnLoginFailure);
-
-#elif UNITY_IOS
-        var request = new LoginWithIOSDeviceIDRequest
-        {
-            DeviceId = deviceId,
-            CreateAccount = true // 关键：如果不存在，则自动注册
-        };
-        PlayFabClientAPI.LoginWithIOSDeviceID(request, OnLoginSuccess, OnLoginFailure);
-
-#else
-            // 电脑端测试或其他平台，使用 CustomID
-            var request = new LoginWithCustomIDRequest
-            {
-                CustomId = deviceId,
-                CreateAccount = true
-            };
-            PlayFabClientAPI.LoginWithCustomID(request, OnLoginSuccess, OnLoginFailure);
-#endif
+            mOwner.GetSystem<PlayFabSyncSystem>().Login(
+                onSuccess: () => mFSM.ChangeState(LoadingSteps.DownloadData),
+                // 连不上PlayFab就跳过下载，直接用本地 ES3 数据继续加载
+                onFailure: _ => mOwner.GoToStateAfterSync(mFSM));
         }
-        
-        private void OnLoginSuccess(LoginResult result)
-        {
-            // 如果 NewlyCreated 为 true，说明是刚刚在后台“偷偷”注册成功
-            if (result.NewlyCreated)
-            {
-                Debug.Log($"[PlayFab] 新玩家注册并登录成功！PlayFabId: {result.PlayFabId}");
-                ES3.Save("PlayFabId", result.PlayFabId);
-            }
-            else
-            {
-                Debug.Log($"[PlayFab] 老玩家回归，登录成功！PlayFabId: {result.PlayFabId}");
-                ES3.Save("PlayFabId", result.PlayFabId);
-            }
-            
-            mFSM.ChangeState(LoadingSteps.DownloadData);
-        }
-
-        private void OnLoginFailure(PlayFabError error)
-        {
-            Debug.LogWarning("Something went wrong with your first API call.  :(");
-            Debug.LogWarning("Here's some debug information:"+ error.ErrorMessage);
-
-            // 没有连接上 PlayFab，跳过下载/同步，直接用本地 ES3 数据继续加载
-            if (mOwner.LoadingType == LoadingType.Init || mOwner.LoadingType == LoadingType.Date)
-            {
-                mFSM.ChangeState(LoadingSteps.ProcessDate);
-            }
-            else
-            {
-                mFSM.ChangeState(LoadingSteps.LoadAsset);
-            }
-        }
-        
-        protected override void OnExit()
-        {
-            base.OnExit();
-        }
-        
     }
     
     private class StateDownloadData : AbstractState<LoadingSteps, LoadingSystem>
@@ -192,83 +141,24 @@ public class LoadingSystem : AbstractSystem, IController
         protected override void OnEnter()
         {
             Debug.Log("DownloadData State");
-            
-            GetUserDataRequest request = new GetUserDataRequest();
-            
-            // Execute the Client API call
-            PlayFabClientAPI.GetUserData(request, OnDataReceived, OnDataError);
-        }
-        
-        // Success Callback
-        private void OnDataReceived(GetUserDataResult result)
-        {
-            Debug.Log("Successfully retrieved player data!");
 
-            // 用 PlayFab 上的最新数据清洗、覆盖本地 ES3 字典，保持两边同步
-            Dictionary<string, int> searchStats = result.Data != null && result.Data.ContainsKey("search_stats")
-                ? ParseCountDictionary(result.Data["search_stats"].Value)
-                : new Dictionary<string, int>();
-            ES3.Save(LoadingSystem.SearchKeywordDictKey, searchStats);
-            Debug.Log($"[PlayFab] search_stats 已同步到本地，共 {searchStats.Count} 项");
-
-            Dictionary<string, int> searchCate = result.Data != null && result.Data.ContainsKey("search_cate")
-                ? ParseCountDictionary(result.Data["search_cate"].Value)
-                : new Dictionary<string, int>();
-            ES3.Save(LoadingSystem.SearchCategoryDictKey, searchCate);
-            Debug.Log($"[PlayFab] search_cate 已同步到本地，共 {searchCate.Count} 项");
-
-            GoToNextState();
-        }
-
-                
-        // Failure Callback
-        private void OnDataError(PlayFabError error)
-        {
-            Debug.LogWarning("Error retrieving player data: " + error.GenerateErrorReport());
-
-            // 下载失败，跳过同步，直接用本地 ES3 数据继续加载，但日期处理逻辑仍需按 LoadingType 判断
-            GoToNextState();
-        }
-        
-        // 将 "key:count|key:count|..." 格式的字符串解析为 Dictionary<string, int>
-        private Dictionary<string, int> ParseCountDictionary(string raw)
-        {
-            var dict = new Dictionary<string, int>();
-            if (string.IsNullOrEmpty(raw)) return dict;
-
-            string[] pairs = raw.Split('|');
-            foreach (string pair in pairs)
-            {
-                if (string.IsNullOrEmpty(pair)) continue;
-
-                int separatorIndex = pair.LastIndexOf(':');
-                if (separatorIndex < 0) continue;
-
-                string key = pair.Substring(0, separatorIndex);
-                string valueStr = pair.Substring(separatorIndex + 1);
-
-                if (int.TryParse(valueStr, out int value))
+            var searchStats = mOwner.GetSystem<SearchStatsSystem>();
+            mOwner.GetSystem<PlayFabSyncSystem>().DownloadUserData(
+                onSuccess: data =>
                 {
-                    dict[key] = value;
-                }
-            }
+                    // 解析、覆盖本地ES3、刷新月度快照都收在SearchStatsSystem里
+                    searchStats.ApplyDownloadedData(data);
+                    GoToNextState();
+                },
+                // 下载失败就用本地 ES3 数据继续，流程照走；快照也用本地垫一份
+                onFailure: _ =>
+                {
+                    searchStats.RefreshSnapshot();
+                    GoToNextState();
+                });
+        }
 
-            return dict;
-        }
-        
-        // 下载成功/失败都要走到这里决定下一步：
-        // 只有 Init（游戏刚进入）才需要处理日期相关逻辑，其他 LoadingType（如切换地图）直接跳过
-        private void GoToNextState()
-        {
-            if (mOwner.LoadingType == LoadingType.Init || mOwner.LoadingType == LoadingType.Date)
-            {
-                mFSM.ChangeState(LoadingSteps.ProcessDate);
-            }
-            else
-            {
-                mFSM.ChangeState(LoadingSteps.LoadAsset);
-            }
-        }
+        private void GoToNextState() => mOwner.GoToStateAfterSync(mFSM);
     }
     
     // 仅在 LoadingType.Init（游戏刚进入）时会经过此状态，用于处理跨天/日期相关逻辑
@@ -282,9 +172,9 @@ public class LoadingSystem : AbstractSystem, IController
         {
             Debug.Log("ProcessDate State");
 
-            // 从 ES3 中读取玩家当前游戏日期，没有存档记录则从默认起始日期开始
-            long todayDate = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
-                ? ES3.Load<long>(LoadingSystem.PlayerTodayDateKey)
+            // 从 ES3 中读取玩家当前游戏日期(yyyyMMdd)，没有存档记录则从默认起始日期开始
+            int todayDate = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
+                ? ES3.Load<int>(LoadingSystem.PlayerTodayDateKey)
                 : LoadingSystem.DefaultStartDate;
 
             if (!ES3.KeyExists(LoadingSystem.PlayerTodayDateKey))
@@ -292,10 +182,9 @@ public class LoadingSystem : AbstractSystem, IController
                 ES3.Save(LoadingSystem.PlayerTodayDateKey, todayDate);
             }
 
-            // 通过 TableManager 从 Weather 表中找到当天对应的数据
-            // 两边都归一成DayKey再比：表里的时间戳带导表时区偏移，存档里可能有UTC零点的旧值
+            // 直接按dateToRead查表，两边都是yyyyMMdd，不需要任何换算
             var todaysWeatherData = TableManager.Instance.Tables.TbWeather.DataList
-                .FirstOrDefault(data => GameDate.ToDayKey(data.Date) == GameDate.ToDayKey(todayDate));
+                .FirstOrDefault(data => data.DateToRead == todayDate);
 
             if (todaysWeatherData != null)
             {
@@ -309,8 +198,8 @@ public class LoadingSystem : AbstractSystem, IController
             }
 
             // 当月的预设日程（工作日上班等）在这里补齐，幂等，重进游戏不会重复填
-            var today = GameDate.ToDate(todayDate);
-            mOwner.GetSystem<ScheduleSystem>().EnsureDefaultSchedules(today.Year, today.Month);
+            mOwner.GetSystem<ScheduleSystem>()
+                .EnsureDefaultSchedules(GameDate.YearOf(todayDate), GameDate.MonthOf(todayDate));
 
             mFSM.ChangeState(LoadingSteps.LoadAsset);
         }
@@ -325,7 +214,10 @@ public class LoadingSystem : AbstractSystem, IController
         protected override void OnEnter()
         {
             Debug.Log("LoadAsset State");
-            
+
+            // 目前没有需要在开机流程里预加载的资源，直接过。
+            // 预留给以后要提前加载的东西（比如常驻音效、图集）——
+            // 地图资源不在此列，那是MapSystem在切图时自己加载的
             mFSM.ChangeState(LoadingSteps.End);
         }
     }
@@ -344,18 +236,30 @@ public class LoadingSystem : AbstractSystem, IController
             UIKit.ClosePanel<UILoadingPanel>();
 
             // 只有从游戏刚启动（Init）走到这里时才需要打开面板，
-            // 切地图 / 换日期等其他 LoadingType 走到 End 不需要重新打开
+            // 换日期等其他 LoadingType 走到 End 不需要重新打开
             if (mOwner.LoadingType == LoadingType.Init)
             {
-                // 首次进游戏(还没创建过角色)先走创角流程，创角完成后由UINewCharacterPanel自己打开HomePanel
-                if (!mOwner.GetModel<PlayerModel>().HasCharacter)
+                var transition = mOwner.GetSystem<ScreenTransitionSystem>();
+
+                // 此刻屏幕上还盖着场景里那块开机黑幕。先用QF的黑幕淡黑（黑盖黑，看不出来），
+                // 在全黑时撤掉开机黑幕并打开该显示的界面，最后淡出——中间不会露出天空盒
+                transition.FadeThrough(onBlackout: () =>
                 {
-                    UIKit.OpenPanelAsync<UINewCharacterPanel>().ToAction().StartCurrentScene();
-                }
-                else
-                {
-                    UIKit.OpenPanelAsync<UIHomePanel>().ToAction().StartCurrentScene();
-                }
+                    transition.HideStartupCurtain();
+
+                    // 首次进游戏(还没创建过角色)先走创角流程，创角完成后由UINewCharacterPanel自己打开HomePanel
+                    if (!mOwner.GetModel<PlayerModel>().HasCharacter)
+                    {
+                        UIKit.OpenPanelAsync<UINewCharacterPanel>().ToAction().StartCurrentScene();
+                    }
+                    else
+                    {
+                        // 老玩家回归：先播BackToGame剧情（"上次我们..."），播完再进主界面。
+                        // 剧情结束后的黑屏切换由PlotSystem统一处理
+                        mOwner.SendCommand(new PlayPlotCommand(PlotTrigger.BackToGame,
+                            onFinished: () => UIKit.OpenPanelAsync<UIHomePanel>().ToAction().StartCurrentScene()));
+                    }
+                });
             }
 
             // 加载流程走完，FSM 回到 Idle，恢复到待命状态，等待下一次 LoadFromXxx() 触发

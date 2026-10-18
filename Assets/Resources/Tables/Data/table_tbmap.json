@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "Home",
+    "Prefab": "Models/HomeMap"
+  },
+  {
+    "id": 2,
+    "name": "City",
+    "Prefab": "Models/CityMapInit"
+  },
+  {
+    "id": 3,
+    "name": "Downtown",
+    "Prefab": "Models/CityMapCentral"
+  }
+]

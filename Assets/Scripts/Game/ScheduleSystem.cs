@@ -9,32 +9,63 @@ using QFramework;
 
 public class ScheduleSystem : AbstractSystem
 {
-    protected override void OnInit() { }
-
-    // 条件检查统一走ConditionSystem，这里只是Schedule口径的薄包装
-    public bool CheckAllConditions(ScheduleConfig cfg)
+    // 恶劣天气：这些之外都算好天气
+    private static readonly HashSet<WeatherCondition> BadWeathers = new HashSet<WeatherCondition>
     {
-        return this.GetSystem<ConditionSystem>()
-            .CheckAll(cfg.PreCondition, cfg.PreConditionParam, $"Schedule {cfg.Id}({cfg.Name})");
+        WeatherCondition.blizzard, WeatherCondition.stormy,
+        WeatherCondition.heatwave, WeatherCondition.typhoon
+    };
+
+    protected override void OnInit()
+    {
+        // 天气数据由本System管（GetDayInfo），所以天气相关的条件也在这里认领。
+        // 判定哪一天从ConditionSystem.CurrentDateKey取——月结算时是事件发生的那天
+        var conditionSystem = this.GetSystem<ConditionSystem>();
+        conditionSystem.RegisterChecker(GameCondition.GoodWeather,
+            _ => IsGoodWeather(conditionSystem.CurrentDateKey));
     }
 
-    // 日期(UTC零点unix秒) -> Weather表行。TbWeather主键是id不是日期，建个索引避免每次线性扫DataList
-    private Dictionary<long, WeatherConfig> _weatherByDate;
+    // dateKey为0表示没指定具体日期，退化成看玩家当前日期
+    public bool IsGoodWeather(int dateKey)
+    {
+        if (dateKey <= 0) dateKey = this.GetModel<PlayerModel>().Today.Value;
+
+        var info = GetDayInfo(dateKey);
+        if (info == null)
+        {
+            Debug.LogWarning($"[天气] Weather表里没有 {dateKey} 的数据，按好天气处理");
+            return true;
+        }
+        return !BadWeathers.Contains(info.WeatherCondition);
+    }
+
+    // 条件检查统一走ConditionSystem，这里只是Schedule口径的薄包装
+    // dateKey = 打算安排在哪一天，不传则按玩家当前日期判
+    public bool CheckAllConditions(ScheduleConfig cfg, int dateKey = 0)
+    {
+        return this.GetSystem<ConditionSystem>()
+            .CheckAll(cfg.PreCondition, cfg.PreConditionParam, $"Schedule {cfg.Id}({cfg.Name})", dateKey);
+    }
+
+    // 日期(yyyyMMdd) -> Weather表行。TbWeather主键是id不是日期，建个索引避免每次线性扫DataList
+    private Dictionary<int, WeatherConfig> _weatherByDate;
 
     // 查某天的Weather表行，表里没配这天时返回null
     public WeatherConfig GetDayInfo(int year, int month, int day)
     {
         if (_weatherByDate == null)
         {
-            _weatherByDate = new Dictionary<long, WeatherConfig>();
+            _weatherByDate = new Dictionary<int, WeatherConfig>();
             foreach (var row in TableManager.Instance.Tables.TbWeather.DataList)
             {
-                // 表里的时间戳带着导表时区偏移(如UTC+8的零点)，统一归一成DayKey再当索引
-                _weatherByDate[GameDate.ToDayKey(row.Date)] = row;
+                _weatherByDate[row.DateToRead] = row;
             }
         }
-        return _weatherByDate.TryGetValue(GameDate.ToUnix(year, month, day), out var info) ? info : null;
+        return _weatherByDate.TryGetValue(GameDate.ToDateKey(year, month, day), out var info) ? info : null;
     }
+
+    public WeatherConfig GetDayInfo(int dateKey)
+        => GetDayInfo(GameDate.YearOf(dateKey), GameDate.MonthOf(dateKey), GameDate.DayOf(dateKey));
 
     public bool IsHoliday(int year, int month, int day)
     {
@@ -256,7 +287,8 @@ public class ScheduleSystem : AbstractSystem
 
                     // 这里只掷骰子，数值不动。cost/earn/damage由UIEventAnimPanel播到哪一条就应用哪一条
                     // （见GameEventSystem.ApplyEventOutcome），这样玩家能看着数字一周周变化
-                    if (gameEventSystem.RollEventSuccess(eventCfg))
+                    // 把"这件事发生在哪一天"传下去：天气/假日这类逐日变化的条件按当天判定
+                    if (gameEventSystem.RollEventSuccess(eventCfg, GameDate.ToDateKey(year, month, day)))
                     {
                         result.Succeeded++;
                     }
@@ -294,6 +326,104 @@ public class MonthSettleReport
 {
     public int Year, Month;
     public List<WeekSettleReport> Weeks = new List<WeekSettleReport>();
+
+    // 把整月按【同种event】归类(跨周合并)，算出每个event本月带来的各项数值净收支，
+    // 生成给SummaryDataGridView用的结构(SummaryEventEntry列表)。
+    // 金额要靠SystemDataSystem.ResolveAmount解析(可能含随专业变化的变量)、名字查TbSystemData，故传进来。
+    public List<SummaryEventEntry> ToSummaryEntries(SystemDataSystem systemData, cfg.Table.TbSystemData tbSystemData)
+    {
+        // event id -> 月度聚合；另用list保住首次出现顺序，显示不乱跳
+        var aggById = new Dictionary<int, EventAgg>();
+        var eventOrder = new List<int>();
+
+        foreach (var week in Weeks)
+        {
+            foreach (var result in week.Events)
+            {
+                if (result.Config == null) continue;
+
+                int id = result.Config.Id;
+                if (!aggById.TryGetValue(id, out var agg))
+                {
+                    agg = new EventAgg { Config = result.Config };
+                    aggById[id] = agg;
+                    eventOrder.Add(id);
+                }
+                agg.Triggered += result.Triggered;
+                agg.Succeeded += result.Succeeded;
+            }
+        }
+
+        var entries = new List<SummaryEventEntry>();
+        foreach (var id in eventOrder)
+        {
+            var agg = aggById[id];
+            entries.Add(new SummaryEventEntry
+            {
+                EventName = agg.Config.Name,
+                SuccessCount = agg.Succeeded, // 成功数
+                TotalCount = agg.Triggered,   // 总数=本月实际发生(触发)次数
+                Outcomes = ComputeOutcomes(agg.Config, agg.Triggered, agg.Succeeded, systemData, tbSystemData),
+            });
+        }
+        return entries;
+    }
+
+    // 给定一个event本次的触发/成功次数，算出按SystemDataType合并的净收支
+    // (cost每次触发付、earn每次成功付、damage每次失败付)。月总结(整月聚合)和逐event播片(单条)都用它
+    public static List<OutcomeEntry> ComputeOutcomes(EventConfig config, int triggered, int succeeded,
+        SystemDataSystem systemData, cfg.Table.TbSystemData tbSystemData)
+    {
+        int failed = triggered - succeeded;
+
+        var totals = new Dictionary<SystemDataType, int>();
+        var order = new List<SystemDataType>();
+        AccumulateEffects(config.Cost, triggered, systemData, totals, order);
+        AccumulateEffects(config.Earn, succeeded, systemData, totals, order);
+        AccumulateEffects(config.Damage, failed, systemData, totals, order);
+
+        var outcomes = new List<OutcomeEntry>();
+        foreach (var type in order)
+        {
+            int amount = totals[type];
+            if (amount == 0) continue; // 净变化为0的不列
+            outcomes.Add(new OutcomeEntry(DataFieldName(type, tbSystemData), amount));
+        }
+        return outcomes;
+    }
+
+    // 把一组DataEffect按次数累加进totals(按SystemDataType合并)。amount本身带正负(负=消耗)
+    private static void AccumulateEffects(List<DataEffect> effects, int times, SystemDataSystem systemData,
+        Dictionary<SystemDataType, int> totals, List<SystemDataType> order)
+    {
+        if (times <= 0 || effects == null) return;
+
+        foreach (var effect in effects)
+        {
+            if (effect.Type == SystemDataType.None) continue;
+
+            int amount = systemData.ResolveAmount(effect) * times;
+            if (!totals.ContainsKey(effect.Type))
+            {
+                totals[effect.Type] = 0;
+                order.Add(effect.Type);
+            }
+            totals[effect.Type] += amount;
+        }
+    }
+
+    private static string DataFieldName(SystemDataType type, cfg.Table.TbSystemData tbSystemData)
+    {
+        var config = tbSystemData?.GetOrDefault(type);
+        return config != null ? config.Name : type.ToString();
+    }
+
+    private class EventAgg
+    {
+        public EventConfig Config;
+        public int Triggered;
+        public int Succeeded;
+    }
 }
 
 public class WeekSettleReport
@@ -316,10 +446,14 @@ public class SettleMonthCommand : AbstractCommand
     protected override void OnExecute()
     {
         // 结算玩家当前所在的游戏月份，日期来源与UIHomePanel.RefreshTodaysDate一致
-        long todayUnixSeconds = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
-            ? ES3.Load<long>(LoadingSystem.PlayerTodayDateKey)
+        int todayDateKey = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
+            ? ES3.Load<int>(LoadingSystem.PlayerTodayDateKey)
             : LoadingSystem.DefaultStartDate;
-        var today = GameDate.ToDate(todayUnixSeconds); // 归一后取年月，容忍存档里带时区偏移的旧值
+        var today = GameDate.ToDate(todayDateKey);
+
+        // 先给当前数值拍张快照，本月的cost/earn/damage要等播片时才应用，
+        // 之后 当前值-快照 就是这个月的涨跌，UIDataMapPanel靠它显示趋势箭头
+        this.GetSystem<SystemDataSystem>().TakeMonthlySnapshot();
 
         var scheduleSystem = this.GetSystem<ScheduleSystem>();
         // 只掷骰子出结果，数值一分不动
@@ -334,14 +468,47 @@ public class SettleMonthCommand : AbstractCommand
                     {
                         Report = report,
                         // 不捕获Command自己，避免它被回收后回调仍持有引用
-                        OnFinished = () => Global.Interface.SendCommand(
-                            new FinishMonthSettlementCommand(today.Year, today.Month))
+                        OnFinished = () => FinishAndShowSummary(today.Year, today.Month, report)
                     })
                 .ToAction().StartCurrentScene();
         }
         else
         {
-            this.SendCommand(new FinishMonthSettlementCommand(today.Year, today.Month));
+            FinishAndShowSummary(today.Year, today.Month, report);
+        }
+    }
+
+    // 结算动画播完 -> 黑幕遮一下 -> 收尾（推进日期、存档）+ 弹月总结 -> 黑幕淡出。
+    // 注意黑幕Canvas盖在所有UI之上，所以不能让它"保持不散"——那样月总结会被它挡住。
+    // 总结页需要的黑底由面板自己的背景提供
+    private static void FinishAndShowSummary(int settledYear, int settledMonth, MonthSettleReport report)
+    {
+        Global.Interface.GetSystem<ScreenTransitionSystem>().FadeThrough(onBlackout: () =>
+        {
+            Global.Interface.SendCommand(new FinishMonthSettlementCommand(settledYear, settledMonth));
+
+            UIKit.OpenPanelAsync<QFramework.Example.UIMonthlySummaryPanel>(
+                    uiData: new QFramework.Example.UIMonthlySummaryPanelData { Report = report })
+                .ToAction().StartCurrentScene();
+        });
+    }
+}
+
+// 玩家从日历上撤掉一条已安排的日程
+public class RemoveScheduleCommand : AbstractCommand
+{
+    private readonly int _instanceId;
+
+    public RemoveScheduleCommand(int instanceId)
+    {
+        _instanceId = instanceId;
+    }
+
+    protected override void OnExecute()
+    {
+        if (!this.GetModel<ScheduleModel>().RemoveSchedule(_instanceId))
+        {
+            Debug.LogWarning($"要删除的Schedule实例不存在: {_instanceId}");
         }
     }
 }
@@ -360,13 +527,13 @@ public class FinishMonthSettlementCommand : AbstractCommand
     {
         var scheduleSystem = this.GetSystem<ScheduleSystem>();
 
-        // 日期推进到下个月1号并存档（存的是归一后的DayKey）
+        // 日期推进到下个月1号并存档
         var nextMonth = new DateTime(_settledYear, _settledMonth, 1).AddMonths(1);
-        long nextMonthUnix = GameDate.ToUnix(nextMonth.Year, nextMonth.Month, 1);
-        ES3.Save(LoadingSystem.PlayerTodayDateKey, nextMonthUnix);
+        int nextMonthDateKey = GameDate.ToDateKey(nextMonth.Year, nextMonth.Month, 1);
+        ES3.Save(LoadingSystem.PlayerTodayDateKey, nextMonthDateKey);
 
         var playerModel = this.GetModel<PlayerModel>();
-        playerModel.Today.Value = nextMonthUnix;
+        playerModel.Today.Value = nextMonthDateKey;
         var weather = scheduleSystem.GetDayInfo(nextMonth.Year, nextMonth.Month, 1);
         if (weather != null) playerModel.TodaysWeatherData.Value = weather;
         else Debug.LogWarning($"[SettleMonth] Weather表中没有 {nextMonth.Year}-{nextMonth.Month}-1 的数据");
@@ -383,12 +550,23 @@ public class FinishMonthSettlementCommand : AbstractCommand
         this.GetModel<RelationshipModel>().Save();
         this.GetModel<KnowledgeModel>().Save();
 
+        // 新的日期/状态同步给网页端
+        this.GetSystem<PlayFabSyncSystem>().UploadPlayerState();
+
+        // 搜索统计按月更新：够了间隔(SearchStatsSystem.PullIntervalMonths，默认每月)就从PlayFab
+        // 重新拉搜索数据、覆盖ES3、刷新月度快照；不够的月份不动。异步完成，crowd下次进图读到新值。
+        // 这样玩家本月在网页搜的内容(按间隔)下月才反映到判定，同一个月内判定稳定不横跳
+        this.GetSystem<SearchStatsSystem>().OnMonthSettled();
+
         // 先存储再判定：判定只读不改数据，放在存档后能保证"判定看到的"与"存档里的"完全一致
         var gameResult = this.GetSystem<GameFlowSystem>().CheckGameResult();
         if (gameResult != GameResult.None)
         {
             Debug.Log($"[SettleMonth] 达成游戏结束条件: {gameResult}。TODO: 走ending流程（打开UIEndPanel、锁操作等），当前先照常继续");
         }
+
+        // 剧情不在这里播：顺序是 结算动画 -> 月总结 -> 玩家点确认 -> 播剧情，
+        // 所以由UIMonthlySummaryPanel的确认按钮触发
     }
 }
 
@@ -411,7 +589,7 @@ public class AddScheduleToCalendarCommand : AbstractCommand
         }
 
         var scheduleSystem = this.GetSystem<ScheduleSystem>();
-        if (!scheduleSystem.CheckAllConditions(cfg))
+        if (!scheduleSystem.CheckAllConditions(cfg, GameDate.ToDateKey(_year, _month, _day)))
         {
             // this.SendEvent(new ScheduleAddFailedEvent(_scheduleConfigId)); // UI层订阅这个event弹Toast
             return;

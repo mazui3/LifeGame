@@ -1,0 +1,62 @@
+[
+  {
+    "id": -1,
+    "name": "TESTING",
+    "desc": "NA",
+    "explanation": "",
+    "unlockCondition": [
+      99
+    ],
+    "unlockConditionParam": [],
+    "winCondition": [
+      99
+    ],
+    "winConditionParam": []
+  },
+  {
+    "id": 0,
+    "name": "NOTHING",
+    "desc": "NA",
+    "explanation": "",
+    "unlockCondition": [
+      99
+    ],
+    "unlockConditionParam": [],
+    "winCondition": [
+      99
+    ],
+    "winConditionParam": []
+  },
+  {
+    "id": 1,
+    "name": "liveTill50",
+    "desc": "Live Happily Till 50s",
+    "explanation": "A happy ending.",
+    "unlockCondition": [
+      0
+    ],
+    "unlockConditionParam": [],
+    "winCondition": [
+      11
+    ],
+    "winConditionParam": [
+      "50"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "EarnBigMoney",
+    "desc": "Total Wealth Value Exceed 100M",
+    "explanation": "Earn big big money!",
+    "unlockCondition": [
+      8
+    ],
+    "unlockConditionParam": [],
+    "winCondition": [
+      9
+    ],
+    "winConditionParam": [
+      "1000000"
+    ]
+  }
+]

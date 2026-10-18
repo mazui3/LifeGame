@@ -20,10 +20,16 @@ MonoBehaviour:
     NameToFullName: []
     BindInfos:
     - TypeName: TMPro.TextMeshProUGUI
-      PathToRoot: Text
-      MemberName: Text
-    ScriptsFolder: Assets/Scripts/Game
-    ClassName: GoalItem
+      PathToRoot: EventItemName
+      MemberName: EventItemName
+    - TypeName: TMPro.TextMeshProUGUI
+      PathToRoot: EventItemCount
+      MemberName: EventItemCount
+    - TypeName: RectTransform
+      PathToRoot: EventOutcome
+      MemberName: EventOutcome
+    ScriptsFolder: Assets/Scripts/Game/UI
+    ClassName: SummaryDataItem
     Namespace: QFramework.Example
     MainCode: 
     DesignerCode: 

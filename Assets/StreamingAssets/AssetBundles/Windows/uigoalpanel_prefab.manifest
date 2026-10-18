@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 243178676
+CRC: 3443613988
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: f56f8cb40cfbc88d3054213f9a60fe5f
+    Hash: a7d37df1960fa09417eb9fa95c16e6c2
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 0c4b14fbcbea193727295b173cb0c7fd
+    Hash: 64ab9e8f682689627315a8c358449adf
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: f56f8cb40cfbc88d3054213f9a60fe5f
+    Hash: a7d37df1960fa09417eb9fa95c16e6c2
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -20,12 +20,18 @@ ClassTypes:
   Script: {instanceID: 0}
 - Class: 48
   Script: {instanceID: 0}
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 111
+  Script: {instanceID: 0}
 - Class: 114
   Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
 - Class: 114
+  Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+- Class: 114
   Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
 - Class: 114
-  Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: 3b65652c5eecdc242b15e03796c2d935, type: 3}
 - Class: 114
@@ -47,6 +53,8 @@ ClassTypes:
 - Class: 222
   Script: {instanceID: 0}
 - Class: 224
+  Script: {instanceID: 0}
+- Class: 225
   Script: {instanceID: 0}
 SerializeReferenceClassIdentifiers:
 - AssemblyName: Unity.TextMeshPro
@@ -93,6 +101,8 @@ SerializeReferenceClassIdentifiers:
   ClassName: UnityEngine.UI.Navigation
 - AssemblyName: UnityEngine.UI
   ClassName: UnityEngine.UI.SpriteState
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.Toggle/ToggleEvent
 Assets:
 - Assets/UIPrefabs/UI/UIGoalPanel.prefab
 Dependencies: []

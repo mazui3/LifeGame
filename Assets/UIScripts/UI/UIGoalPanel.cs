@@ -16,6 +16,15 @@ namespace QFramework.Example
 		// 挂在GoalForSelect物体上的GoalGridView，Inspector里连
 		[SerializeField] private GoalGridView goalGrid;
 
+		// 三块区域各自整体淡入。本Panel有legacy clip(auto play, 约0.42s)把Notebook/TheGoal/GoalExplanation
+		// 移动+旋转入场，移动和淡入同帧会打架，所以等clip结束后再淡入
+		// (和UICalendarPanel/UIDataMapPanel同套路：先动画、后fade in)。
+		[SerializeField] private CanvasGroup notebookGroup;
+		[SerializeField] private CanvasGroup goalExplanationGroup;
+		[SerializeField] private CanvasGroup theGoalGroup;
+		[SerializeField] private float regionFadeDuration = 0.3f;
+		[SerializeField] private float regionFadeDelay = 0.42f;    // 约等于legacy clip长度(0.4166s)，clip动完紧接着淡入
+
 		protected override void OnInit(IUIData uiData = null)
 		{
 			mData = uiData as UIGoalPanelData ?? new UIGoalPanelData();
@@ -26,19 +35,26 @@ namespace QFramework.Example
 				CloseSelf();
 			});
 
-			goalGrid.OnItemClicked += HandleGoalClicked;
+			goalGrid.OnItemClicked += ShowGoalInfo;   // 点条目：只看介绍，不改选择
+			goalGrid.OnItemToggled += HandleGoalToggled; // 勾Toggle：才真的定为胜利目标
 		}
 
 		protected override void OnOpen(IUIData uiData = null)
 		{
 			RenderGoalList();
-			RefreshSelectedGoal();
+
+			// 打开时先展示当前选中的目标
+			var selected = TableManager.Instance.Tables.TbGoal
+				.GetOrDefault(this.GetModel<PlayerModel>().SelectedGoalId.Value);
+			ShowGoalInfo(selected);
 		}
 
-		private void HandleGoalClicked(GoalConfig config)
+		private void HandleGoalToggled(GoalConfig config)
 		{
 			this.GetModel<PlayerModel>().SelectGoal(config.Id);
-			RefreshSelectedGoal();
+
+			RenderGoalList();     // 重刷各条的勾选状态，其余的自动取消
+			ShowGoalInfo(config); // 顺便把介绍切到刚选中的这个
 		}
 
 		// 只显示过了unlockCondition的Goal
@@ -56,28 +72,30 @@ namespace QFramework.Example
 				}
 			}
 
-			goalGrid.Render(unlocked);
+			goalGrid.Render(unlocked, this.GetModel<PlayerModel>().SelectedGoalId.Value);
 		}
 
-		// 当前选中的Goal显示在TheGoal和GoalExplanation上
-		private void RefreshSelectedGoal()
+		// 把某个Goal的名字和介绍显示到TheGoal / GoalExplanation上（纯展示，不改选择）
+		private void ShowGoalInfo(GoalConfig config)
 		{
-			var goalId = this.GetModel<PlayerModel>().SelectedGoalId.Value;
-			var config = TableManager.Instance.Tables.TbGoal.GetOrDefault(goalId);
 			if (config == null)
 			{
-				TheGoal.text = "";
-				GoalExplanation.text = "";
-				Debug.LogWarning($"选中的Goal {goalId} 在TbGoal中不存在");
+				TheGoalText.text = "";
+				GoalExplanationText.text = "";
 				return;
 			}
 
-			TheGoal.text = config.Desc;
-			GoalExplanation.text = config.Explanation;
+			TheGoalText.text = config.Desc;
+			GoalExplanationText.text = config.Explanation;
 		}
 
 		protected override void OnShow()
 		{
+			// 放OnShow而不是OnOpen：UIManager先Open()(还没SetActive)再Show()里SetActive(true)。
+			// 此时物体已激活、OnOpen也把内容填好了。delay等legacy clip动完再淡入。
+			notebookGroup.FadeIn(regionFadeDuration, regionFadeDelay);
+			goalExplanationGroup.FadeIn(regionFadeDuration, regionFadeDelay);
+			theGoalGroup.FadeIn(regionFadeDuration, regionFadeDelay);
 		}
 
 		protected override void OnHide()

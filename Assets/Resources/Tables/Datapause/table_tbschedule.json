@@ -1,51 +1,12 @@
 [
   {
-    "id": -1,
-    "name": "NOTHING",
-    "scheduleCategory": 0,
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "timeCondition": [
-      0
-    ],
-    "timeCost": 3,
-    "EventId": [
-      -1
-    ],
-    "triggerRate": [
-      1
-    ],
-    "Icon": ""
-  },
-  {
-    "id": 0,
-    "name": "TESTING",
-    "scheduleCategory": 0,
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "timeCondition": [
-      0
-    ],
-    "timeCost": 3,
-    "EventId": [
-      0
-    ],
-    "triggerRate": [
-      1
-    ],
-    "Icon": ""
-  },
-  {
     "id": 1,
-    "name": "Work",
+    "name": "DefaultWork",
     "scheduleCategory": 3,
     "preCondition": [
       99
     ],
+    "isLocked": true,
     "preConditionParam": [],
     "timeCondition": [
       2
@@ -57,15 +18,37 @@
     "triggerRate": [
       1
     ],
-    "Icon": "Sprites/Icons/Work"
+    "Icon": "Sprites/Icons/SmallIcon_WorkDefault"
   },
   {
     "id": 2,
-    "name": "School",
+    "name": "Work",
+    "scheduleCategory": 3,
+    "preCondition": [
+      0
+    ],
+    "isLocked": false,
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 2,
+    "EventId": [
+      1
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_Work"
+  },
+  {
+    "id": 3,
+    "name": "DefaultSchool",
     "scheduleCategory": 3,
     "preCondition": [
       99
     ],
+    "isLocked": true,
     "preConditionParam": [],
     "timeCondition": [
       2
@@ -77,15 +60,37 @@
     "triggerRate": [
       1
     ],
-    "Icon": "Sprites/Icons/Study"
+    "Icon": "Sprites/Icons/SmallIcon_StudyDefault"
   },
   {
-    "id": 3,
-    "name": "Gym",
+    "id": 4,
+    "name": "School",
     "scheduleCategory": 3,
     "preCondition": [
       0
     ],
+    "isLocked": false,
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 2,
+    "EventId": [
+      2
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_Study"
+  },
+  {
+    "id": 5,
+    "name": "Gym",
+    "scheduleCategory": 5,
+    "preCondition": [
+      0
+    ],
+    "isLocked": false,
     "preConditionParam": [],
     "timeCondition": [
       0
@@ -97,15 +102,16 @@
     "triggerRate": [
       1
     ],
-    "Icon": "Sprites/Icons/Workout"
+    "Icon": "Sprites/Icons/SmallIcon_Gym"
   },
   {
-    "id": 4,
+    "id": 6,
     "name": "Grocery",
     "scheduleCategory": 3,
     "preCondition": [
       0
     ],
+    "isLocked": false,
     "preConditionParam": [],
     "timeCondition": [
       0
@@ -117,35 +123,16 @@
     "triggerRate": [
       1
     ],
-    "Icon": "Sprites/Icons/Grocery"
+    "Icon": "Sprites/Icons/SmallIcon_Grocery"
   },
   {
-    "id": 5,
-    "name": "Cleaning",
-    "scheduleCategory": 3,
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "timeCondition": [
-      0
-    ],
-    "timeCost": 1,
-    "EventId": [
-      5
-    ],
-    "triggerRate": [
-      1
-    ],
-    "Icon": "Sprites/Icons/Housework"
-  },
-  {
-    "id": 6,
+    "id": 8,
     "name": "CityWalk",
     "scheduleCategory": 4,
     "preCondition": [
       0
     ],
+    "isLocked": false,
     "preConditionParam": [],
     "timeCondition": [
       0
@@ -157,15 +144,16 @@
     "triggerRate": [
       1
     ],
-    "Icon": ""
+    "Icon": "Sprites/Icons/SmallIcon_Citywalk"
   },
   {
-    "id": 7,
+    "id": 9,
     "name": "NightSchool",
     "scheduleCategory": 6,
     "preCondition": [
       0
     ],
+    "isLocked": false,
     "preConditionParam": [],
     "timeCondition": [
       0
@@ -177,55 +165,16 @@
     "triggerRate": [
       1
     ],
-    "Icon": "Sprites/Icons/Study"
+    "Icon": "Sprites/Icons/SmallIcon_Study"
   },
   {
-    "id": 8,
-    "name": "Fishing",
-    "scheduleCategory": 4,
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "timeCondition": [
-      1
-    ],
-    "timeCost": 1,
-    "EventId": [
-      8
-    ],
-    "triggerRate": [
-      1
-    ],
-    "Icon": ""
-  },
-  {
-    "id": 9,
-    "name": "Rockclimbing",
-    "scheduleCategory": 5,
-    "preCondition": [
-      0
-    ],
-    "preConditionParam": [],
-    "timeCondition": [
-      1
-    ],
-    "timeCost": 1,
-    "EventId": [
-      9
-    ],
-    "triggerRate": [
-      1
-    ],
-    "Icon": ""
-  },
-  {
-    "id": 10,
+    "id": 12,
     "name": "Yoga",
     "scheduleCategory": 5,
     "preCondition": [
       0
     ],
+    "isLocked": false,
     "preConditionParam": [],
     "timeCondition": [
       0
@@ -237,6 +186,90 @@
     "triggerRate": [
       1
     ],
-    "Icon": ""
+    "Icon": "Sprites/Icons/SmallIcon_Yoga"
+  },
+  {
+    "id": 13,
+    "name": "Housework",
+    "scheduleCategory": 3,
+    "preCondition": [
+      0
+    ],
+    "isLocked": false,
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      11
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_Housework"
+  },
+  {
+    "id": 14,
+    "name": "BallSports",
+    "scheduleCategory": 5,
+    "preCondition": [
+      0
+    ],
+    "isLocked": false,
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      12
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_Ball"
+  },
+  {
+    "id": 15,
+    "name": "Cooking",
+    "scheduleCategory": 3,
+    "preCondition": [
+      0
+    ],
+    "isLocked": false,
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      13
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_Cooking"
+  },
+  {
+    "id": 16,
+    "name": "Dating",
+    "scheduleCategory": 4,
+    "preCondition": [
+      0
+    ],
+    "isLocked": false,
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      14
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_SpendTimeWithLove"
   }
 ]

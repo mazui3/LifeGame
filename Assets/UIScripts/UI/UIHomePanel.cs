@@ -1,5 +1,4 @@
 using System;
-using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
 using QFramework;
@@ -13,40 +12,55 @@ namespace QFramework.Example
 	{
 		public IArchitecture GetArchitecture() => Global.Interface;
 
+		// 目标和日期的显示交给Goals这个prefab组件自己管，本面板不参与
+
+		// root上的legacy Animation组件(UIHomePanelAnim)。每次玩家重回本面板时从头重播一次
+		[SerializeField] private Animation homeAnim;
 
 		protected override void OnInit(IUIData uiData = null)
 		{
 			mData = uiData as UIHomePanelData ?? new UIHomePanelData();
 
-			// 三个按钮都只是在 Home 之上再开一个面板，不会关掉 HomePanel
+			// 一键回家：不指定入口，所以落在家的默认出生点(InitPos)。
+			// 切图本身会走圆形收放过场，这里不用管
+			GoHome.onClick.RemoveAllListeners();
+			GoHome.onClick.AddListener(() =>
+			{
+				this.SendCommand(new SwitchMapCommand(MapId.Home));
+			});
+
+			// 换地图时切换这套HUD：家里能用的功能到外面就该收起来
+			this.GetSystem<MapSystem>().OnMapChanged += RefreshForMap;
+
+			// 三个按钮都只是在 Home 之上再开一个面板，不会关掉 HomePanel。
+			// 用同步开法拿到panel实例，注册OnClosed：subpanel关掉=玩家重回本面板，重播一次intro动画。
+			// （async开法返回IEnumerator、拿不到panel实例，所以这里改同步；本地prefab同步加载无妨）
 			ViewGoals.onClick.RemoveAllListeners();
 			ViewGoals.onClick.AddListener(() =>
 			{
-				UIKit.OpenPanelAsync<UIGoalPanel>().ToAction().Start(this);
+				UIKit.OpenPanel<UIGoalPanel>().OnClosed(PlayHomeAnim);
 			});
 
 			CheckSystemData.onClick.RemoveAllListeners();
 			CheckSystemData.onClick.AddListener(() =>
 			{
-				UIKit.OpenPanelAsync<UIDataMapPanel>().ToAction().Start(this);
+				UIKit.OpenPanel<UIDataMapPanel>().OnClosed(PlayHomeAnim);
 			});
 
 			DesignNextMonth.onClick.RemoveAllListeners();
 			DesignNextMonth.onClick.AddListener(() =>
 			{
-				UIKit.OpenPanelAsync<UICalendarPanel>().ToAction().Start(this);
+				UIKit.OpenPanel<UICalendarPanel>().OnClosed(PlayHomeAnim);
 			});
 
 			GoToNextMonth.onClick.RemoveAllListeners();
 			GoToNextMonth.onClick.AddListener(() =>
 			{
-				var todayUnixSeconds = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
-					? ES3.Load<long>(LoadingSystem.PlayerTodayDateKey)
-					: LoadingSystem.DefaultStartDate;
-				var today = GameDate.ToDate(todayUnixSeconds); // 归一后再取年月
+				int todayDateKey = this.GetModel<PlayerModel>().Today.Value;
 
 				// 空月保护：本月一条Schedule都没安排时先二次确认，确认了才结算跳月
-				if (!this.GetModel<ScheduleModel>().HasAnySchedule(today.Year, today.Month))
+				if (!this.GetModel<ScheduleModel>().HasAnySchedule(
+						GameDate.YearOf(todayDateKey), GameDate.MonthOf(todayDateKey)))
 				{
 					UIKit.OpenPanelAsync<UIMsgPanel>(UILevel.PopUI, new UIMsgPanelData
 					{
@@ -61,14 +75,42 @@ namespace QFramework.Example
 				this.SendCommand(new SettleMonthCommand());
 			});
 
-			// 日期被推进（月结算）时自动刷新日期显示，HomePanel结算时还开着，不能只靠OnOpen
-			this.GetModel<PlayerModel>().Today.Register(_ => RefreshTodaysDate())
-				.UnRegisterWhenGameObjectDestroyed(gameObject);
 		}
 
 		protected override void OnOpen(IUIData uiData = null)
 		{
-			RefreshTodaysDate();
+			// 主界面 = 真正进入游戏。地图和角色到这一刻才出现，
+			// 免得创角/开场剧情期间在背后穿帮（它们本来是场景里第一帧就存在的物体）
+			var mapSystem = this.GetSystem<MapSystem>();
+			mapSystem.EnsureMapLoaded();
+
+			// 面板可能是在已经加载好地图之后才打开的，所以这里也要同步一次
+			RefreshForMap(mapSystem.CurrentMap);
+
+			// 首次进游戏播一次intro（开场剧情panel会挡住一点，已知可接受）
+			PlayHomeAnim();
+		}
+
+		// 每次玩家重回本面板时从头重播intro动画。调用点：OnOpen(首次进游戏)、各subpanel的OnClosed回调
+		private void PlayHomeAnim()
+		{
+			if (homeAnim == null) return;
+			homeAnim.Rewind(); // 拨回第0帧，保证正在播时也能从头重来
+			homeAnim.Play();
+		}
+
+		// 家里：显示日程/目标等功能按钮；在外面：只留"回家"
+		private void RefreshForMap(MapId mapId)
+		{
+			bool atHome = mapId == MapId.Home;
+
+			Interactive.gameObject.SetActive(atHome);
+			GoHome.gameObject.SetActive(!atHome);
+		}
+
+		protected override void OnClose()
+		{
+			this.GetSystem<MapSystem>().OnMapChanged -= RefreshForMap;
 		}
 
 		protected override void OnShow()
@@ -79,18 +121,5 @@ namespace QFramework.Example
 		{
 		}
 
-		protected override void OnClose()
-		{
-		}
-
-		private void RefreshTodaysDate()
-		{
-			var todayUnixSeconds = ES3.KeyExists(LoadingSystem.PlayerTodayDateKey)
-				? ES3.Load<long>(LoadingSystem.PlayerTodayDateKey)
-				: LoadingSystem.DefaultStartDate;
-
-			var todayDate = GameDate.ToDate(todayUnixSeconds); // 归一后再取日期，避免显示成前一天
-			TodaysDate.text = todayDate.ToString("MMM yyyy", CultureInfo.InvariantCulture);
-		}
 	}
 }

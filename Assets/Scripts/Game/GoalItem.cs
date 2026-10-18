@@ -10,9 +10,13 @@ namespace QFramework.Example
 {
 	public partial class GoalItem : ViewController
 	{
+		// 点条目：只是想看看这个目标的介绍
 		public event Action<GoalConfig> OnClicked;
+		// 勾Toggle：把它定为玩家的胜利目标
+		public event Action<GoalConfig> OnToggled;
 
 		private GoalConfig _config;
+		private bool _isSelected;
 
 		private void Awake()
 		{
@@ -21,12 +25,30 @@ namespace QFramework.Example
 			{
 				if (_config != null) OnClicked?.Invoke(_config);
 			});
+
+			Toggle.onValueChanged.AddListener(isOn =>
+			{
+				if (_config == null) return;
+
+				if (isOn)
+				{
+					OnToggled?.Invoke(_config);
+				}
+				else if (_isSelected)
+				{
+					// 目标必须有且只有一个：不允许把已选中的那个取消掉
+					Toggle.SetIsOnWithoutNotify(true);
+				}
+			});
 		}
 
-		public void Bind(GoalConfig config)
+		// SetIsOnWithoutNotify：刷新勾选状态时不能触发onValueChanged，否则会和选择逻辑打架
+		public void Bind(GoalConfig config, bool isSelected)
 		{
 			_config = config;
+			_isSelected = isSelected;
 			Text.text = config.Name;
+			Toggle.SetIsOnWithoutNotify(isSelected);
 		}
 	}
 }

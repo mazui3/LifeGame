@@ -19,7 +19,7 @@ namespace cfg.Enum
         Daily = 3,
         Fun = 4,
         Workout = 5,
-        Study = 6,
+        Learning = 6,
     }
 
 } 

@@ -38,14 +38,34 @@ public class SystemDataModel : DataModels
         return true;
     }
 
+    // ---- 上月快照：给UI显示涨跌趋势用 ----
+    // 在每次月结算"应用数值之前"拍一张，之后 当前值-快照 就是刚过去这个月的变化
+    public const string SnapshotSaveKey = "SystemDataModel_lastSnapshot";
+
+    private Dictionary<int, int> _lastSnapshot = new Dictionary<int, int>();
+
+    public void SaveSnapshot(Dictionary<int, int> values)
+    {
+        _lastSnapshot = values;
+        ES3.Save(SnapshotSaveKey, _lastSnapshot);
+    }
+
+    // 没有快照(新档、或该项数据是本月才解锁的)时返回false，UI按"持平"处理
+    public bool TryGetSnapshot(SystemDataType type, out int value)
+        => _lastSnapshot.TryGetValue((int)type, out value);
+
     protected override void OnDataModelInit()
     {
         if (ES3.KeyExists(FavouriteSaveKey))
             _favourites = ES3.Load<List<int>>(FavouriteSaveKey);
+
+        if (ES3.KeyExists(SnapshotSaveKey))
+            _lastSnapshot = ES3.Load<Dictionary<int, int>>(SnapshotSaveKey);
     }
 
     public override void Save()
     {
         ES3.Save(FavouriteSaveKey, _favourites);
+        ES3.Save(SnapshotSaveKey, _lastSnapshot);
     }
 }
