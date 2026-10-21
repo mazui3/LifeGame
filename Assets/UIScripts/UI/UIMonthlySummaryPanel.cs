@@ -81,6 +81,10 @@ namespace QFramework.Example
 			this.GetSystem<ScreenTransitionSystem>().FadeThrough(onBlackout: () =>
 			{
 				CloseSelf();
+
+				// 结算期间一直在放的Check-in，到这里才淡出切回当前地图的BGM
+				this.GetSystem<MapSystem>().PlayCurrentMapBgm();
+
 				this.SendCommand(new PlayPlotCommand(PlotTrigger.FinishMonthSettlement));
 			});
 		}

@@ -50,11 +50,14 @@ public class MapBuildingTrigger : MonoBehaviour, IController
     // 打开耗时靠过场自带的全黑停留(BlackHold)兜住，扩开时面板已就位
     private void Open()
     {
+        SfxPlayer.Play("Sound/SFX/openDoor");
         this.GetSystem<ScreenTransitionSystem>().PlayIrisTransition(
             getFocusScreenPos: GetAnchorScreenPos,
             onBlackout: () =>
+            {
                 UIKit.OpenPanelAsync<UIBuildingPanel>(uiData: new UIBuildingPanelData { BuildingId = buildingId })
-                    .ToAction().StartCurrentScene());
+                    .ToAction().StartCurrentScene();
+            });
     }
 
     // 圆心：建筑锚点在屏幕上的位置。相机没了就退化到屏幕中心

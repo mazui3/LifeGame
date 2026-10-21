@@ -20,6 +20,7 @@ public sealed partial class MapConfig : Luban.BeanBase
         { if(!_buf["id"].IsNumber) { throw new SerializationException(); }  Id = _buf["id"]; }
         { if(!_buf["name"].IsString) { throw new SerializationException(); }  Name = _buf["name"]; }
         { if(!_buf["Prefab"].IsString) { throw new SerializationException(); }  Prefab = _buf["Prefab"]; }
+        { if(!_buf["BGM"].IsString) { throw new SerializationException(); }  BGM = _buf["BGM"]; }
     }
 
     public static MapConfig DeserializeMapConfig(JSONNode _buf)
@@ -30,6 +31,7 @@ public sealed partial class MapConfig : Luban.BeanBase
     public readonly int Id;
     public readonly string Name;
     public readonly string Prefab;
+    public readonly string BGM;
    
     public const int __ID__ = -1121074566;
     public override int GetTypeId() => __ID__;
@@ -44,6 +46,7 @@ public sealed partial class MapConfig : Luban.BeanBase
         + "id:" + Id + ","
         + "name:" + Name + ","
         + "Prefab:" + Prefab + ","
+        + "BGM:" + BGM + ","
         + "}";
     }
 }

@@ -6,7 +6,8 @@ using UnityEngine;
 public enum MapId
 {
     Home = 1,
-    City = 2
+    City = 2,
+    Downtown = 3
 }
 
 // 地图切换：加载/卸载地图prefab，把玩家安置到新图的落点，并让新图的相机跟上。
@@ -103,7 +104,16 @@ public class MapSystem : AbstractSystem
 
         ApplyMapSettings(_currentMapInstance, entryId);
 
+        PlayCurrentMapBgm();
+
         OnMapChanged?.Invoke(mapId);
+    }
+
+    // 按当前地图的配置播放背景音乐(带淡入淡出)。切图时自动调用；结算面板收尾时也用它恢复地图音乐
+    public void PlayCurrentMapBgm()
+    {
+        var mapCfg = TableManager.Instance.Tables.TbMap.GetOrDefault((int)CurrentMap);
+        BgmPlayer.Play(mapCfg?.BGM);
     }
 
     // 把玩家挪到落点、换上这张图的移动速度、让镜头跟上

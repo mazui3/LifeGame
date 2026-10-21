@@ -307,5 +307,43 @@
         "emojiIcon": "NA"
       }
     ]
+  },
+  {
+    "id": 10,
+    "name": "Victor1",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 34,
+        "text": "Should I go for another degree…",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_slice"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Alice1",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 35,
+        "text": "Hmm…I forgot my points card today…",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_slice"
+      }
+    ]
   }
 ]

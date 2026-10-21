@@ -39,6 +39,13 @@ MonoBehaviour:
     - Assembly-CSharp-firstpass
     - AudioKit
     - Cinemachine
+    - glTFast
+    - glTFast.Documentation.Examples
+    - glTFast.dots
+    - glTFast.Export
+    - glTFast.Newtonsoft
+    - glTFast.Tests
+    - glTFast.Tests.OpenDialog
     - Ink
     - Ink-Libraries
     - Luban.Runtime

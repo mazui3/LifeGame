@@ -96,7 +96,11 @@ namespace QFramework.Example
 
 			// 按钮只连一次；每次开面板的数据刷新放在OnOpen
 			BackBtn.onClick.RemoveAllListeners();
-			BackBtn.onClick.AddListener(CloseWithIris);
+			BackBtn.onClick.AddListener( () =>
+			{
+				SfxPlayer.Play("Sound/SFX/openDoor");
+				CloseWithIris();
+			});
 
 			SendButton.onClick.RemoveAllListeners();
 			SendButton.onClick.AddListener(OnSend);

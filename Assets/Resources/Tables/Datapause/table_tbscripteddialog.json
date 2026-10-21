@@ -124,5 +124,33 @@
       "None"
     ],
     "repeatable": true
+  },
+  {
+    "id": 10,
+    "npcName": "Victor",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 10,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
+  },
+  {
+    "id": 11,
+    "npcName": "Alice",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 11,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true
   }
 ]

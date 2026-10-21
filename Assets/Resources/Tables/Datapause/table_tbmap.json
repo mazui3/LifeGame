@@ -1,17 +1,20 @@
 [
   {
     "id": 1,
-    "name": "Home",
-    "Prefab": "Models/HomeMap"
+    "name": "{User}'s Home",
+    "Prefab": "Models/HomeMap",
+    "BGM": "Sound/3 tr3. Corridor (loop) BPM80.mp3"
   },
   {
     "id": 2,
-    "name": "City",
-    "Prefab": "Models/CityMapInit"
+    "name": "Sandbox City",
+    "Prefab": "Models/CityMapInit",
+    "BGM": "Sound/5 tr4. 3.24 PM (loop) BPM130.mp3"
   },
   {
     "id": 3,
-    "name": "Downtown",
-    "Prefab": "Models/CityMapCentral"
+    "name": "Sandbox Downtown",
+    "Prefab": "Models/CityMapCentral",
+    "BGM": "Sound/4 tr4. Underpass (loop) BPM116.mp3"
   }
 ]

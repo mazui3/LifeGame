@@ -49,6 +49,7 @@ namespace QFramework.Example
 			BackBtn.onClick.RemoveAllListeners();
 			BackBtn.onClick.AddListener(() =>
 			{
+				SfxPlayer.Play("Sound/SFX/closeBook");
 				CloseSelf();
 			});
 

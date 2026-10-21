@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Text.RegularExpressions;
 using cfg.Data;
 using cfg.Enum;
 using TMPro;
@@ -24,6 +25,15 @@ namespace QFramework.Example
 		[SerializeField] private float typeCharInterval = 0.04f; // TypeWriter每个字的间隔
 		[SerializeField] private float wiggleAmplitude = 3f;     // Wiggle抖动幅度（像素）
 		[SerializeField] private float wiggleFrequency = 12f;
+
+		[Header("雪花屏（{glitch}）")]
+		[SerializeField] private float glitchDuration = 0.2f;    // 默认雪花屏时长，表里写{glitch:0.3}可单独覆盖
+		[SerializeField] private int glitchNoiseSize = 96;       // 噪点贴图边长，越小越"块状"
+		[SerializeField] private float glitchFrameInterval = 0.02f; // 多久换一帧噪点
+
+		// 整行文字正好是 {glitch} 或 {glitch:秒数}（允许前后空白）
+		private static readonly Regex GlitchRegex =
+			new Regex(@"^\s*\{glitch(?::([\d.]+))?\}\s*$", RegexOptions.IgnoreCase);
 
 		private bool _lineEffectDone; // 当前这句的效果播完了没
 		private bool _skipRequested;  // 效果没播完时点了下一步：立刻播完
@@ -65,6 +75,14 @@ namespace QFramework.Example
 			foreach (var line in config.Plots)
 			{
 				StopWiggle();
+
+				// {glitch} 行：雪花屏闪一下就自动跳到下一句，不显示文字、不等点击。
+				// 用来表现"信号被夺舍→神智回归"这类瞬间断裂，策划在13、14中间单独写一行 {glitch} 即可
+				if (TryGetGlitchDuration(line.Text, out float glitchSeconds))
+				{
+					yield return GlitchRoutine(glitchSeconds);
+					continue;
+				}
 
 				// 背景留空表示沿用上一句，所以整段剧情只在第一句配一次就行
 				if (!string.IsNullOrEmpty(line.Background))
@@ -207,6 +225,109 @@ namespace QFramework.Example
 
 			StopCoroutine(_wiggleRoutine);
 			_wiggleRoutine = null;
+		}
+
+		// 文字是不是 {glitch} / {glitch:秒数} 标记。是的话把该用的时长写进seconds
+		private bool TryGetGlitchDuration(string text, out float seconds)
+		{
+			seconds = glitchDuration;
+			if (string.IsNullOrEmpty(text)) return false;
+
+			var match = GlitchRegex.Match(text);
+			if (!match.Success) return false;
+
+			// 带了冒号参数就用自定义时长，否则用面板上的默认值
+			if (match.Groups[1].Success &&
+				float.TryParse(match.Groups[1].Value,
+					System.Globalization.NumberStyles.Float,
+					System.Globalization.CultureInfo.InvariantCulture, out float parsed) &&
+				parsed > 0f)
+			{
+				seconds = parsed;
+			}
+			return true;
+		}
+
+		// TV静电雪花屏：盖一张全屏噪点，逐帧随机换噪点/滚uv/偶尔色偏，到点就撤。
+		// 覆盖层运行时生成，不依赖prefab元素，也不需要美术资源
+		private IEnumerator GlitchRoutine(float duration)
+		{
+			var overlay = CreateGlitchOverlay(out RawImage rawImage);
+			var noises = BuildNoiseTextures();
+
+			float elapsed = 0f;
+			float nextSwap = 0f;
+			while (elapsed < duration)
+			{
+				if (elapsed >= nextSwap)
+				{
+					rawImage.texture = noises[UnityEngine.Random.Range(0, noises.Length)];
+
+					// 随机平移+放大uv，让静电不规则地滚动跳动
+					float scale = UnityEngine.Random.Range(1f, 2.2f);
+					rawImage.uvRect = new Rect(UnityEngine.Random.value, UnityEngine.Random.value, scale, scale);
+
+					// 偶尔来一下粉紫色偏，更像信号失真
+					rawImage.color = UnityEngine.Random.value < 0.15f
+						? new Color(1f, 0.7f, 0.9f)
+						: Color.white;
+
+					nextSwap = elapsed + glitchFrameInterval;
+				}
+
+				elapsed += Time.deltaTime;
+				yield return null;
+			}
+
+			foreach (var tex in noises) Destroy(tex);
+			Destroy(overlay);
+		}
+
+		// 铺满整个面板、盖在文字和背景之上的噪点层
+		private GameObject CreateGlitchOverlay(out RawImage rawImage)
+		{
+			var go = new GameObject("GlitchOverlay", typeof(RectTransform), typeof(RawImage));
+			var rt = go.GetComponent<RectTransform>();
+			rt.SetParent(transform, false);
+			rt.anchorMin = Vector2.zero;
+			rt.anchorMax = Vector2.one;
+			rt.offsetMin = Vector2.zero;
+			rt.offsetMax = Vector2.zero;
+			rt.SetAsLastSibling(); // 盖在最上层
+
+			rawImage = go.GetComponent<RawImage>();
+			rawImage.raycastTarget = false; // 别挡住点击
+			return go;
+		}
+
+		// 做一小撮灰度随机噪点贴图轮换用。Point采样+小尺寸 => 经典的块状静电
+		private Texture2D[] BuildNoiseTextures()
+		{
+			const int count = 8;
+			int size = Mathf.Max(8, glitchNoiseSize);
+			var textures = new Texture2D[count];
+
+			for (int n = 0; n < count; n++)
+			{
+				var tex = new Texture2D(size, size, TextureFormat.RGB24, false)
+				{
+					filterMode = FilterMode.Point,
+					wrapMode = TextureWrapMode.Repeat
+				};
+
+				var pixels = new Color32[size * size];
+				for (int i = 0; i < pixels.Length; i++)
+				{
+					byte v = (byte)UnityEngine.Random.Range(0, 256);
+					pixels[i] = new Color32(v, v, v, 255);
+				}
+
+				tex.SetPixels32(pixels);
+				tex.Apply();
+				textures[n] = tex;
+			}
+
+			return textures;
 		}
 
 		private IEnumerator WaitForAdvance()

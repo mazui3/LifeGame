@@ -51,6 +51,8 @@ public class MapDoor : MonoBehaviour, IController
         if (_triggered) return;
         _triggered = true;
 
+        SfxPlayer.Play("Sound/SFX/openDoor");
+
         this.SendCommand(new SwitchMapCommand(targetMap, targetEntryId));
     }
 }

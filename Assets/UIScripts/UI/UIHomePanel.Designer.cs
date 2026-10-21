@@ -5,11 +5,17 @@ using QFramework;
 
 namespace QFramework.Example
 {
-	// Generate Id:551de459-0a92-4dab-990f-c5bc1545a2dd
+	// Generate Id:50d0ac44-4c1f-4cb5-b2d9-ea9e857994f0
 	public partial class UIHomePanel
 	{
 		public const string Name = "UIHomePanel";
 		
+		[SerializeField]
+		public TMPro.TextMeshProUGUI GoalDisplay;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI TodaysDate;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI TodaysYear;
 		[SerializeField]
 		public UnityEngine.UI.Button GoHome;
 		[SerializeField]
@@ -23,25 +29,22 @@ namespace QFramework.Example
 		[SerializeField]
 		public UnityEngine.UI.Button GoToNextMonth;
 		[SerializeField]
-		public TMPro.TextMeshProUGUI GoalDisplay;
-		[SerializeField]
-		public TMPro.TextMeshProUGUI TodaysDate;
-		[SerializeField]
-		public TMPro.TextMeshProUGUI TodaysYear;
+		public TMPro.TextMeshProUGUI Location;
 		
 		private UIHomePanelData mPrivateData = null;
 		
 		protected override void ClearUIComponents()
 		{
+			GoalDisplay = null;
+			TodaysDate = null;
+			TodaysYear = null;
 			GoHome = null;
 			Interactive = null;
 			CheckSystemData = null;
 			DesignNextMonth = null;
 			ViewGoals = null;
 			GoToNextMonth = null;
-			GoalDisplay = null;
-			TodaysDate = null;
-			TodaysYear = null;
+			Location = null;
 			
 			mData = null;
 		}

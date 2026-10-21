@@ -38,18 +38,21 @@ namespace QFramework.Example
 			ViewGoals.onClick.RemoveAllListeners();
 			ViewGoals.onClick.AddListener(() =>
 			{
+				SfxPlayer.Play("Sound/SFX/flipPage");
 				UIKit.OpenPanel<UIGoalPanel>().OnClosed(PlayHomeAnim);
 			});
 
 			CheckSystemData.onClick.RemoveAllListeners();
 			CheckSystemData.onClick.AddListener(() =>
 			{
+				SfxPlayer.Play("Sound/SFX/flipPage");
 				UIKit.OpenPanel<UIDataMapPanel>().OnClosed(PlayHomeAnim);
 			});
 
 			DesignNextMonth.onClick.RemoveAllListeners();
 			DesignNextMonth.onClick.AddListener(() =>
 			{
+				SfxPlayer.Play("Sound/SFX/flipPage");
 				UIKit.OpenPanel<UICalendarPanel>().OnClosed(PlayHomeAnim);
 			});
 
@@ -106,6 +109,25 @@ namespace QFramework.Example
 
 			Interactive.gameObject.SetActive(atHome);
 			GoHome.gameObject.SetActive(!atHome);
+
+			RefreshLocation(mapId);
+		}
+
+		// 地点名直接取TbMap里这张图的Name(如City=>"Sandbox City")，
+		// 并把名字里的{User}占位符替换成玩家创角时输入的名字(如"{User}'s Home")
+		private void RefreshLocation(MapId mapId)
+		{
+			if (Location == null) return;
+
+			var mapCfg = TableManager.Instance.Tables.TbMap.GetOrDefault((int)mapId);
+			if (mapCfg == null)
+			{
+				Location.text = string.Empty;
+				return;
+			}
+
+			string userName = this.GetModel<PlayerModel>().CharacterName.Value;
+			Location.text = mapCfg.Name.Replace("{User}", userName);
 		}
 
 		protected override void OnClose()

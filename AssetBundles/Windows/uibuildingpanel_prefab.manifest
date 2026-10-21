@@ -1,15 +1,15 @@
 ManifestFileVersion: 0
-CRC: 3005786128
+CRC: 284283846
 Hashes:
   AssetFileHash:
     serializedVersion: 2
-    Hash: c2d441326d6fddd85442da1fdcfcce1b
+    Hash: 64432cc9a2f43fb64c1eaa00a0073242
   TypeTreeHash:
     serializedVersion: 2
-    Hash: 368cbbc7cdca537934a4de4365cee45c
+    Hash: 3a53f445a19f026868ffc0f01527106b
   IncrementalBuildHash:
     serializedVersion: 2
-    Hash: c2d441326d6fddd85442da1fdcfcce1b
+    Hash: 64432cc9a2f43fb64c1eaa00a0073242
 HashAppended: 0
 ClassTypes:
 - Class: 1
@@ -40,8 +40,6 @@ ClassTypes:
   Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
-- Class: 114
-  Script: {fileID: 11500000, guid: 2a4db7a114972834c8e4117be1d82ba3, type: 3}
 - Class: 114
   Script: {fileID: 11500000, guid: 52af82dc94e3a4f9ebd9dab4ae31070c, type: 3}
 - Class: 115
@@ -99,8 +97,6 @@ SerializeReferenceClassIdentifiers:
   ClassName: UnityEngine.UI.Navigation
 - AssemblyName: UnityEngine.UI
   ClassName: UnityEngine.UI.ScrollRect/ScrollRectEvent
-- AssemblyName: UnityEngine.UI
-  ClassName: UnityEngine.UI.Scrollbar/ScrollEvent
 - AssemblyName: UnityEngine.UI
   ClassName: UnityEngine.UI.SpriteState
 Assets:

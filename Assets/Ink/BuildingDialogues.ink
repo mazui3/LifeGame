@@ -112,12 +112,20 @@ Yeah, help yourself.
 // =====================================================================
 === library ===
 (The library is quiet.)
++   [Ask about night schools] -> library_study
 +   [Browse the shelves] -> library_browse
 +   [Leave]              -> library_bye
 
 = library_browse
 You find a few interesting books.
 -> library_bye
+
+= library_study
+Oh! You are interested in programs or continuing education?
+Unfortunately we do not provide them here. But nearby university offers night schools!
+Hold on, let me give you a flyer with address.
+You can go to the city centre to visit!
+-> END
 
 = library_bye
 (You step back outside.)

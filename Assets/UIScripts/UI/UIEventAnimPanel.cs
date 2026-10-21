@@ -34,6 +34,9 @@ namespace QFramework.Example
 		private int _appliedCount;
 		private bool _finished;
 
+		// 月结算期间统一换成这首(1 tr1. Check-in)，关面板时再恢复地图BGM
+		private const string SettleBgm = "Sound/1 tr1. Check-in (loop) BPM90";
+
 		protected override void OnInit(IUIData uiData = null)
 		{
 			mData = uiData as UIEventAnimPanelData ?? new UIEventAnimPanelData();
@@ -55,6 +58,10 @@ namespace QFramework.Example
 				CloseSelf();
 				return;
 			}
+
+			// 进结算就淡入切到Check-in，整段播片期间都用它
+			BgmPlayer.Play(SettleBgm);
+
 			StartCoroutine(PlayReport(mData.Report));
 		}
 
@@ -237,6 +244,9 @@ namespace QFramework.Example
 
 			// 中途被关掉时补齐剩余结算并收尾；正常播完时FinishSettlement已经跑过，这里会直接返回
 			FinishSettlement();
+
+			// 注意：这里不切回地图BGM。结算的Check-in要一直放到总结页(UIMonthlySummaryPanel)
+			// 点ConfirmThisMonth后才切回，切回逻辑在那个面板里
 		}
 	}
 }
