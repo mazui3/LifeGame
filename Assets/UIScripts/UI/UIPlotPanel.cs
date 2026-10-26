@@ -60,6 +60,9 @@ namespace QFramework.Example
 				return;
 			}
 
+			// 剧情演出期间的BGM(淡入切过来)
+			BgmPlayer.Play("Sound/1 tr1. Pocket Breeze (loop) BPM128");
+
 			StartCoroutine(PlayRoutine(mData.Config));
 		}
 

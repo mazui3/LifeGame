@@ -63,35 +63,16 @@
     "Icon": "Sprites/Icons/SmallIcon_StudyDefault"
   },
   {
-    "id": 4,
-    "name": "School",
-    "scheduleCategory": 3,
-    "preCondition": [
-      0
-    ],
-    "isLocked": false,
-    "preConditionParam": [],
-    "timeCondition": [
-      0
-    ],
-    "timeCost": 2,
-    "EventId": [
-      2
-    ],
-    "triggerRate": [
-      1
-    ],
-    "Icon": "Sprites/Icons/SmallIcon_Study"
-  },
-  {
     "id": 5,
     "name": "Gym",
     "scheduleCategory": 5,
     "preCondition": [
-      0
+      2
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "Lifestyle;15"
+    ],
     "timeCondition": [
       0
     ],
@@ -151,10 +132,12 @@
     "name": "NightSchool",
     "scheduleCategory": 6,
     "preCondition": [
-      0
+      14
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "NA"
+    ],
     "timeCondition": [
       0
     ],
@@ -172,10 +155,12 @@
     "name": "Yoga",
     "scheduleCategory": 5,
     "preCondition": [
-      0
+      2
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "Lifestyle;5"
+    ],
     "timeCondition": [
       0
     ],
@@ -214,10 +199,12 @@
     "name": "BallSports",
     "scheduleCategory": 5,
     "preCondition": [
-      0
+      18
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "NA"
+    ],
     "timeCondition": [
       0
     ],
@@ -235,10 +222,12 @@
     "name": "Cooking",
     "scheduleCategory": 3,
     "preCondition": [
-      0
+      2
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "Lifestyle;10"
+    ],
     "timeCondition": [
       0
     ],
@@ -256,7 +245,7 @@
     "name": "Dating",
     "scheduleCategory": 4,
     "preCondition": [
-      0
+      19
     ],
     "isLocked": false,
     "preConditionParam": [],

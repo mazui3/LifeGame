@@ -37,6 +37,7 @@ namespace cfg.Enum
         CashAbove = 6,
         CashBelow = 7,
         UnlockInvestment = 8,
+        UnlockLottery = 16,
         WealthAbove = 9,
         WealthBelow = 10,
         LiveTill = 11,
@@ -47,6 +48,9 @@ namespace cfg.Enum
         /// needParam, undergradate, master, college, phd
         /// </summary>
         AttachinDegree = 15,
+        CanVisitDowntown = 17,
+        UnlockBallGame = 18,
+        HasRelationship = 19,
         AlwaysFalse = 99,
     }
 

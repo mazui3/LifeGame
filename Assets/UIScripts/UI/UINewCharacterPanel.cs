@@ -84,6 +84,9 @@ namespace QFramework.Example
 
 		protected override void OnOpen(IUIData uiData = null)
 		{
+			// 创角界面的BGM(开局进入时淡入)
+			BgmPlayer.Play("Sound/yume");
+
 			// 一开始角色立绘就停在120(不淡入)，之后每进一步渐渐提亮
 			SetCharacterAlphaImmediate(CharacterAlphaName);
 			mFSM.ChangeState(CreationStep.Name); // 从第一步开始问
@@ -118,7 +121,11 @@ namespace QFramework.Example
 			if (_nameConfirmBtn != null)
 			{
 				_nameConfirmBtn.onClick.RemoveAllListeners();
-				_nameConfirmBtn.onClick.AddListener(() => OnNameConfirmed(NameInput.text));
+				_nameConfirmBtn.onClick.AddListener(() =>
+				{
+					SfxPlayer.Play("Sound/SFX/click3");
+					OnNameConfirmed(NameInput.text);
+				});
 			}
 			RefreshNameConfirmInteractable();
 		}
@@ -139,7 +146,11 @@ namespace QFramework.Example
 			{
 				var cfg = configs[i];
 				buttons[i].onClick.RemoveAllListeners();
-				buttons[i].onClick.AddListener(() => PreviewOutfit(cfg.Id, cfg.Asset));
+				buttons[i].onClick.AddListener(() =>
+				{
+					SfxPlayer.Play("Sound/SFX/click3");
+					PreviewOutfit(cfg.Id, cfg.Asset);
+				});
 			}
 
 			// Confirm在Outfit父物体下(与OutfitOptions同级)，没选前不可点
@@ -148,7 +159,11 @@ namespace QFramework.Example
 			{
 				_outfitConfirmBtn.interactable = false;
 				_outfitConfirmBtn.onClick.RemoveAllListeners();
-				_outfitConfirmBtn.onClick.AddListener(OnOutfitConfirmed);
+				_outfitConfirmBtn.onClick.AddListener(() =>
+				{
+					SfxPlayer.Play("Sound/SFX/click3");
+					OnOutfitConfirmed();
+				});
 			}
 		}
 
@@ -168,6 +183,7 @@ namespace QFramework.Example
 			dropdown.onValueChanged.RemoveAllListeners();
 			dropdown.onValueChanged.AddListener(value =>
 			{
+				SfxPlayer.Play("Sound/SFX/click3");
 				if (btn != null) btn.interactable = value > 0;
 			});
 
@@ -179,7 +195,8 @@ namespace QFramework.Example
 				{
 					int index = dropdown.value - 1; // 减掉占位项
 					if (index < 0 || index >= idList.Count) return;
-					onConfirmed(idList[index]);
+					SfxPlayer.Play("Sound/SFX/click3");
+						onConfirmed(idList[index]);
 				});
 			}
 		}

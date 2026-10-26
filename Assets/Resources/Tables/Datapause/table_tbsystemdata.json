@@ -30,16 +30,6 @@
     "unlockConditionParam": []
   },
   {
-    "id": 3,
-    "name": "Calorie",
-    "descInfo": "Calorie Desc",
-    "visibility": 1,
-    "unlockCondition": [
-      0
-    ],
-    "unlockConditionParam": []
-  },
-  {
     "id": 4,
     "name": "Fatigue",
     "descInfo": "Fatigue is the gatedoor of your health.\nRemember to relax along the way.\n\nThere are many things can do without paying money if you look for it.",

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using cfg.Data;
+using cfg.Enum;
 using QFramework;
 using UnityEngine;
 
@@ -78,6 +79,13 @@ public class ScriptedDialogSystem : AbstractSystem
             state.CompletedOrder = next.Order;
             state.LastAdvancedAbsMonth = curAbs;
             Save();
+
+            // 完成本节 → 若配了GrantOnComplete(非None)就按GrantOnCompleteParam设置对应能力
+            // (param: 空/True=解锁, False=上锁)。球类运动/做饭等生活技能走这里。
+            // 注意：只有"推进进度"的非重复节才会走到这里，所以要解锁的节必须是 Repeatable=false
+            if (next.GrantOnComplete != GameCondition.None)
+                this.GetSystem<LifestyleSystem>().Grant(next.GrantOnComplete, next.GrantOnCompleteParam);
+
             return next.DialogId;
         }
 

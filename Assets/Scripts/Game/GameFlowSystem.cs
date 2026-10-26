@@ -42,6 +42,10 @@ public class GameFlowSystem : AbstractSystem, IController
 
             return monthsPassed >= int.Parse(param);
         });
+
+        // BackToSchool：玩家当前是否处于全日制学生状态（重返校园）。param无用
+        this.GetSystem<ConditionSystem>().RegisterChecker(GameCondition.BackToSchool, _ =>
+            this.GetModel<PlayerModel>().HasStatus(PlayerStatus.FullTimeStudent));
     }
 
     public void Start()

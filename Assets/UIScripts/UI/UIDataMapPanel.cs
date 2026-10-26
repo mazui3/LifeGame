@@ -33,7 +33,11 @@ namespace QFramework.Example
 				CloseSelf();
 			});
 
-			DataGrid.OnItemClicked += config => DataInfoText.text = config.DescInfo;
+			DataGrid.OnItemClicked += config =>
+			{
+				SfxPlayer.Play("Sound/SFX/click3");
+				DataInfoText.text = config.DescInfo;
+			};
 			DataGrid.OnFavouriteClicked += HandleFavouriteClicked;
 		}
 
@@ -45,6 +49,8 @@ namespace QFramework.Example
 
 		private void HandleFavouriteClicked(SystemDataConfig config)
 		{
+			SfxPlayer.Play("Sound/SFX/click3");
+
 			var model = this.GetModel<SystemDataModel>();
 			if (!model.ToggleFavourite((SystemDataType)config.Id))
 			{

@@ -59,6 +59,8 @@ namespace QFramework.Example
 		// 确认本月 -> 卡片滑走 -> 黑幕淡出的同时关面板 -> 判定是否有剧情 -> 回到地图
 		private void OnConfirmClicked()
 		{
+			SfxPlayer.Play("Sound/SFX/click3");
+			
 			if (_confirmed) return;
 			_confirmed = true;
 
@@ -82,10 +84,11 @@ namespace QFramework.Example
 			{
 				CloseSelf();
 
-				// 结算期间一直在放的Check-in，到这里才淡出切回当前地图的BGM
-				this.GetSystem<MapSystem>().PlayCurrentMapBgm();
-
-				this.SendCommand(new PlayPlotCommand(PlotTrigger.FinishMonthSettlement));
+				// 月末剧情放完(没有剧情则立即回调)再淡回当前地图的BGM：
+				// 结算的Check-in、剧情的Pocket Breeze都在这一刻收束回地图音乐。
+				// 不能放在剧情之前，否则会被剧情BGM立刻顶掉
+				this.SendCommand(new PlayPlotCommand(PlotTrigger.FinishMonthSettlement,
+					onFinished: () => this.GetSystem<MapSystem>().PlayCurrentMapBgm()));
 			});
 		}
 

@@ -30,13 +30,14 @@ namespace QFramework.Example
 			TimeFrame.text = string.Join("/", scheduleConfig.TimeCondition);
 		}
 
-		// 不再拖拽：点击这一行就生成一个跟随鼠标的icon，接着再点日历格子才算挂上（逻辑在ScheduleDragIcon里）
+		// 点击这一行就生成一个跟随鼠标的icon，接着再点日历格子才算挂上（逻辑在ScheduleDragIcon里）
 		public void OnPointerClick(PointerEventData eventData)
 		{
 			var sprite = string.IsNullOrEmpty(ScheduleConfig.Icon)
 				? null
 				: Resources.Load<Sprite>(ScheduleConfig.Icon);
 			ScheduleDragIcon.Create(dragIconPrefab, _rootCanvas, ScheduleConfig.Id, eventData.position, sprite);
+			SfxPlayer.Play("Sound/SFX/click3");
 
 			// 开始拖了就把note收起来：接下来进入拖拽态，hover也会被抑制
 			if (ScheduleNote.Instance != null) ScheduleNote.Instance.Hide();

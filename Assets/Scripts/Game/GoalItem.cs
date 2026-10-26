@@ -23,6 +23,7 @@ namespace QFramework.Example
 			// Button和本脚本同挂在prefab根上，直接取
 			GetComponent<Button>().onClick.AddListener(() =>
 			{
+				SfxPlayer.Play("Sound/SFX/click3");
 				if (_config != null) OnClicked?.Invoke(_config);
 			});
 
@@ -32,6 +33,7 @@ namespace QFramework.Example
 
 				if (isOn)
 				{
+					SfxPlayer.Play("Sound/SFX/dramaticClick");
 					OnToggled?.Invoke(_config);
 				}
 				else if (_isSelected)

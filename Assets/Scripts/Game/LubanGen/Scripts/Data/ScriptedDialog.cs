@@ -25,6 +25,8 @@ public sealed partial class ScriptedDialog : Luban.BeanBase
         { var __json0 = _buf["appearCondition"]; if(!__json0.IsArray) { throw new SerializationException(); } AppearCondition = new System.Collections.Generic.List<Enum.GameCondition>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { Enum.GameCondition __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = (Enum.GameCondition)__e0.AsInt; }  AppearCondition.Add(__v0); }   }
         { var __json0 = _buf["appearConditionParam"]; if(!__json0.IsArray) { throw new SerializationException(); } AppearConditionParam = new System.Collections.Generic.List<string>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { string __v0;  { if(!__e0.IsString) { throw new SerializationException(); }  __v0 = __e0; }  AppearConditionParam.Add(__v0); }   }
         { if(!_buf["repeatable"].IsBoolean) { throw new SerializationException(); }  Repeatable = _buf["repeatable"]; }
+        { if(!_buf["GrantOnComplete"].IsNumber) { throw new SerializationException(); }  GrantOnComplete = (Enum.GameCondition)_buf["GrantOnComplete"].AsInt; }
+        { if(!_buf["GrantOnCompleteParam"].IsString) { throw new SerializationException(); }  GrantOnCompleteParam = _buf["GrantOnCompleteParam"]; }
     }
 
     public static ScriptedDialog DeserializeScriptedDialog(JSONNode _buf)
@@ -40,6 +42,8 @@ public sealed partial class ScriptedDialog : Luban.BeanBase
     public readonly System.Collections.Generic.List<Enum.GameCondition> AppearCondition;
     public readonly System.Collections.Generic.List<string> AppearConditionParam;
     public readonly bool Repeatable;
+    public readonly Enum.GameCondition GrantOnComplete;
+    public readonly string GrantOnCompleteParam;
    
     public const int __ID__ = 1821952854;
     public override int GetTypeId() => __ID__;
@@ -59,6 +63,8 @@ public sealed partial class ScriptedDialog : Luban.BeanBase
         + "appearCondition:" + Luban.StringUtil.CollectionToString(AppearCondition) + ","
         + "appearConditionParam:" + Luban.StringUtil.CollectionToString(AppearConditionParam) + ","
         + "repeatable:" + Repeatable + ","
+        + "GrantOnComplete:" + GrantOnComplete + ","
+        + "GrantOnCompleteParam:" + GrantOnCompleteParam + ","
         + "}";
     }
 }

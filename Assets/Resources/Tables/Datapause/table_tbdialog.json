@@ -243,19 +243,19 @@
         "id": 25,
         "text": "Preschool doesn't start until they're three, and daycare before that costs a fortune.",
         "bubbleType": 1,
-        "emojiIcon": "NA"
+        "emojiIcon": "Sprites/emoji/emo_worryLeft"
       },
       {
         "id": 26,
         "text": "Not to mention my wife's postpartum recovery, and then tutoring down the road.",
         "bubbleType": 1,
-        "emojiIcon": "NA"
+        "emojiIcon": "Sprites/emoji/emo_worryLeft"
       },
       {
         "id": 27,
         "text": "Oh man, how am I supposed to make money fast?!",
         "bubbleType": 1,
-        "emojiIcon": "NA"
+        "emojiIcon": "Sprites/emoji/emo_down"
       }
     ]
   },
@@ -292,7 +292,7 @@
         "id": 31,
         "text": "I mean stocks, term deposits, that kind of thing.",
         "bubbleType": 1,
-        "emojiIcon": "NA"
+        "emojiIcon": "Sprites/emoji/emo_flower"
       },
       {
         "id": 32,
@@ -304,7 +304,7 @@
         "id": 33,
         "text": "Nope, nope, I'm not brave enough to go all in like that. If I lose it all, I'm done for.",
         "bubbleType": 1,
-        "emojiIcon": "NA"
+        "emojiIcon": "Sprites/emoji/emo_uhm"
       }
     ]
   },
@@ -343,6 +343,49 @@
         "text": "Hmm…I forgot my points card today…",
         "bubbleType": 1,
         "emojiIcon": "Sprites/emoji/emo_slice"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Bob4",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 36,
+        "text": "Yo bro! Have you check the news?",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 37,
+        "text": "We have a big lottery winner in the town!!!",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_bigSurprise"
+      },
+      {
+        "id": 38,
+        "text": "Do you know how much they won? $2.4 million!!!",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_bigSurprise"
+      },
+      {
+        "id": 39,
+        "text": "I won't able to image that number in my dream!",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_dizzy"
+      },
+      {
+        "id": 40,
+        "text": "Man, I should go for a lottery sometimes.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
       }
     ]
   }

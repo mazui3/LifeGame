@@ -26,6 +26,7 @@ namespace QFramework.Example
 			GoHome.onClick.RemoveAllListeners();
 			GoHome.onClick.AddListener(() =>
 			{
+				SfxPlayer.Play("Sound/SFX/openDoor");
 				this.SendCommand(new SwitchMapCommand(MapId.Home));
 			});
 
@@ -59,6 +60,7 @@ namespace QFramework.Example
 			GoToNextMonth.onClick.RemoveAllListeners();
 			GoToNextMonth.onClick.AddListener(() =>
 			{
+				SfxPlayer.Play("Sound/SFX/click3");
 				int todayDateKey = this.GetModel<PlayerModel>().Today.Value;
 
 				// 空月保护：本月一条Schedule都没安排时先二次确认，确认了才结算跳月

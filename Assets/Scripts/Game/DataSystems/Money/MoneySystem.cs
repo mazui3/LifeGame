@@ -6,6 +6,43 @@ using QFramework;
 
 public class MoneySystem : DataSystems
 {
+    // 银行"还贷"是否已解锁：玩家在bank里问过一次loan后隐形解锁(本会话内有效)，
+    // 之后再进bank就会多出"Pay the loan"选项。供ink的markLoanUnlocked()/loanUnlocked变量用
+    private bool unlockLoan = false;
+    public bool IsLoanUnlocked => unlockLoan;
+    public void MarkLoanUnlocked() => unlockLoan = true;
+
+    // 当前待还学贷：付清后恒为0，否则取专业config的TuitionDebt
+    public int CurrentSchoolDebt =>
+        this.GetModel<MoneyModel>().LoanPaid ? 0 : (GetMajorConfig()?.TuitionDebt ?? 0);
+
+    // 开通银行投资账户：玩家在bank走完bank_invest后调用，置MoneyModel.UnlockInvestment并存档。
+    // 之后GameCondition.UnlockInvestment恒成立
+    public void UnlockInvestmentAccount()
+    {
+        var model = this.GetModel<MoneyModel>();
+        if (model.UnlockInvestment) return;
+        model.UnlockInvestment = true;
+        model.Save();
+    }
+
+    // 一次性付清学贷：从现金里扣掉全额学贷并标记LoanPaid(之后schoolDebt恒为0)。
+    // 现金不足或已付清则不动账、返回false，由调用方(ink)提示玩家
+    public bool PayOffLoan()
+    {
+        var model = this.GetModel<MoneyModel>();
+        if (model.LoanPaid) return false;
+
+        int debt = GetMajorConfig()?.TuitionDebt ?? 0;
+        if (model.CashAmount.Value < debt) return false;
+
+        // 现金走SystemDataSystem统一入口(和医院看病扣钱同一条路)；LoanPaid是MoneyModel私有标记，直接改
+        this.GetSystem<SystemDataSystem>().Apply(SystemDataType.Cash, -debt);
+        model.LoanPaid = true;
+        model.Save();
+        return true;
+    }
+
     protected override void RegisterConditionCheckers()
     {
         var conditionSystem = this.GetSystem<ConditionSystem>();
@@ -17,9 +54,9 @@ public class MoneySystem : DataSystems
             param => WealthAbove(param));
         conditionSystem.RegisterChecker(GameCondition.WealthBelow,
             param => WealthBelow(param));
-        // TODO 占位：银行的"开通投资"功能做好后，这里改读真实的开通状态(建议存MoneyModel)
         conditionSystem.RegisterChecker(GameCondition.UnlockInvestment,
-            _ => true);
+            _ => this.GetModel<MoneyModel>().UnlockInvestment);
+        // UnlockLottery的checker已移到LotterySystem(彩票的关心事和其状态放一处)
     }
 
     protected override void RegisterSystemDataHandlers()
@@ -35,7 +72,7 @@ public class MoneySystem : DataSystems
         systemDataSystem.RegisterVariable(BuiltInVariable.DailySalary,
             () => CalculateSalary());
         systemDataSystem.RegisterVariable(BuiltInVariable.TuitionDebt,
-            () => GetMajorConfig()?.TuitionDebt ?? 0);
+            () => CurrentSchoolDebt);
     }
 
     private int CalculateSalary()

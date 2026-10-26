@@ -146,13 +146,14 @@ namespace QFramework.Example
 			var filtered = allConfigs
 				.Where(c => c.ScheduleCategory == category && !c.IsLocked)
 				.ToList();
-
+			SfxPlayer.Play("Sound/SFX/click3");
 			scheduleGridView.Render(filtered);
 		}
 		
 		// 原来 CalendarPanelController 的内容原样搬过来
 		private void HandleScheduleDropped(int year, int month, int day, int scheduleConfigId)
 		{
+			SfxPlayer.Play("Sound/SFX/click3");
 			this.SendCommand(new AddScheduleToCalendarCommand(year, month, day, scheduleConfigId));
 			RefreshView(); // 从Model重读本月数据重新Render：添加成功时段格才会亮，被拒绝则维持原样
 		}

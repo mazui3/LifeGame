@@ -549,6 +549,9 @@ public class FinishMonthSettlementCommand : AbstractCommand
         this.GetModel<HealthModel>().Save();
         this.GetModel<RelationshipModel>().Save();
         this.GetModel<KnowledgeModel>().Save();
+        this.GetModel<LotteryModel>().Save();
+        this.GetModel<TravelModel>().Save();
+        this.GetModel<LifestyleModel>().Save();
 
         // 新的日期/状态同步给网页端
         this.GetSystem<PlayFabSyncSystem>().UploadPlayerState();

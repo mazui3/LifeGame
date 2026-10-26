@@ -32,7 +32,7 @@ public class PromptButton : MonoBehaviour
         switch (kind)
         {
             case PromptKind.Talk: return "Talk";
-            case PromptKind.Exit: return "Exit";
+            case PromptKind.Exit: return "GoOut";
             case PromptKind.Enter: return "Enter";
             default: return string.Empty;
         }

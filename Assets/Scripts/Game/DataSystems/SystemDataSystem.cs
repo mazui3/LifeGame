@@ -145,4 +145,19 @@ public class SystemDataSystem : AbstractSystem
             handler(effect.Target, ResolveAmount(effect));
         }
     }
+
+    // 单条数值调整的便捷入口：非配表来源(建筑交互、ink外部函数等)直接改某项数值时用。
+    // delta正为增、负为减；标量数据target传0。和ApplySystemData一样只改内存值，
+    // 落盘依赖月结算的统一Save(见ScheduleSystem)
+    public void Apply(SystemDataType type, int delta, int target = 0)
+    {
+        if (type == SystemDataType.None || delta == 0) return;
+
+        if (!_handlers.TryGetValue(type, out var handler))
+        {
+            Debug.LogError($"Apply: 没有注册SystemDataType处理器: {type}");
+            return;
+        }
+        handler(target, delta);
+    }
 }

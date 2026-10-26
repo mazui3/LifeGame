@@ -12,11 +12,13 @@ public abstract class DataSystems : AbstractSystem
         OnDataSystemInit();
     }
 
-    // 把本System管辖的GameCondition检查器注册给ConditionSystem
-    // (Schedule前提/Event出现前提/Event成败判定共用同一套，注册一次三处生效)
+    // Register the GameCondition checker managed by this System with the ConditionSystem
+    // Also used for schedule prerequisites, event trigger conditions, and event outcome evaluation
+    // eg. GameCondition.BackToSchool; GameCondition.CashBelow
     protected virtual void RegisterConditionCheckers() { }
 
-    // 把本System管辖的SystemDataType数值处理器注册给SystemDataSystem（Event结算的cost/earn/damage走这里）
+    // Register the SystemDataType value processors managed by this System with SystemDataSystem
+    // For costs, earnings, and damage processed during event resolution
     protected virtual void RegisterSystemDataHandlers() { }
 
     protected virtual void OnDataSystemInit() { }

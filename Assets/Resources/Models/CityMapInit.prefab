@@ -1773,6 +1773,7 @@ GameObject:
   - component: {fileID: 7039117327322083910}
   - component: {fileID: 3432935146791548031}
   - component: {fileID: 5543232816353465822}
+  - component: {fileID: 4282824565419247088}
   m_Layer: 7
   m_Name: 'Door '
   m_TagString: Untagged
@@ -1845,6 +1846,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 10.055908, y: 11.994598, z: 13.0500145}
   m_Center: {x: 6.3304443, y: -3.0307465, z: 0.43910408}
+--- !u!114 &4282824565419247088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7441408827990067353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60c74e43cac9a6b4b89dbe08b11b0dc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  conditions: 11000000
+  conditionParams: []
 --- !u!1 &7498153675859693394
 GameObject:
   m_ObjectHideFlags: 0
@@ -1953,14 +1968,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7597627695105471221}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.115519434, y: -0.8759255, z: 0.2594609, w: 0.38998714}
+  m_LocalRotation: {x: 0.062614, y: -0.9372337, z: 0.2336786, w: 0.25113106}
   m_LocalPosition: {x: 1082.75, y: 496.21167, z: 115.071655}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 4612048371420912463}
   m_Father: {fileID: 8534874628947140887}
-  m_LocalEulerAnglesHint: {x: 33, y: -132, z: 0}
+  m_LocalEulerAnglesHint: {x: 28, y: -150, z: 0}
 --- !u!114 &4109113077611541661
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14343,7 +14358,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8502391614064456924, guid: 7cc3e68b81f6cc04a8da2b3ad4bdd543, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.1
+      value: 8.2
       objectReference: {fileID: 0}
     - target: {fileID: 8502391614064456924, guid: 7cc3e68b81f6cc04a8da2b3ad4bdd543, type: 3}
       propertyPath: m_LocalRotation.w
@@ -40658,7 +40673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7427337518532292804, guid: 1d7e870030b381c498f63f00b64b668d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1111.64
+      value: 1114.8
       objectReference: {fileID: 0}
     - target: {fileID: 7427337518532292804, guid: 1d7e870030b381c498f63f00b64b668d, type: 3}
       propertyPath: m_LocalPosition.y

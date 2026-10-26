@@ -39,16 +39,6 @@ namespace QFramework.Example
 		// 选中的选项气泡高亮成蓝色，取消选中恢复原色
 		private static readonly Color SelectedColor = new Color(0f, 0.48f, 1f);
 
-		[Header("打字动画")]
-		[Tooltip("对方气泡出现前的\"正在输入…\"停留时长(秒)")]
-		[SerializeField] private float typingDuration = 0.8f;
-		[Tooltip("三个点循环切换的间隔(秒)")]
-		[SerializeField] private float dotInterval = 0.3f;
-		[Tooltip("气泡放大出现的时长(秒)")]
-		[SerializeField] private float revealDuration = 0.25f;
-		[Tooltip("气泡出现前的起始缩放(0~1)，从这里弹到原大小")]
-		[SerializeField] private float startScale = 0.6f;
-
 		[Header("选项入场")]
 		[Tooltip("每个选项从目标位置下方多少像素滑入")]
 		[SerializeField] private float optionRiseOffset = 40f;
@@ -57,15 +47,16 @@ namespace QFramework.Example
 		[Tooltip("相邻选项入场错开的间隔(秒)")]
 		[SerializeField] private float optionStagger = 0.08f;
 
-		[Header("气泡底图 small→big(可选，两张都配才切换)")]
-		[Tooltip("ThirdPerson打字/起始阶段的小气泡")]
-		[SerializeField] private Sprite thirdPersonBubbleSmall;
-		[Tooltip("ThirdPerson放大后的大气泡")]
-		[SerializeField] private Sprite thirdPersonBubbleBig;
-		[Tooltip("FirstPerson起始阶段的小气泡")]
-		[SerializeField] private Sprite firstPersonBubbleSmall;
-		[Tooltip("FirstPerson放大后的大气泡")]
-		[SerializeField] private Sprite firstPersonBubbleBig;
+		[Header("气泡出现序列帧")]
+		[Tooltip("逐帧切换Image.sprite的播放帧率")]
+		[SerializeField] private float bubbleAnimFps = 12f;
+
+		// 气泡序列帧在Resources下的目录，帧图命名 {prefix}_1 .. {prefix}_N
+		private const string BubbleFrameDir = "Sprites/TextBubbleAnimation";
+		private const string ThirdPersonFramePrefix = "TextBubble";   // 对方气泡序列帧前缀
+		private const string FirstPersonFramePrefix = "TextBubble2";  // 我方气泡序列帧前缀
+		// 帧图缓存：首次按前缀从Resources加载好后复用，避免每条消息都重新Load
+		private readonly Dictionary<string, Sprite[]> _frameCache = new Dictionary<string, Sprite[]>();
 
 		private BuildingInteractionConfig _config;
 		private Story _story;
@@ -171,6 +162,25 @@ namespace QFramework.Example
 			story.BindExternalFunction("keywordCount", (string key) => search.GetKeywordCount(key));
 			story.BindExternalFunction("categoryCount", (string cat) => search.GetCategoryCount(cat));
 			story.BindExternalFunction("majorId", () => this.GetModel<PlayerModel>().MajorId.Value);
+
+			// 银行还贷：问过loan后隐形解锁"Pay the loan"选项；选中后一次性扣现金付清
+			var money = this.GetSystem<MoneySystem>();
+			story.BindExternalFunction("markLoanUnlocked", () => money.MarkLoanUnlocked());
+			story.BindExternalFunction("payLoan", () => { money.PayOffLoan(); });
+			story.BindExternalFunction("unlockInvestment", () => money.UnlockInvestmentAccount());
+
+			// 医院看病：返回1=付得起药(扣80回100血减100疲劳)，0=钱不够(医院特殊帮助回50减50)
+			var health = this.GetSystem<HealthSystem>();
+			story.BindExternalFunction("treatSickness", () => health.TreatSickness() ? 1 : 0);
+
+			// 彩票：buyLottery返回1=买到(扣20)/0=钱不够；checkLottery返回中奖金额(0=未中奖)
+			var lottery = this.GetSystem<LotterySystem>();
+			story.BindExternalFunction("buyLottery", () => lottery.BuyTicket() ? 1 : 0);
+			story.BindExternalFunction("checkLottery", () => lottery.CheckTicket());
+
+			// 出行：library问过夜校(library_study)后解锁"可去市中心"，供GameCondition.CanVisitDowntown判定
+			var travel = this.GetSystem<TravelSystem>();
+			story.BindExternalFunction("unlockDowntown", () => travel.UnlockDowntown());
 		}
 
 		// 把游戏里的实时数值推进 ink 变量，供 {schoolDebt} 这类内联显示/条件使用。
@@ -181,6 +191,19 @@ namespace QFramework.Example
 			if (_story.variablesState.GlobalVariableExistsWithName("schoolDebt"))
 				_story.variablesState["schoolDebt"] =
 					this.GetSystem<SystemDataSystem>().GetVariableValue(BuiltInVariable.TuitionDebt);
+
+			// cash / loanUnlocked 供银行"还贷"分支做"钱够不够""选项是否出现"判定
+			if (_story.variablesState.GlobalVariableExistsWithName("cash"))
+				_story.variablesState["cash"] = this.GetModel<MoneyModel>().CashAmount.Value;
+			if (_story.variablesState.GlobalVariableExistsWithName("loanUnlocked"))
+				_story.variablesState["loanUnlocked"] = this.GetSystem<MoneySystem>().IsLoanUnlocked;
+
+			// canBuyLottery / canCheckLottery 供grocery的彩票选项显示判定
+			var lottery = this.GetSystem<LotterySystem>();
+			if (_story.variablesState.GlobalVariableExistsWithName("canBuyLottery"))
+				_story.variablesState["canBuyLottery"] = lottery.CanBuy;
+			if (_story.variablesState.GlobalVariableExistsWithName("canCheckLottery"))
+				_story.variablesState["canCheckLottery"] = lottery.CanCheck;
 		}
 
 		// 推进 Ink：canContinue 的每行作为对方气泡逐条入队；到达选择点就把
@@ -217,7 +240,7 @@ namespace QFramework.Example
 			var go = Instantiate(prefab, parent);
 			go.SetActive(true);
 			go.transform.SetAsLastSibling(); // 新消息排到最下面
-
+			
 			var label = go.GetComponentInChildren<TMP_Text>(true);
 			if (label != null) label.text = text;
 			else Debug.LogError("[UIBuildingPanel] 消息气泡预制体里找不到TMP_Text");
@@ -318,48 +341,65 @@ namespace QFramework.Example
 			RefreshSendInteractable();
 		}
 
-		// 对方消息：先小气泡循环三个点("正在输入…")，停一会儿再出真文字并弹大
+		// 对方消息：先空着气泡播放出现动画(序列帧，含变大/三个点)，动画结束再填入真文字
 		private IEnumerator RevealThirdPerson(string text)
 		{
 			var go = SpawnMessage(thirdPersonMsgPrefab, Messages, "");
 			if (go == null) yield break;
 
 			var label = go.GetComponentInChildren<TMP_Text>(true);
-			var bubble = go.GetComponent<Image>();
-			bool swap = bubble != null && thirdPersonBubbleSmall != null && thirdPersonBubbleBig != null;
-			if (swap) bubble.sprite = thirdPersonBubbleSmall; // 打字阶段用小气泡
-
-			go.transform.localScale = Vector3.one * startScale;
-
-			float elapsed = 0f;
-			int dots = 0;
-			while (elapsed < typingDuration)
-			{
-				dots = dots % 3 + 1;
-				if (label != null) label.text = new string('.', dots);
-				float step = Mathf.Min(dotInterval, typingDuration - elapsed);
-				yield return new WaitForSeconds(step);
-				elapsed += step;
-			}
-
-			if (label != null) label.text = text;
-			// 放大到1/4处换成大气泡
-			yield return ScaleTo(go.transform, Vector3.one * startScale, Vector3.one, revealDuration,
-				swap ? bubble : null, thirdPersonBubbleBig, 0.25f);
+			SfxPlayer.Play("Sound/SFX/message");
+			yield return PlayBubbleIntro(go, label, text, ThirdPersonFramePrefix);
 		}
 
-		// 我方消息：不打字，直接弹出（从略小弹到原大小）
+		// 我方消息：同样先播出现动画，动画结束再显示文字
 		private IEnumerator RevealFirstPerson(string text)
 		{
-			var go = SpawnMessage(firstPersonMsgPrefab, Messages, text);
+			var go = SpawnMessage(firstPersonMsgPrefab, Messages, "");
 			if (go == null) yield break;
 
-			var bubble = go.GetComponent<Image>();
-			bool swap = bubble != null && firstPersonBubbleSmall != null && firstPersonBubbleBig != null;
-			if (swap) bubble.sprite = firstPersonBubbleSmall;
+			var label = go.GetComponentInChildren<TMP_Text>(true);
+			SfxPlayer.Play("Sound/SFX/message");
+			yield return PlayBubbleIntro(go, label, text, FirstPersonFramePrefix);
+		}
 
-			yield return ScaleTo(go.transform, Vector3.one * 0.8f, Vector3.one, revealDuration,
-				swap ? bubble : null, firstPersonBubbleBig, 0.25f);
+		// 气泡出现：逐帧切换Image.sprite播放序列帧(含变大/三个点)，播完再把文字填进去。
+		// 用代码逐帧而非Animation/Animator组件：legacy Animation放不了sprite(PPtr)曲线，
+		// 代码播最省事也最可控。加载不到帧图就直接显示文字兜底，不卡住队列。
+		private IEnumerator PlayBubbleIntro(GameObject go, TMP_Text label, string text, string framePrefix)
+		{
+			var image = go.GetComponent<Image>();
+			var frames = GetFrames(framePrefix);
+			if (image != null && frames.Length > 0)
+			{
+				float frameTime = bubbleAnimFps > 0f ? 1f / bubbleAnimFps : 0f;
+				foreach (var frame in frames)
+				{
+					image.sprite = frame;
+					if (frameTime > 0f) yield return new WaitForSeconds(frameTime);
+				}
+			}
+			if (label != null) label.text = text;
+		}
+
+		// 按前缀从Resources加载序列帧(命名 {prefix}_1.._N，到第一个缺号为止)，加载好后缓存复用
+		private Sprite[] GetFrames(string prefix)
+		{
+			if (_frameCache.TryGetValue(prefix, out var cached)) return cached;
+
+			var list = new List<Sprite>();
+			for (int i = 1; ; i++)
+			{
+				var sprite = Resources.Load<Sprite>($"{BubbleFrameDir}/{prefix}_{i}");
+				if (sprite == null) break;
+				list.Add(sprite);
+			}
+			if (list.Count == 0)
+				Debug.LogWarning($"[UIBuildingPanel] 气泡序列帧加载不到: Resources/{BubbleFrameDir}/{prefix}_1 ...");
+
+			var frames = list.ToArray();
+			_frameCache[prefix] = frames;
+			return frames;
 		}
 
 		// 选项入场：一次性生成全部(先透明)，让Layout摆好位置后关掉它，
@@ -415,41 +455,6 @@ namespace QFramework.Example
 				groups[i].alpha = 1f;
 			}
 			if (layout != null) layout.enabled = true;
-		}
-
-		// 纯协程做缩放，OutBack缓动带"弹一下"。用协程不用DOTween，面板销毁时随协程一起停，无悬空tween。
-		// 可选：放大进度到swapAt(0~1)时把bubble.sprite换成swapSprite(小气泡→大气泡)
-		private static IEnumerator ScaleTo(Transform tr, Vector3 from, Vector3 to, float duration,
-			Image bubble = null, Sprite swapSprite = null, float swapAt = 0f)
-		{
-			bool canSwap = bubble != null && swapSprite != null;
-			if (duration <= 0f)
-			{
-				tr.localScale = to;
-				if (canSwap) bubble.sprite = swapSprite;
-				yield break;
-			}
-
-			bool swapped = false;
-			float t = 0f;
-			tr.localScale = from;
-			while (t < duration)
-			{
-				t += Time.deltaTime;
-				float p = Mathf.Clamp01(t / duration);
-				tr.localScale = Vector3.LerpUnclamped(from, to, EaseOutBack(p));
-				if (canSwap && !swapped && p >= swapAt) { bubble.sprite = swapSprite; swapped = true; }
-				yield return null;
-			}
-			tr.localScale = to;
-			if (canSwap && !swapped) bubble.sprite = swapSprite; // 兜底：swapAt≈1时确保换上
-		}
-
-		private static float EaseOutBack(float x)
-		{
-			const float c1 = 1.70158f, c3 = c1 + 1f;
-			float x1 = x - 1f;
-			return 1f + c3 * x1 * x1 * x1 + c1 * x1 * x1;
 		}
 
 		// 停止当前播放并清空待播队列（面板复用/关闭时）

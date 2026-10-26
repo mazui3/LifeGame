@@ -38,6 +38,15 @@ public class Global : Architecture<Global>
         RegisterSystem(new MoneySystem());
         RegisterModel(new MoneyModel());
 
+        RegisterSystem(new LotterySystem());
+        RegisterModel(new LotteryModel());
+
+        RegisterSystem(new TravelSystem());
+        RegisterModel(new TravelModel());
+
+        RegisterSystem(new LifestyleSystem());
+        RegisterModel(new LifestyleModel());
+
         RegisterSystem(new RelationshipSystem());
         RegisterModel(new RelationshipModel());
 
