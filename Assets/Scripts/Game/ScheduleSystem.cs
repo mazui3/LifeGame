@@ -47,6 +47,48 @@ public class ScheduleSystem : AbstractSystem
             .CheckAll(cfg.PreCondition, cfg.PreConditionParam, $"Schedule {cfg.Id}({cfg.Name})", dateKey);
     }
 
+    // hover说明条用：把这条Schedule关联的Event的Cost/Earn按SystemDataType汇总成净增减，
+    // 返回(显示名, 净值)列表（净值正=增、负=减；跳过None和净值为0的，保留首次出现顺序）。
+    // 绕路点：得失数值配在Event上而非Schedule，这里顺着Schedule.EventId查TbEvent再读其effect。
+    // 纯预览、只读不改任何数值；Variable型用ResolveAmount按当前状态折算。
+    public List<(string Name, int Amount)> GetEffectPreview(ScheduleConfig scheduleCfg)
+    {
+        var tables = TableManager.Instance.Tables;
+        var systemData = this.GetSystem<SystemDataSystem>();
+
+        var totals = new Dictionary<SystemDataType, int>();
+        var order = new List<SystemDataType>();
+
+        void Accumulate(List<DataEffect> effects)
+        {
+            if (effects == null) return;
+            foreach (var e in effects)
+            {
+                if (e.Type == SystemDataType.None) continue;
+                if (!totals.ContainsKey(e.Type)) { totals[e.Type] = 0; order.Add(e.Type); }
+                totals[e.Type] += systemData.ResolveAmount(e);
+            }
+        }
+
+        foreach (var eventId in scheduleCfg.EventId)
+        {
+            var ev = tables.TbEvent.GetOrDefault(eventId);
+            if (ev == null) continue;
+            Accumulate(ev.Cost);
+            Accumulate(ev.Earn);
+        }
+
+        var result = new List<(string, int)>();
+        foreach (var type in order)
+        {
+            int amount = totals[type];
+            if (amount == 0) continue; // 净变化为0的不显示
+            var cfg = tables.TbSystemData.GetOrDefault(type);
+            result.Add((cfg != null ? cfg.Name : type.ToString(), amount));
+        }
+        return result;
+    }
+
     // 日期(yyyyMMdd) -> Weather表行。TbWeather主键是id不是日期，建个索引避免每次线性扫DataList
     private Dictionary<int, WeatherConfig> _weatherByDate;
 
@@ -112,13 +154,52 @@ public class ScheduleSystem : AbstractSystem
         return used;
     }
 
+    // 统计某月每个summaryCategory出现过的"天数"：同一天出现多次同类只算1天(按天去重，
+    // 如一天cooking 3次仍是Housework 1天)。结局Roll"这一年做了啥"靠它逐月累加(PlayerModel.AddMonthSummary)。
+    // 返回 key=(int)ScheduleSummaryType -> 天数；只读，不改任何数据
+    public Dictionary<int, int> CountMonthSummaryDays(int year, int month)
+    {
+        var scheduleModel = this.GetModel<ScheduleModel>();
+        var tables = TableManager.Instance.Tables;
+        int daysInMonth = DateTime.DaysInMonth(year, month);
+
+        var result = new Dictionary<int, int>();
+        for (int day = 1; day <= daysInMonth; day++)
+        {
+            var schedules = scheduleModel.GetSchedulesOn(year, month, day);
+            if (schedules.Count == 0) continue;
+
+            // 当天出现过的summaryCategory集合，HashSet天然去重
+            var categoriesToday = new HashSet<int>();
+            foreach (var instance in schedules)
+            {
+                var cfg = tables.TbSchedule.GetOrDefault(instance.ScheduleConfigId);
+                if (cfg == null) continue;
+
+                int cat = (int)cfg.SummaryCategory;
+                if (cat == 0) continue; // 枚举无0值：0=表里没配，跳过不污染统计
+                categoriesToday.Add(cat);
+            }
+
+            foreach (var cat in categoriesToday)
+            {
+                result.TryGetValue(cat, out int cur);
+                result[cat] = cur + 1;
+            }
+        }
+        return result;
+    }
+
     // 时间条件和时段容量都通过才真正写入。玩家拖拽和预设日程填充共用这一套规则
     // context只用于日志，便于区分是谁在放
-    public bool TryPlaceSchedule(ScheduleConfig cfg, int year, int month, int day, string context)
+    // failureReason：失败时填一条面向玩家的提示文案（成功为null），供UI弹Toast用；
+    // 预设日程填充不关心它、传out _即可
+    public bool TryPlaceSchedule(ScheduleConfig cfg, int year, int month, int day, string context, out string failureReason)
     {
         if (!MatchesTimeCondition(cfg, year, month, day))
         {
             Debug.Log($"{context}: {cfg.Name} 的时间条件({string.Join("/", cfg.TimeCondition)})与 {year}-{month}-{day} 不匹配");
+            failureReason = $"{cfg.Name} can't be scheduled on this day";
             return false;
         }
 
@@ -126,10 +207,12 @@ public class ScheduleSystem : AbstractSystem
         if (used + cfg.TimeCost > MaxTimePerDay)
         {
             Debug.Log($"{context}: {year}-{month}-{day} 时段不足，已占用{used}，{cfg.Name}需要{cfg.TimeCost}");
+            failureReason = "No time slots left on this day";
             return false;
         }
 
         this.GetModel<ScheduleModel>().AddSchedule(year, month, day, cfg.Id);
+        failureReason = null;
         return true;
     }
 
@@ -161,7 +244,7 @@ public class ScheduleSystem : AbstractSystem
 
                 foreach (int day in ResolveTargetDays(pre, year, month, statusCfg.Id))
                 {
-                    TryPlaceSchedule(scheduleCfg, year, month, day, $"预设日程({statusCfg.Id})");
+                    TryPlaceSchedule(scheduleCfg, year, month, day, $"预设日程({statusCfg.Id})", out _);
                 }
             }
         }
@@ -538,11 +621,24 @@ public class FinishMonthSettlementCommand : AbstractCommand
         if (weather != null) playerModel.TodaysWeatherData.Value = weather;
         else Debug.LogWarning($"[SettleMonth] Weather表中没有 {nextMonth.Year}-{nextMonth.Month}-1 的数据");
 
+        // 结局Roll用：清月之前把本月各summaryCategory的天数累加进"当年"记录；
+        // 刚结算完的是12月则把这一年定稿成一条年份记录(age=结算年-出生年)并清空累加器
+        playerModel.AddMonthSummary(scheduleSystem.CountMonthSummaryDays(_settledYear, _settledMonth));
+        if (_settledMonth == 12)
+        {
+            playerModel.FinalizeYear(_settledYear - LoadingSystem.PlayerBirthYear);
+        }
+
         // 清掉已结算月份的所有Schedule并存档
         this.GetModel<ScheduleModel>().ClearMonth(_settledYear, _settledMonth);
 
         // 新的一个月：把当前状态的预设日程(如工作日上班)先填上
         scheduleSystem.EnsureDefaultSchedules(nextMonth.Year, nextMonth.Month);
+
+        // 学业/工作年限按月推进(placeholder)：每次月结算，
+        // 在职就累加一个工作月(满12个月=一年工龄，影响涨薪)，全日制学生就累加一个读书月
+        this.GetSystem<WorkSystem>().AccumulateWorkMonth();
+        this.GetSystem<SchoolSystem>().AccumulateStudyMonth();
 
         // 把各系统数值落盘（日期与日历数据在上面已各自存过）
         this.GetModel<MoneyModel>().Save();
@@ -552,6 +648,8 @@ public class FinishMonthSettlementCommand : AbstractCommand
         this.GetModel<LotteryModel>().Save();
         this.GetModel<TravelModel>().Save();
         this.GetModel<LifestyleModel>().Save();
+        this.GetModel<WorkModel>().Save();
+        this.GetModel<SchoolModel>().Save();
 
         // 新的日期/状态同步给网页端
         this.GetSystem<PlayFabSyncSystem>().UploadPlayerState();
@@ -563,13 +661,28 @@ public class FinishMonthSettlementCommand : AbstractCommand
 
         // 先存储再判定：判定只读不改数据，放在存档后能保证"判定看到的"与"存档里的"完全一致
         var gameResult = this.GetSystem<GameFlowSystem>().CheckGameResult();
-        if (gameResult != GameResult.None)
+        if (gameResult == GameResult.Victory)
         {
-            Debug.Log($"[SettleMonth] 达成游戏结束条件: {gameResult}。TODO: 走ending流程（打开UIEndPanel、锁操作等），当前先照常继续");
+            // 胜利的结局Roll不在这里开：要等玩家看完本月总结、点确认之后再播，
+            // 真正触发点在 UIMonthlySummaryPanel.FinishAndLeave（那里会再CheckGameResult一次）
+            Debug.Log("[SettleMonth] 已达成胜利Goal，将在本月总结确认后播结局");
         }
 
         // 剧情不在这里播：顺序是 结算动画 -> 月总结 -> 玩家点确认 -> 播剧情，
         // 所以由UIMonthlySummaryPanel的确认按钮触发
+    }
+}
+
+// 玩家把日程拖到日历但被拒时发出：UI层(UICalendarPanel)订阅它弹Toast提示原因
+public class ScheduleAddFailedEvent
+{
+    public readonly ScheduleConfig Config;
+    public readonly string Reason; // 面向玩家的提示文案
+
+    public ScheduleAddFailedEvent(ScheduleConfig config, string reason)
+    {
+        Config = config;
+        Reason = reason;
     }
 }
 
@@ -594,12 +707,16 @@ public class AddScheduleToCalendarCommand : AbstractCommand
         var scheduleSystem = this.GetSystem<ScheduleSystem>();
         if (!scheduleSystem.CheckAllConditions(cfg, GameDate.ToDateKey(_year, _month, _day)))
         {
-            // this.SendEvent(new ScheduleAddFailedEvent(_scheduleConfigId)); // UI层订阅这个event弹Toast
+            // precondition没满足（正常情况下已被列表过滤掉，这里兜底）：UI订阅本event弹Toast
+            this.SendEvent(new ScheduleAddFailedEvent(cfg, $"{cfg.Name} isn't available yet"));
             return;
         }
 
-        // 时间条件 + 时段容量的校验和写入都在TryPlaceSchedule里，与预设日程填充共用
-        // this.SendEvent(new ScheduleAddFailedEvent(_scheduleConfigId)); // 失败时UI层想弹Toast可在这里发事件
-        scheduleSystem.TryPlaceSchedule(cfg, _year, _month, _day, "玩家安排");
+        // 时间条件 + 时段容量的校验和写入都在TryPlaceSchedule里，与预设日程填充共用。
+        // 失败时把原因透出来发event，UI弹Toast
+        if (!scheduleSystem.TryPlaceSchedule(cfg, _year, _month, _day, "玩家安排", out var failureReason))
+        {
+            this.SendEvent(new ScheduleAddFailedEvent(cfg, failureReason));
+        }
     }
 }

@@ -11,31 +11,45 @@
     "plots": [
       {
         "id": 1,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "text": "Welcome to Sandbox Town!",
         "background": "Sprites/TestBackground",
         "anchor": 1,
         "display": 1
       },
       {
         "id": 2,
-        "text": "Aenean vitae lectus nibh. Maecenas vehicula sem sit amet pretium vulputate.",
-        "background": "Sprites/TestBackground",
-        "anchor": 1,
-        "display": 0
-      },
-      {
-        "id": 3,
-        "text": "Phasellus et lacus leo.",
+        "text": "Here, the economy is calm and steady, and the town stays green all year round.",
         "background": "Sprites/TestBackground",
         "anchor": 1,
         "display": 2
       },
       {
-        "id": 4,
-        "text": "Sed laoreet gravida est, vitae placerat elit euismod sit amet.",
+        "id": 3,
+        "text": "Our farmers are proud of the crop they bring in. Our office workers find the purpose in keeping the town going.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 5,
+        "text": "Got a dream you want to come true? A life you've always wanted to live?",
         "background": "Sprites/TestBackground",
         "anchor": 1,
         "display": 3
+      },
+      {
+        "id": 6,
+        "text": "Your story here begins at 25. You've just finished college, and now it's time to start your first job and your new life!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      },
+      {
+        "id": 7,
+        "text": "We hope that here in Sandbox Town, you'll find... the happy life you've always wished for!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
       }
     ]
   },
@@ -52,46 +66,95 @@
     "onceOnly": true,
     "plots": [
       {
-        "id": 5,
-        "text": "Etiam id dictum magna, sed rhoncus dui.",
-        "background": "Sprites/TestBackground",
-        "anchor": 2,
-        "display": 0
-      },
-      {
-        "id": 6,
-        "text": "Ut tempus condimentum lacus, ac mollis justo varius non. ",
-        "background": "Sprites/TestBackground",
-        "anchor": 3,
-        "display": 0
-      },
-      {
-        "id": 7,
-        "text": "Morbi pharetra ex nisl, vitae convallis lacus pellentesque tempor.",
-        "background": "Sprites/TestBackground",
-        "anchor": 4,
-        "display": 0
-      },
-      {
         "id": 8,
-        "text": "Donec quis mauris sem. Nulla volutpat mattis mi, tincidunt feugiat nisl dictum ac.",
+        "text": "Hello! How have your first three months been?",
         "background": "Sprites/TestBackground",
-        "anchor": 5,
-        "display": 0
+        "anchor": 1,
+        "display": 1
       },
       {
         "id": 9,
-        "text": "Fusce ultricies dignissim enim, quis blandit ex.",
+        "text": "We may be a small town, but we've got everything you could need.",
         "background": "Sprites/TestBackground",
-        "anchor": 6,
-        "display": 0
+        "anchor": 1,
+        "display": 1
       },
       {
         "id": 10,
-        "text": "In sed lorem in ante vestibulum elementum.",
+        "text": "Oh? Curious about what else there is to explore in town?",
         "background": "Sprites/TestBackground",
-        "anchor": 7,
+        "anchor": 1,
+        "display": 1
+      },
+      {
+        "id": 11,
+        "text": "Ah, that's one of the Sandbox's little secrets...",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 2
+      },
+      {
+        "id": 12,
+        "text": "SUPER DATA CORP! The intel forum made just for YOU!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 3
+      },
+      {
+        "id": 13,
+        "text": "So players like you never miss a single corner of the Sandbox, we've gathered all the hidden intel, and we'll send you the tips that suit you best!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 3
+      },
+      {
+        "id": 14,
+        "text": "{glitch}",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
         "display": 0
+      },
+      {
+        "id": 15,
+        "text": "Huh? What just happened?",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 0
+      },
+      {
+        "id": 16,
+        "text": "No, no, no... we were in the middle of greeting an important guest. ",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 3
+      },
+      {
+        "id": 17,
+        "text": "Hello! How have your first three months been?",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      },
+      {
+        "id": 18,
+        "text": "We may be a small town, but we've got everything you could need.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      },
+      {
+        "id": 19,
+        "text": "Keep your body in shape, and keep your money in check.",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
+      },
+      {
+        "id": 20,
+        "text": "We hope you'll live the happy life you've always wished for here in Sandbox Town!",
+        "background": "Sprites/TestBackground",
+        "anchor": 1,
+        "display": 1
       }
     ]
   },
@@ -106,7 +169,7 @@
     "onceOnly": false,
     "plots": [
       {
-        "id": 11,
+        "id": 21,
         "text": "Previously in Sandbox city…",
         "background": "Sprites/TestBackground",
         "anchor": 1,

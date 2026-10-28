@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "name": "TalkToTV",
+    "name": "TalkToTVDefault",
     "triggerCondition": [
       0
     ],
@@ -12,32 +12,127 @@
     "dialogs": [
       {
         "id": 1,
-        "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+        "text": "Welcome to Sandbox town.",
         "bubbleType": 1,
         "emojiIcon": "Sprites/emoji/emo_flower"
       },
       {
         "id": 2,
-        "text": "Aenean vitae lectus nibh. Maecenas vehicula sem sit amet pretium vulputate.",
+        "text": "We hope you'll live the happy life you've always wished for here!",
         "bubbleType": 1,
         "emojiIcon": "NA"
-      },
-      {
-        "id": 3,
-        "text": "Phasellus et lacus leo.",
-        "bubbleType": 1,
-        "emojiIcon": "NA"
-      },
-      {
-        "id": 4,
-        "text": "Sed laoreet gravida est, vitae placerat elit euismod sit amet.",
-        "bubbleType": 1,
-        "emojiIcon": "Sprites/emoji/emo_star"
       }
     ]
   },
   {
     "id": 2,
+    "name": "TalkToTV1",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 3,
+        "text": "It will rain a lot this week. Please be mindful of the weather conditions when traveling.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "TalkToTV2",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 4,
+        "text": "Multiple dropped ice cream incidents have been reported in Sandbox Park. Fence layouts will be updated soon to prevent further sweet tragedies.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "TalkToTV3",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 41,
+        "text": "The town library is considering new programs, including community book reading clubs. Stay tuned!",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "TalkToTV4",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 42,
+        "text": "Local convenience stores recently launched lotteries, but low win rates have sparked complaints.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 43,
+        "text": "In response, some kind owners are giving out a bottle of drink as a surprise consolation prize.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "TalkToTV5",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 44,
+        "text": "A gentle breeze is blowing through Sandbox today. Perfect for a walk. ",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 45,
+        "text": "But keep an eye on your hats. We don't want to chasing more hats again.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  },
+  {
+    "id": 3,
     "name": "ThoughtInBath",
     "triggerCondition": [
       0
@@ -80,6 +175,303 @@
       {
         "id": 10,
         "text": "In sed lorem in ante vestibulum elementum.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Coral1",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 11,
+        "text": "Hm? Oh, hi there!",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 12,
+        "text": "Did you just move to Sandbox Town too?",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_flower"
+      },
+      {
+        "id": 13,
+        "text": "I'm Carol!",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 14,
+        "text": "Nice to meet you, neighbour~",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_flower"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Coral2",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 15,
+        "text": "Oh, hey neighbour! Isn't this winter weather nice and crisp?",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 16,
+        "text": "There's a tennis court up on the north side of our neighbourhood.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 17,
+        "text": "Do you play? We should hit some balls together sometime!",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Coral3",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 18,
+        "text": "Hi neighbour! What have you been up to lately?",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 19,
+        "text": "Don't forget to work out! Your health is the most valuable thing you've got!",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Bob1",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 20,
+        "text": "Yo. I'm Bob. ",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 21,
+        "text": "I live right next door, the guy you sometimes run into in the garbage room.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 22,
+        "text": "How long have you been here? We should hang out and chat sometime.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_flower"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Bob2",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 23,
+        "text": "Oh, so my wife's pregnant. I sat down the other day and did the math.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 24,
+        "text": "Like diapers and formula for a baby, every single month.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 25,
+        "text": "Preschool doesn't start until they're three, and daycare before that costs a fortune.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_worryLeft"
+      },
+      {
+        "id": 26,
+        "text": "Not to mention my wife's postpartum recovery, and then tutoring down the road.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_worryLeft"
+      },
+      {
+        "id": 27,
+        "text": "Oh man, how am I supposed to make money fast?!",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_down"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Bob3",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 28,
+        "text": "Hey, friend.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 29,
+        "text": "Are you doing any investing?",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 30,
+        "text": "No, no, no, I don't just mean putting money in the bank. ",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 31,
+        "text": "I mean stocks, term deposits, that kind of thing.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_flower"
+      },
+      {
+        "id": 32,
+        "text": "I hear there are investments that pay out even more, but the banks around here don't offer them anymore.",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 33,
+        "text": "Nope, nope, I'm not brave enough to go all in like that. If I lose it all, I'm done for.",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_uhm"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Victor1",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 34,
+        "text": "Should I go for another degree…",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_slice"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Alice1",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 35,
+        "text": "Hmm…I forgot my points card today…",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_slice"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Bob4",
+    "triggerCondition": [
+      0
+    ],
+    "triggerParam": [
+      "None"
+    ],
+    "onceOnly": false,
+    "dialogs": [
+      {
+        "id": 36,
+        "text": "Yo bro! Have you check the news?",
+        "bubbleType": 1,
+        "emojiIcon": "NA"
+      },
+      {
+        "id": 37,
+        "text": "We have a big lottery winner in the town!!!",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_bigSurprise"
+      },
+      {
+        "id": 38,
+        "text": "Do you know how much they won? $2.4 million!!!",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_bigSurprise"
+      },
+      {
+        "id": 39,
+        "text": "I won't able to image that number in my dream!",
+        "bubbleType": 1,
+        "emojiIcon": "Sprites/emoji/emo_dizzy"
+      },
+      {
+        "id": 40,
+        "text": "Man, I should go for a lottery sometimes.",
         "bubbleType": 1,
         "emojiIcon": "NA"
       }

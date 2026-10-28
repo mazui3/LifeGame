@@ -23,6 +23,13 @@ VAR loanUnlocked = false
 // 彩票(grocery)：由 C# 写入。canBuyLottery=已解锁且本月还没买；canCheckLottery=持票且已过购买月可对奖
 VAR canBuyLottery = false
 VAR canCheckLottery = false
+// building 办公楼：isEmployed=玩家当前是否处于 Employed 状态(PlayerModel.HasStatus(Employed))。
+//   true→"休息日不想来"，false→"没什么好怀念"。C# 需在 PushInkVariables 里写入。
+VAR isEmployed = false
+// university 大学夜校：nightSchoolAsked=本次进门问过夜校(纯 ink 内部，仅当次有效)，问过才出现"报名"选项；
+//   nightSchoolUnlocked=已报名(由 C# 从 SchoolModel.UnlockNightSchool 写入)，已报名就不再出现"报名"选项
+VAR nightSchoolAsked = false
+VAR nightSchoolUnlocked = false
 
 EXTERNAL keywordCount(key)
 EXTERNAL categoryCount(cat)
@@ -38,6 +45,8 @@ EXTERNAL buyLottery()
 EXTERNAL checkLottery()
 // 出行：library问过夜校后解锁"可去市中心"(写进TravelModel.CanVisitDowntown)
 EXTERNAL unlockDowntown()
+// 大学：报名夜校后置 SchoolModel.UnlockNightSchool，NightSchool 日程(preCondition=UnlockNightSchool)随即解锁
+EXTERNAL unlockNightSchool()
 
 // ---- fallback(仅编辑器预览用，运行时被 C# 绑定覆盖) ----
 === function keywordCount(key) ===
@@ -60,6 +69,8 @@ EXTERNAL unlockDowntown()
 ~ return 0
 === function unlockDowntown() ===
 ~ return
+=== function unlockNightSchool() ===
+~ return
 
 
 // =====================================================================
@@ -72,7 +83,7 @@ Hello, how can I help you today?
 = bank_menu
 +   [Check loan]                     -> bank_loan
 +   { loanUnlocked } [Pay the loan]  -> bank_pay_loan
-+   { keywordCount("investment") >= 3 } [Open an investment account]     -> bank_invest
++   { keywordCount("investment") >= 1 } [Open an investment account]     -> bank_invest
 +   { keywordCount("investment") >= 10 } [Ask about the premium fund] -> bank_premium
 +   [Just looking around]            -> bank_leave
 
@@ -207,4 +218,138 @@ You can go to the city centre to visit!
 
 = library_bye
 (You step back outside.)
+-> END
+
+
+// =====================================================================
+// UNIVERSITY  — 申请夜校 / 全日制硕士：讲清入学要求和学制时长
+//   (默认内容：目前只做信息介绍，具体报名动作日后再接 C# 外部函数)
+// =====================================================================
+=== university ===
+Hello. Do you have an appointment?
+-> university_menu
+
+= university_menu
++   [Ask for night school]              -> university_night
++   { nightSchoolAsked && not nightSchoolUnlocked } [Apply for night school] -> university_apply_night
++   [Ask for a full-time master's]      -> university_master
++   [Just asking for now]                 -> university_leave
+
+= university_night
+Night school is a good fit if you want to keep your day job.
+To enrol you'll need a high-school diploma and a small registration fee.
+Classes are in the evenings, two nights a week, and the whole program takes about one year to finish.
+// 问过夜校后"报名"选项解锁(nightSchoolAsked)，直到报名成功(nightSchoolUnlocked)才消失
+~ nightSchoolAsked = true
+-> university_ask_more
+
+= university_apply_night
+// 报名：置 SchoolModel.UnlockNightSchool，NightSchool 日程(preCondition=UnlockNightSchool)随即解锁
+~ unlockNightSchool()
+~ nightSchoolUnlocked = true
+All done — you're enrolled. Your evening classes are now on your schedule.
+-> university_ask_more
+
+= university_master
+A full-time master's is a much bigger commitment.
+We'll need your bachelor's degree, two references, and a passing grade on the entrance exam.
+It's two years of full-time study — you won't have much room for work while you're enrolled.
+-> university_ask_more
+
+= university_ask_more
+Is there anything else you'd like to know?
+-> university_menu
+
+= university_leave
+Take your time to think it over. We'll be here.
+-> END
+
+
+// =====================================================================
+// BACK ALLEY  — 危险投资
+//   搜过"investment"关键词 < 20：只给"感觉不妙→离开"
+//   搜过"investment"关键词 >= 20：出现"说暗号"分支
+// =====================================================================
+=== backAlley ===
+(Some guys are looking this way.)
+{ keywordCount("investment") >= 20:
+    -> backAlley_insider
+- else:
+    -> backAlley_sketchy
+}
+
+= backAlley_insider
+"You again. We're closed. Come back tomorrow."
++   [I'm here for the late-night tea.]        -> backAlley_password
++   [...never mind]             -> backAlley_leave
+
+= backAlley_password
+"Tea is three bucks a pot."
++   [I'm here for the late-night tea.]        -> backAlley_deal
+
+= backAlley_deal
+"Tea is three bucks a pot."
++   [I only drink the thousand-dollar brew.]        -> backAlley_sketchy
+
+= backAlley_sketchy
+(Steps back, gesturing inside.)
+No guns. Buy-in is ten grand minimum.
+-> END
+
+= backAlley_leave
+(You slip back out onto the street.)
+-> END
+
+
+// =====================================================================
+// CAFE  — 一个人，不会有事件；老旧电视在播新闻
+// =====================================================================
+=== cafe ===
+A table for one?
+-> cafe_menu
+
+= cafe_menu
++   [Sit down for a while] -> cafe_sit
++   [Leave]                -> cafe_leave
+
+= cafe_sit
+(Maybe I should come here with someone else...)
+An old TV up in the corner is playing the evening news about the recent football game.
+-> cafe_leave
+
+= cafe_leave
+(You finish up and step back outside.)
+-> END
+
+
+// =====================================================================
+// PARK  — 只有一个选项：散步，考虑要不要养只狗
+// =====================================================================
+=== park ===
+(Good weather today.)
++   [Take a walk] -> park_walk
+
+= park_walk
+You stroll along the path for a while. It's quiet and the air feels good.
+A couple passes by with a dog, and you catch yourself wondering... maybe you should get one too.
+-> END
+
+
+// =====================================================================
+// BUILDING  — 疲惫的办公楼(café 角落)
+//   isEmployed=true ：休息日不太想来
+//   isEmployed=false：其实也没什么好怀念
+// =====================================================================
+=== building ===
+(Nobody is here.)
+A tired old office building, with a little café corner off to the side.
+{ isEmployed:
+    This is where you work. On your day off, you really don't feel like coming back here.
+- else:
+    You don't work here. Honestly, there's nothing about this place worth missing.
+}
++   [Leave] -> building_leave
+
+= building_leave
+(You head back out.)
 -> END

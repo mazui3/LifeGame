@@ -91,4 +91,9 @@ namespace QAssetBundle
         public const string BundleName = "uistartpanel_prefab";
         public const string UISTARTPANEL = "UIStartPanel";
     }
+    public class Uitoastpanel_prefab
+    {
+        public const string BundleName = "uitoastpanel_prefab";
+        public const string UITOASTPANEL = "UIToastPanel";
+    }
 }

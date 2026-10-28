@@ -17,6 +17,13 @@ public class PlayerModel : AbstractModel
 
     public void SelectGoal(int goalId)
     {
+        // 真正变了才记一笔到结局用的变更日志（重复选同一个不记）
+        if (goalId != SelectedGoalId.Value)
+        {
+            _goalChanges.Add(new GoalChangeRecord { DateKey = Today.Value, GoalId = goalId });
+            ES3.Save(GoalChangesKey, _goalChanges);
+        }
+
         SelectedGoalId.Value = goalId;
         ES3.Save(SelectedGoalKey, goalId); // 选择即存档
     }
@@ -84,6 +91,49 @@ public class PlayerModel : AbstractModel
         OnStatusesChanged?.Invoke();
     }
 
+    // ---- 结局Roll用的生平记录（UIEndPanel读它生成credits，见YearlyLifeRecord/GoalChangeRecord）----
+    // 1) 当年各summaryCategory累计天数（key=(int)ScheduleSummaryType），每月结算累加、翻年清空
+    // 2) 已完成年份的快照列表（每条=某岁 + 当年各类天数），翻年时从累加器定稿而来
+    // 3) 要赢的Goal(SelectedGoalId)的变更日志，按发生顺序追加
+    public const string CurrentYearSummaryKey = "Player_CurrentYearSummary";
+    public const string YearlyRecordsKey = "Player_YearlyRecords";
+    public const string GoalChangesKey = "Player_GoalChanges";
+
+    private Dictionary<int, int> _currentYearSummary = new Dictionary<int, int>();
+    private List<YearlyLifeRecord> _yearlyRecords = new List<YearlyLifeRecord>();
+    private List<GoalChangeRecord> _goalChanges = new List<GoalChangeRecord>();
+
+    public IReadOnlyList<YearlyLifeRecord> YearlyRecords => _yearlyRecords;
+    public IReadOnlyList<GoalChangeRecord> GoalChanges => _goalChanges;
+    public IReadOnlyDictionary<int, int> CurrentYearSummary => _currentYearSummary;
+
+    // 月结算调用：把本月"各summaryCategory出现的天数"并进当年累加器。
+    // 去重(一天多次同类算1天)由调用方在统计时做好，这里只做跨月累加
+    public void AddMonthSummary(IReadOnlyDictionary<int, int> monthDaysByCategory)
+    {
+        if (monthDaysByCategory == null) return;
+        foreach (var kv in monthDaysByCategory)
+        {
+            _currentYearSummary.TryGetValue(kv.Key, out int cur);
+            _currentYearSummary[kv.Key] = cur + kv.Value;
+        }
+        ES3.Save(CurrentYearSummaryKey, _currentYearSummary);
+    }
+
+    // 翻年调用：把当年累加器定稿成一条年份记录(age)，然后清空累加器开启下一年
+    public void FinalizeYear(int age)
+    {
+        _yearlyRecords.Add(new YearlyLifeRecord
+        {
+            Age = age,
+            Days = new Dictionary<int, int>(_currentYearSummary)
+        });
+        _currentYearSummary.Clear();
+
+        ES3.Save(YearlyRecordsKey, _yearlyRecords);
+        ES3.Save(CurrentYearSummaryKey, _currentYearSummary);
+    }
+
     protected override void OnInit()
     {
         SelectedGoalId.Value = ES3.Load(SelectedGoalKey, DefaultGoalId);
@@ -101,5 +151,24 @@ public class PlayerModel : AbstractModel
         MajorId.Value = ES3.Load(MajorKey, 0);
         LifeGoalId.Value = ES3.Load(LifeGoalKey, 0);
         _created = ES3.Load(CreatedKey, false);
+
+        _currentYearSummary = ES3.Load(CurrentYearSummaryKey, new Dictionary<int, int>());
+        _yearlyRecords = ES3.Load(YearlyRecordsKey, new List<YearlyLifeRecord>());
+        _goalChanges = ES3.Load(GoalChangesKey, new List<GoalChangeRecord>());
     }
+}
+
+// UIEndPanel结局Roll用的记录类型。存进ES3靠公开字段反射序列化，所以标[Serializable]并用public字段。
+[System.Serializable]
+public class YearlyLifeRecord
+{
+    public int Age;                                                // 这一年玩家的岁数
+    public Dictionary<int, int> Days = new Dictionary<int, int>(); // (int)ScheduleSummaryType -> 当年天数
+}
+
+[System.Serializable]
+public class GoalChangeRecord
+{
+    public int DateKey; // 变更发生时的游戏日期yyyyMMdd（age可由此推）
+    public int GoalId;  // 变更后的SelectedGoalId
 }

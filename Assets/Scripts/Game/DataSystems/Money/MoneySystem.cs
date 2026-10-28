@@ -80,11 +80,10 @@ public class MoneySystem : DataSystems
         var major = GetMajorConfig();
         if (major == null) return 0;
 
-        // TODO RaiseRate & RaiseCount
-        int RaiseRate = 1, RaiseCount = 1;
-        
-        var money = this.GetModel<MoneyModel>();
-        return Mathf.RoundToInt(major.DailySalary * Mathf.Pow(1 + RaiseRate, RaiseCount));
+        // 基准日薪(专业决定) × 工龄涨薪倍数。涨薪系数/工龄都归 WorkSystem 管：
+        // 默认每在职满一年涨0.5%，倍数 = (1+系数)^工龄
+        float raiseMultiplier = this.GetSystem<WorkSystem>().SalaryMultiplier;
+        return Mathf.RoundToInt(major.DailySalary * raiseMultiplier);
     }
 
     private cfg.Data.MajorConfig GetMajorConfig()

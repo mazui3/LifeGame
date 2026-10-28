@@ -51,6 +51,10 @@ namespace cfg.Enum
         CanVisitDowntown = 17,
         UnlockBallGame = 18,
         HasRelationship = 19,
+        /// <summary>
+        /// 跟BackToSchool不同，BackToSchool是全日制学生
+        /// </summary>
+        UnlockNightSchool = 20,
         AlwaysFalse = 99,
     }
 

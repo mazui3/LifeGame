@@ -53,6 +53,12 @@ public class Global : Architecture<Global>
         RegisterSystem(new KnowledgeSystem());
         RegisterModel(new KnowledgeModel());
 
+        RegisterSystem(new WorkSystem());
+        RegisterModel(new WorkModel());
+
+        RegisterSystem(new SchoolSystem());
+        RegisterModel(new SchoolModel());
+
         RegisterModel(new SystemDataModel());
         // Command
         IsAlive = true;

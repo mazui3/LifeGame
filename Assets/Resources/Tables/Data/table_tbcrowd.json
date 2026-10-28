@@ -4,10 +4,13 @@
     "name": "BankWorryCrowd",
     "desc": "",
     "unlockCondition": [
-      0
+      2
     ],
-    "unlockConditionParam": [],
-    "Status": 1
+    "unlockConditionParam": [
+      "Finance;20"
+    ],
+    "StatusEmoji": 2,
+    "StatusPeople": 2
   },
   {
     "id": 2,
@@ -17,7 +20,8 @@
       8
     ],
     "unlockConditionParam": [],
-    "Status": 2
+    "StatusEmoji": 3,
+    "StatusPeople": 2
   },
   {
     "id": 3,
@@ -27,8 +31,33 @@
       2
     ],
     "unlockConditionParam": [
-      "Finance;10"
+      "Finance;1"
     ],
-    "Status": 0
+    "StatusEmoji": 1,
+    "StatusPeople": 1
+  },
+  {
+    "id": 4,
+    "name": "GoceryTalkingCrowd",
+    "desc": "",
+    "unlockCondition": [
+      16
+    ],
+    "unlockConditionParam": [],
+    "StatusEmoji": 3,
+    "StatusPeople": 2
+  },
+  {
+    "id": 5,
+    "name": "GoceryExcitingCrowd",
+    "desc": "",
+    "unlockCondition": [
+      1
+    ],
+    "unlockConditionParam": [
+      "lottery;10"
+    ],
+    "StatusEmoji": 1,
+    "StatusPeople": 1
   }
 ]

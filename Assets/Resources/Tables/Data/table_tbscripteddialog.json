@@ -1,0 +1,258 @@
+[
+  {
+    "id": 1,
+    "npcName": "Carol",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 4,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 2,
+    "npcName": "Carol",
+    "trackId": 1,
+    "Order": 2,
+    "DialogId": 5,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 18,
+    "GrantOnCompleteParam": "True"
+  },
+  {
+    "id": 3,
+    "npcName": "Carol",
+    "trackId": 1,
+    "Order": 3,
+    "DialogId": 6,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 4,
+    "npcName": "Bob",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 7,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 5,
+    "npcName": "Bob",
+    "trackId": 1,
+    "Order": 2,
+    "DialogId": 8,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 6,
+    "npcName": "Bob",
+    "trackId": 2,
+    "Order": 1,
+    "DialogId": 9,
+    "appearCondition": [
+      2
+    ],
+    "appearConditionParam": [
+      "Finance;1"
+    ],
+    "repeatable": true,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 8,
+    "npcName": "TV",
+    "trackId": 2,
+    "Order": 1,
+    "DialogId": 1,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 9,
+    "npcName": "Bath",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 3,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 10,
+    "npcName": "Victor",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 10,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 11,
+    "npcName": "Alice",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 11,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": true,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 12,
+    "npcName": "Bob",
+    "trackId": 3,
+    "Order": 1,
+    "DialogId": 12,
+    "appearCondition": [
+      1
+    ],
+    "appearConditionParam": [
+      "lottery;1"
+    ],
+    "repeatable": true,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 7,
+    "npcName": "TV",
+    "trackId": 1,
+    "Order": 1,
+    "DialogId": 2,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 13,
+    "npcName": "TV",
+    "trackId": 1,
+    "Order": 2,
+    "DialogId": 13,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 14,
+    "npcName": "TV",
+    "trackId": 1,
+    "Order": 3,
+    "DialogId": 14,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 15,
+    "npcName": "TV",
+    "trackId": 1,
+    "Order": 4,
+    "DialogId": 15,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  },
+  {
+    "id": 16,
+    "npcName": "TV",
+    "trackId": 1,
+    "Order": 5,
+    "DialogId": 16,
+    "appearCondition": [
+      0
+    ],
+    "appearConditionParam": [
+      "None"
+    ],
+    "repeatable": false,
+    "GrantOnComplete": 0,
+    "GrantOnCompleteParam": "NA"
+  }
+]

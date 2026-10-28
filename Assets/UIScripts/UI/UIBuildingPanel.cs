@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using cfg.Data;
 using cfg.Enum;
+using DG.Tweening;
 using Ink.Runtime;
 using Ink.UnityIntegration;
 using TMPro;
@@ -47,6 +48,10 @@ namespace QFramework.Example
 		[Tooltip("相邻选项入场错开的间隔(秒)")]
 		[SerializeField] private float optionStagger = 0.08f;
 
+		[Header("聊天滚动")]
+		[Tooltip("新气泡出现时滚到底的动画时长(秒)，0=瞬间无动画")]
+		[SerializeField] private float scrollToBottomDuration = 0.35f;
+
 		[Header("气泡出现序列帧")]
 		[Tooltip("逐帧切换Image.sprite的播放帧率")]
 		[SerializeField] private float bubbleAnimFps = 12f;
@@ -60,6 +65,12 @@ namespace QFramework.Example
 
 		private BuildingInteractionConfig _config;
 		private Story _story;
+
+		// Messages 所在的 ScrollRect（Messages 是它的 Content）：新气泡出现时用来滚到底
+		private ScrollRect _messagesScroll;
+		private ScrollRect MessagesScroll =>
+			_messagesScroll != null ? _messagesScroll
+			: (_messagesScroll = Messages != null ? Messages.GetComponentInParent<ScrollRect>() : null);
 
 		// 消息串行播放队列：进门问候、选项入场、发送后的我方消息+对方回复都排队逐条播，避免同帧叠在一起
 		private enum StepKind { ThirdPerson, FirstPerson, ShowOptions }
@@ -181,6 +192,11 @@ namespace QFramework.Example
 			// 出行：library问过夜校(library_study)后解锁"可去市中心"，供GameCondition.CanVisitDowntown判定
 			var travel = this.GetSystem<TravelSystem>();
 			story.BindExternalFunction("unlockDowntown", () => travel.UnlockDowntown());
+
+			// 大学：university报名夜校后置SchoolModel.UnlockNightSchool，
+			// NightSchool日程(preCondition=GameCondition.UnlockNightSchool=20)随即通过解锁判定
+			var school = this.GetSystem<SchoolSystem>();
+			story.BindExternalFunction("unlockNightSchool", () => school.UnlockNightSchool());
 		}
 
 		// 把游戏里的实时数值推进 ink 变量，供 {schoolDebt} 这类内联显示/条件使用。
@@ -204,6 +220,16 @@ namespace QFramework.Example
 				_story.variablesState["canBuyLottery"] = lottery.CanBuy;
 			if (_story.variablesState.GlobalVariableExistsWithName("canCheckLottery"))
 				_story.variablesState["canCheckLottery"] = lottery.CanCheck;
+
+			// isEmployed 供building的"休息日不想来 / 没什么好怀念"分支判定
+			if (_story.variablesState.GlobalVariableExistsWithName("isEmployed"))
+				_story.variablesState["isEmployed"] =
+					this.GetModel<PlayerModel>().HasStatus(PlayerStatus.Employed);
+
+			// nightSchoolUnlocked 供university隐藏已报名后的"Apply for night school"选项(跨次进门也生效)
+			if (_story.variablesState.GlobalVariableExistsWithName("nightSchoolUnlocked"))
+				_story.variablesState["nightSchoolUnlocked"] =
+					this.GetModel<SchoolModel>().UnlockNightSchool;
 		}
 
 		// 推进 Ink：canContinue 的每行作为对方气泡逐条入队；到达选择点就把
@@ -348,7 +374,6 @@ namespace QFramework.Example
 			if (go == null) yield break;
 
 			var label = go.GetComponentInChildren<TMP_Text>(true);
-			SfxPlayer.Play("Sound/SFX/message");
 			yield return PlayBubbleIntro(go, label, text, ThirdPersonFramePrefix);
 		}
 
@@ -359,7 +384,6 @@ namespace QFramework.Example
 			if (go == null) yield break;
 
 			var label = go.GetComponentInChildren<TMP_Text>(true);
-			SfxPlayer.Play("Sound/SFX/message");
 			yield return PlayBubbleIntro(go, label, text, FirstPersonFramePrefix);
 		}
 
@@ -368,6 +392,9 @@ namespace QFramework.Example
 		// 代码播最省事也最可控。加载不到帧图就直接显示文字兜底，不卡住队列。
 		private IEnumerator PlayBubbleIntro(GameObject go, TMP_Text label, string text, string framePrefix)
 		{
+			// 空气泡刚出现就先滚到底，让“正在出现”的动画停留在视野最下方
+			ScrollMessagesToBottom();
+
 			var image = go.GetComponent<Image>();
 			var frames = GetFrames(framePrefix);
 			if (image != null && frames.Length > 0)
@@ -379,7 +406,39 @@ namespace QFramework.Example
 					if (frameTime > 0f) yield return new WaitForSeconds(frameTime);
 				}
 			}
+
+			// 出现动画播完、文字真正显示的这一刻再响效果音，并随文字撑高重新滚到底
 			if (label != null) label.text = text;
+			SfxPlayer.Play("Sound/SFX/message");
+			ScrollMessagesToBottom();
+		}
+
+		// 把聊天滚到底：新气泡会改变 Content 高度，必须先强制重建 Layout，
+		// 否则 verticalNormalizedPosition 还是按旧高度算、滚不到真正底部（和短信软件一样停在最新消息）。
+		// 重建后内容被撑高、当前位置会相对偏上，再用 DOTween 从该位置平滑滚到底(0)，
+		// 视觉上就是旧消息往上顺滑移动、把新气泡让到视线下方，而不是硬切。
+		private void ScrollMessagesToBottom()
+		{
+			var scroll = MessagesScroll;
+			if (scroll == null) return;
+
+			Canvas.ForceUpdateCanvases();
+			LayoutRebuilder.ForceRebuildLayoutImmediate(Messages);
+			Canvas.ForceUpdateCanvases();
+
+			// 同一时刻只保留一个滚动动画，连续两次调用(气泡出现/文字填入)时后者接管
+			scroll.DOKill();
+
+			if (scrollToBottomDuration <= 0f)
+			{
+				scroll.verticalNormalizedPosition = 0f;
+				return;
+			}
+
+			// SetLink：面板销毁时自动杀掉动画，避免 tween 还在操作已销毁的 ScrollRect
+			scroll.DOVerticalNormalizedPos(0f, scrollToBottomDuration)
+				.SetEase(Ease.OutCubic)
+				.SetLink(gameObject);
 		}
 
 		// 按前缀从Resources加载序列帧(命名 {prefix}_1.._N，到第一个缺号为止)，加载好后缓存复用
@@ -463,6 +522,8 @@ namespace QFramework.Example
 			if (_player != null) { StopCoroutine(_player); _player = null; }
 			_steps.Clear();
 			_pendingChoices.Clear();
+			// 复用面板时停掉可能还在跑的滚动动画，免得它继续把位置拉到底、盖掉下次的复位
+			if (MessagesScroll != null) MessagesScroll.DOKill();
 		}
 
 		// 关面板也走圆形过场(和进建筑对称)：收拢到全黑时才CloseSelf、再扩开露出地图。

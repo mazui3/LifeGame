@@ -21,7 +21,7 @@ public sealed partial class ArticleConfig : Luban.BeanBase
         { if(!_buf["title"].IsString) { throw new SerializationException(); }  Title = _buf["title"]; }
         { if(!_buf["summary"].IsString) { throw new SerializationException(); }  Summary = _buf["summary"]; }
         { var __json0 = _buf["content"]; if(!__json0.IsArray) { throw new SerializationException(); } Content = new System.Collections.Generic.List<string>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { string __v0;  { if(!__e0.IsString) { throw new SerializationException(); }  __v0 = __e0; }  Content.Add(__v0); }   }
-        { var __json0 = _buf["category"]; if(!__json0.IsArray) { throw new SerializationException(); } Category = new System.Collections.Generic.List<Enum.Category>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { Enum.Category __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = (Enum.Category)__e0.AsInt; }  Category.Add(__v0); }   }
+        { var __json0 = _buf["category"]; if(!__json0.IsArray) { throw new SerializationException(); } Category = new System.Collections.Generic.List<string>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { string __v0;  { if(!__e0.IsString) { throw new SerializationException(); }  __v0 = __e0; }  Category.Add(__v0); }   }
         { if(!_buf["requiredCategorySearches"].IsNumber) { throw new SerializationException(); }  RequiredCategorySearches = _buf["requiredCategorySearches"]; }
         { if(!_buf["source"].IsString) { throw new SerializationException(); }  Source = _buf["source"]; }
         { if(!_buf["author"].IsString) { throw new SerializationException(); }  Author = _buf["author"]; }
@@ -43,7 +43,7 @@ public sealed partial class ArticleConfig : Luban.BeanBase
     public readonly string Title;
     public readonly string Summary;
     public readonly System.Collections.Generic.List<string> Content;
-    public readonly System.Collections.Generic.List<Enum.Category> Category;
+    public readonly System.Collections.Generic.List<string> Category;
     public readonly int RequiredCategorySearches;
     public readonly string Source;
     public readonly string Author;

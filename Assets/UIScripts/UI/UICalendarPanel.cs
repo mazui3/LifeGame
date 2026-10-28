@@ -71,6 +71,17 @@ namespace QFramework.Example
 			// 是因为这物体默认可能是隐藏的，隐藏GameObject的Awake不会跑。
 			ScheduleNote.Instance = scheduleNote;
 			if (scheduleNote != null) scheduleNote.Hide();
+
+			// 日程放置被拒（时段满/时间条件不符/未解锁）时弹Toast提示原因。
+			// 事件由AddScheduleToCalendarCommand发出；随面板销毁自动反注册
+			this.RegisterEvent<ScheduleAddFailedEvent>(OnScheduleAddFailed)
+				.UnRegisterWhenGameObjectDestroyed(gameObject);
+		}
+
+		private void OnScheduleAddFailed(ScheduleAddFailedEvent e)
+		{
+			UIKit.OpenPanelAsync<UIToastPanel>(UILevel.PopUI, new UIToastPanelData { Message = e.Reason })
+				.ToAction().Start(this);
 		}
 
 		// 一个分类只要有任意一条Schedule满足PreCondition，就视为该Tab已解锁
@@ -141,10 +152,13 @@ namespace QFramework.Example
 			_currentCategory = category;
 
 			// IsLocked的是系统按玩家状态自动安排的（如工作日上班），
-			// 玩家既不能拖也不能删，所以不出现在可选列表里
+			// 玩家既不能拖也不能删，所以不出现在可选列表里。
+			// 还要过CheckAllConditions：precondition没满足的（如Cooking需要Lifestyle搜索≥10）
+			// 拖上去也会被AddScheduleToCalendarCommand拒，所以干脆不列出来，口径与drop一致。
+			var scheduleSystem = this.GetSystem<ScheduleSystem>();
 			var allConfigs = TableManager.Instance.Tables.TbSchedule.DataList;
 			var filtered = allConfigs
-				.Where(c => c.ScheduleCategory == category && !c.IsLocked)
+				.Where(c => c.ScheduleCategory == category && !c.IsLocked && scheduleSystem.CheckAllConditions(c))
 				.ToList();
 			SfxPlayer.Play("Sound/SFX/click3");
 			scheduleGridView.Render(filtered);

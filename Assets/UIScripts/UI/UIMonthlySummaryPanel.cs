@@ -21,7 +21,8 @@ namespace QFramework.Example
 		[SerializeField] private float slideDuration = 0.5f;
 
 		[Header("内容")]
-		[SerializeField] private SummaryDataGridView summaryGrid; // event归类+收支明细网格
+		[SerializeField] private TMPro.TextMeshProUGUI dateText;   // 标题的"正在总结的月份"，如 Jan 2026；单独拖，不要跟SummaryContent混
+		[SerializeField] private SummaryDataGridView summaryGrid;  // event归类+收支明细网格
 
 		private bool _confirmed; // 防止动画期间连点
 
@@ -77,12 +78,20 @@ namespace QFramework.Example
 			}
 		}
 
-		// 卡片滑走后：黑幕遮一下，关掉自己并判定剧情，再淡出回到地图
+		// 卡片滑走后：黑幕遮一下，关掉自己；赢了就播结局Roll，否则判定月末剧情再淡回地图
 		private void FinishAndLeave()
 		{
 			this.GetSystem<ScreenTransitionSystem>().FadeThrough(onBlackout: () =>
 			{
 				CloseSelf();
+
+				// 达成胜利Goal：黑幕下开UIEndPanel，淡出即露出结局Roll，不再回地图/播月末剧情。
+				// 这里重跑CheckGameResult而不靠传参：数据已在FinishMonthSettlement存过、期间不变，只读判定结果一致
+				if (this.GetSystem<GameFlowSystem>().CheckGameResult() == GameResult.Victory)
+				{
+					UIKit.OpenPanelAsync<UIEndPanel>().ToAction().StartCurrentScene();
+					return;
+				}
 
 				// 月末剧情放完(没有剧情则立即回调)再淡回当前地图的BGM：
 				// 结算的Check-in、剧情的Pocket Breeze都在这一刻收束回地图音乐。
@@ -95,6 +104,14 @@ namespace QFramework.Example
 		// 把report转成"同种event归类 + 各项收支"的结构，喂给网格
 		private void RenderSummary(MonthSettleReport report)
 		{
+			// 标题的日期显示的是"正在总结的那个月"(report.Year/Month)，而非当前游戏时间。
+			// 例如在总结 Jan 2026 的内容时，这里就显示 "Jan 2026"
+			if (dateText != null && report != null)
+			{
+				dateText.text = new System.DateTime(report.Year, report.Month, 1)
+					.ToString("MMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
+			}
+
 			if (summaryGrid == null) return;
 
 			var entries = report != null

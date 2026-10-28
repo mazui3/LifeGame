@@ -451,6 +451,7 @@ RectTransform:
   - {fileID: 4262911920860421472}
   - {fileID: 7666172533674262550}
   - {fileID: 4437121338079784163}
+  - {fileID: 6144333739838316939}
   m_Father: {fileID: 2695002822411366895}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0.5}
@@ -864,7 +865,7 @@ MonoBehaviour:
     m_Top: 30
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 9
+  m_Spacing: 0
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 0
@@ -1007,7 +1008,7 @@ MonoBehaviour:
   calendarGridView: {fileID: 1911444894169897600}
   scheduleGridView: {fileID: 254618701291599552}
   tabButtonPrefab: {fileID: 6867096266122735862, guid: 85662f0dd8eb02e4bba63852f1345576, type: 3}
-  scheduleNote: {fileID: 2127400164040238576, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+  scheduleNote: {fileID: 6657219645264744439}
   scheduleGridGroup: {fileID: 5073428068986098262}
   calendarGridGroup: {fileID: 7373675225380024213}
   gridFadeDuration: 0.5
@@ -1828,5 +1829,118 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1001 &4748266061981821447
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4445059353833269601}
+    m_Modifications:
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 280
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 140
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -191.4356
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 196.05621
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6693578673586286440, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+      propertyPath: m_Name
+      value: ScheduleNote
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+--- !u!224 &6144333739838316939 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1486245223636568972, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+  m_PrefabInstance: {fileID: 4748266061981821447}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6657219645264744439 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2127400164040238576, guid: 5edc016e877a7c645a8420d24a3ce5b4, type: 3}
+  m_PrefabInstance: {fileID: 4748266061981821447}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f1cedacde0e9bb429761178ff9ef7b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

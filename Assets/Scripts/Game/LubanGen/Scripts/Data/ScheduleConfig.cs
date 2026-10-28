@@ -20,6 +20,7 @@ public sealed partial class ScheduleConfig : Luban.BeanBase
         { if(!_buf["id"].IsNumber) { throw new SerializationException(); }  Id = _buf["id"]; }
         { if(!_buf["name"].IsString) { throw new SerializationException(); }  Name = _buf["name"]; }
         { if(!_buf["scheduleCategory"].IsNumber) { throw new SerializationException(); }  ScheduleCategory = (Enum.ScheduleType)_buf["scheduleCategory"].AsInt; }
+        { if(!_buf["summaryCategory"].IsNumber) { throw new SerializationException(); }  SummaryCategory = (Enum.ScheduleSummaryType)_buf["summaryCategory"].AsInt; }
         { var __json0 = _buf["preCondition"]; if(!__json0.IsArray) { throw new SerializationException(); } PreCondition = new System.Collections.Generic.List<Enum.GameCondition>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { Enum.GameCondition __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = (Enum.GameCondition)__e0.AsInt; }  PreCondition.Add(__v0); }   }
         { if(!_buf["isLocked"].IsBoolean) { throw new SerializationException(); }  IsLocked = _buf["isLocked"]; }
         { var __json0 = _buf["preConditionParam"]; if(!__json0.IsArray) { throw new SerializationException(); } PreConditionParam = new System.Collections.Generic.List<string>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { string __v0;  { if(!__e0.IsString) { throw new SerializationException(); }  __v0 = __e0; }  PreConditionParam.Add(__v0); }   }
@@ -38,6 +39,7 @@ public sealed partial class ScheduleConfig : Luban.BeanBase
     public readonly int Id;
     public readonly string Name;
     public readonly Enum.ScheduleType ScheduleCategory;
+    public readonly Enum.ScheduleSummaryType SummaryCategory;
     public readonly System.Collections.Generic.List<Enum.GameCondition> PreCondition;
     public readonly bool IsLocked;
     public readonly System.Collections.Generic.List<string> PreConditionParam;
@@ -69,6 +71,7 @@ public sealed partial class ScheduleConfig : Luban.BeanBase
         + "id:" + Id + ","
         + "name:" + Name + ","
         + "scheduleCategory:" + ScheduleCategory + ","
+        + "summaryCategory:" + SummaryCategory + ","
         + "preCondition:" + Luban.StringUtil.CollectionToString(PreCondition) + ","
         + "isLocked:" + IsLocked + ","
         + "preConditionParam:" + Luban.StringUtil.CollectionToString(PreConditionParam) + ","

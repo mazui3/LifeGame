@@ -196,7 +196,7 @@
       {
         "type": 1,
         "target": 0,
-        "amount": 50,
+        "amount": -50,
         "variable": 0
       }
     ],
@@ -237,17 +237,23 @@
     ],
     "cost": [
       {
-        "type": 0,
+        "type": 2,
         "target": 0,
-        "amount": 0,
+        "amount": 50,
+        "variable": 0
+      },
+      {
+        "type": 4,
+        "target": 0,
+        "amount": -50,
         "variable": 0
       }
     ],
     "earn": [
       {
-        "type": 0,
+        "type": 2,
         "target": 0,
-        "amount": 0,
+        "amount": 50,
         "variable": 0
       }
     ],
@@ -450,8 +456,8 @@
       }
     ],
     "showBackground": "Sprites/Background_Court",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
+    "showCharSuccess": "Sprites/Char05_BallGame",
+    "showCharFailure": "Sprites/Char05_BallGame"
   },
   {
     "id": 13,
@@ -499,8 +505,8 @@
       }
     ],
     "showBackground": "Sprites/Background_Kitchen",
-    "showCharSuccess": "Sprites/TestCharacter",
-    "showCharFailure": "Sprites/TestCharacter"
+    "showCharSuccess": "Sprites/Char05_Cooking",
+    "showCharFailure": "Sprites/Char05_Cooking"
   },
   {
     "id": 14,
@@ -550,5 +556,54 @@
     "showBackground": "Sprites/Background_Park",
     "showCharSuccess": "Sprites/TestCharacter",
     "showCharFailure": "Sprites/TestCharacter"
+  },
+  {
+    "id": 15,
+    "name": "WatchAMovie",
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "successCondition": [
+      0
+    ],
+    "successConditionParam": [],
+    "SuccessRate": 1,
+    "timeCondition": [
+      0
+    ],
+    "cost": [
+      {
+        "type": 2,
+        "target": 0,
+        "amount": 50,
+        "variable": 0
+      },
+      {
+        "type": 4,
+        "target": 0,
+        "amount": -50,
+        "variable": 0
+      }
+    ],
+    "earn": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "damage": [
+      {
+        "type": 0,
+        "target": 0,
+        "amount": 0,
+        "variable": 0
+      }
+    ],
+    "showBackground": "Sprites/Background_Cinema",
+    "showCharSuccess": "Sprites/Char05_WatchingMovie",
+    "showCharFailure": "Sprites/Char05_WatchingMovie"
   }
 ]

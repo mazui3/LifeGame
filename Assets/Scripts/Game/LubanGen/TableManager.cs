@@ -42,6 +42,6 @@ public class TableManager : MonoBehaviour
     
     public void ReloadTable()
     {
-        _tables = new cfg.Tables(file => SimpleJSON.JSON.Parse(Resources.Load<TextAsset>("Tables/Datapause/" + file).text));
+        _tables = new cfg.Tables(file => SimpleJSON.JSON.Parse(Resources.Load<TextAsset>("Tables/Data/" + file).text));
     }
 }

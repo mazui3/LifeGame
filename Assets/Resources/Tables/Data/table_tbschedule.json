@@ -3,6 +3,7 @@
     "id": 1,
     "name": "DefaultWork",
     "scheduleCategory": 3,
+    "summaryCategory": 1,
     "preCondition": [
       99
     ],
@@ -24,6 +25,7 @@
     "id": 2,
     "name": "Work",
     "scheduleCategory": 3,
+    "summaryCategory": 1,
     "preCondition": [
       0
     ],
@@ -45,6 +47,7 @@
     "id": 3,
     "name": "DefaultSchool",
     "scheduleCategory": 3,
+    "summaryCategory": 2,
     "preCondition": [
       99
     ],
@@ -66,13 +69,14 @@
     "id": 4,
     "name": "School",
     "scheduleCategory": 3,
+    "summaryCategory": 2,
     "preCondition": [
-      0
+      14
     ],
     "isLocked": false,
     "preConditionParam": [],
     "timeCondition": [
-      0
+      2
     ],
     "timeCost": 2,
     "EventId": [
@@ -87,11 +91,14 @@
     "id": 5,
     "name": "Gym",
     "scheduleCategory": 5,
+    "summaryCategory": 3,
     "preCondition": [
-      0
+      2
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "Lifestyle;15"
+    ],
     "timeCondition": [
       0
     ],
@@ -108,6 +115,7 @@
     "id": 6,
     "name": "Grocery",
     "scheduleCategory": 3,
+    "summaryCategory": 4,
     "preCondition": [
       0
     ],
@@ -129,6 +137,7 @@
     "id": 8,
     "name": "CityWalk",
     "scheduleCategory": 4,
+    "summaryCategory": 3,
     "preCondition": [
       0
     ],
@@ -150,11 +159,14 @@
     "id": 9,
     "name": "NightSchool",
     "scheduleCategory": 6,
+    "summaryCategory": 2,
     "preCondition": [
-      0
+      20
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "NA"
+    ],
     "timeCondition": [
       0
     ],
@@ -171,11 +183,14 @@
     "id": 12,
     "name": "Yoga",
     "scheduleCategory": 5,
+    "summaryCategory": 3,
     "preCondition": [
-      0
+      2
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "Lifestyle;5"
+    ],
     "timeCondition": [
       0
     ],
@@ -192,6 +207,7 @@
     "id": 13,
     "name": "Housework",
     "scheduleCategory": 3,
+    "summaryCategory": 4,
     "preCondition": [
       0
     ],
@@ -213,11 +229,14 @@
     "id": 14,
     "name": "BallSports",
     "scheduleCategory": 5,
+    "summaryCategory": 3,
     "preCondition": [
-      0
+      18
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "NA"
+    ],
     "timeCondition": [
       0
     ],
@@ -234,11 +253,14 @@
     "id": 15,
     "name": "Cooking",
     "scheduleCategory": 3,
+    "summaryCategory": 4,
     "preCondition": [
-      0
+      2
     ],
     "isLocked": false,
-    "preConditionParam": [],
+    "preConditionParam": [
+      "Lifestyle;10"
+    ],
     "timeCondition": [
       0
     ],
@@ -255,8 +277,9 @@
     "id": 16,
     "name": "Dating",
     "scheduleCategory": 4,
+    "summaryCategory": 5,
     "preCondition": [
-      0
+      19
     ],
     "isLocked": false,
     "preConditionParam": [],
@@ -271,5 +294,29 @@
       1
     ],
     "Icon": "Sprites/Icons/SmallIcon_SpendTimeWithLove"
+  },
+  {
+    "id": 17,
+    "name": "Movie",
+    "scheduleCategory": 4,
+    "summaryCategory": 5,
+    "preCondition": [
+      1
+    ],
+    "isLocked": false,
+    "preConditionParam": [
+      "Movie;1"
+    ],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      15
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_Movie"
   }
 ]

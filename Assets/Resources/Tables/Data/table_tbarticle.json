@@ -1,17 +1,16 @@
 [
   {
     "id": 12,
-    "title": "Level Up Your Career: Sandstone State University Launches Flexible Night School for Working Professionals",
+    "title": "Level Up Your Career: Sandstone State University Launches Night School for Working Professionals",
     "summary": "Whether you want a quick professional certificate or a part-time Master's degree, VSU's continuous education catalog is now open.",
     "content": [
       "SANDBOX — As the local job market becomes increasingly competitive, Virtualization State University (VSU) has officially expanded its Continuing Education Division, introducing a robust slate of evening programs tailored entirely for the 9-to-5 workforce.",
       "The program allows Sandbox citizens to attend lectures after 7:00 PM, offering three distinct tracks: short-term professional certificates for immediate corporate skill boosts, continuous education courses for industry pivots, and accredited part-time Master's degrees.",
-      "Dean Robert Chen commented: 'Many 25-year-olds enter Sandbox's corporate ladder only to realize they lack the specialized credentials for management roles. This night school bridges that gap without requiring them to sacrifice their primary source of income.'",
       "While the tuition fees require a careful look at your monthly budget, career data suggests that graduates from SSU's evening programs see an average 22% bump in their promotion velocity and intelligence-based career paths."
     ],
     "category": [
-      7,
-      5
+      "Career",
+      "Lifestyle"
     ],
     "requiredCategorySearches": 3,
     "source": "LifeHacker Work",
@@ -46,12 +45,11 @@
     "content": [
       "SANDBOX — Rent prices in the Sandbox metropolitan sector have hit an all-time high this quarter, forcing fresh graduates and junior staff to reconsider their living arrangements. Enter 'The Hive' — Sandbox’s first massive Capsule Co-Living complex.",
       "Located in the trendy industrial-turned-residential district, the building replaces traditional apartments with private, soundproofed sleeping pods. Kitchens, lounges, gym facilities, and high-speed working spaces are completely shared among the hundreds of residents.",
-      "The biggest selling point is the price tag: rent is exactly 40% lower than a standard studio apartment in town, effectively solving the initial budget crunch that most 25-year-old characters face upon moving into Sandbox.",
-      "However, psychologists note the psychological trade-offs. 'Living in a micro-space limits your long-term Mood recovery metrics,' warns Dr. Elena Rostova. 'It is fantastic for a fast financial start, but human beings eventually crave dedicated privacy as they mature into their 30s.'"
+      "The biggest selling point is the price tag: rent is exactly 40% lower than a standard studio apartment in town, effectively solving the initial budget crunch that most 25-year-old characters face upon moving into Sandbox."
     ],
     "category": [
-      2,
-      5
+      "Finance",
+      "Lifestyle"
     ],
     "requiredCategorySearches": 5,
     "source": "LifeHacker Housing",
@@ -82,60 +80,16 @@
     ]
   },
   {
-    "id": 5,
-    "title": "The Micro-Habit Movement: Why 5-Minute 'Digital Detox' Walks are Replacing Coffee Runs in Sandbox Downtown",
-    "summary": "Sandbox office workers are trading their mid-afternoon caffeine crashes for short, screen-free walks, sparking a noticeable surge in focus and cognitive stamina.",
-    "content": [
-      "SANDBOX — It's 3:00 PM. Instead of lining up at the local espresso bar on Maple Street for a double-shot macchiato and scrolling social media, a growing number of corporate workers in Sandbox's business district are locking their Banana Phones in drawers and stepping outside for five minutes of pure, unstructured walking.",
-      "This shift, dubbed the 'Micro-Habit Movement', is gaining major momentum across local tech, finance, and creative startups in town. The rules are simple: leave all screens behind, walk in any direction for two and a half minutes, and walk back. No podcasts, no work chats, no step-counting.",
-      "Neuroscientists at Sandstone State University suggest that this deliberate sensory depletion allows the brain's default mode network to activate, restoring executive cognitive functions and offering a more sustainable energy boost than caffeine.",
-      "Dr. Julian Vance, author of 'The Rested Mind', explains: 'A caffeine shot masks weariness by blocking adenosine receptors, but it triggers an inevitable cortisol and energy crash later. A screen-free micro-walk around Sandbox's green lanes, by contrast, naturally flushes the brain with fresh oxygen and calms the over-stimulated nervous system.'",
-      "Local HR departments are taking note, with several startups in the Sandbox corporate sector designating screen-free 'decompression paths' and replacing espresso machines with herbal tea bars."
-    ],
-    "category": [
-      5
-    ],
-    "requiredCategorySearches": 0,
-    "source": "LifeHacker Lifestyle",
-    "author": "Julian Vance",
-    "date": "2025-01-01 12:00:00 AM",
-    "imageUrl": "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&auto=format&fit=crop&q=80",
-    "keys": [
-      "lifestyle",
-      "detox",
-      "walk",
-      "coffee",
-      "health",
-      "habits",
-      "mindfulness",
-      "wellness",
-      "what to do"
-    ],
-    "likes": 1420,
-    "readTime": "3 min read",
-    "trending": false,
-    "comment": [
-      {
-        "id": "6",
-        "user": "ZenDesk_User",
-        "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80",
-        "text": "Started doing this last week around the Downtown square. It actually works! I feel way less fried by 5 PM.",
-        "time": "2025-01-01 10:30:00 AM"
-      }
-    ]
-  },
-  {
     "id": 2,
     "title": "Local Eco-Bonds Surge as Sandbox Citizens Shift Savings Into Town Green Initiatives",
     "summary": "Sustainable finance reaches a tipping point in Sandbox as young professionals drive record capital into certified local climate-adaptation projects.",
     "content": [
       "SANDBOX — The town's micro-investment market is undergoing a fundamental rewiring. In the first half of this quarter, Sandbox's newly certified 'Community Green Bonds' attracted record-breaking engagement, outperforming traditional corporate index products among younger demographics.",
       "The surge has been accelerated by the Sandbox National Bank's digital platform, which allows individual citizens to purchase fractional eco-bonds starting as low as $50. These funds are locked directly into audited, local projects such as the North Sector park reforestation, solar panels over the town highway canals, and community wind grids.",
-      "Financial analyst Dev Shah explained: 'Historically, impactful investing was reserved for major corporate portfolios. By democratizing access through fractional bonds, we are seeing a massive influx of retail capital from 20-somethings in Sandbox who demand that their savings do more than just compound—they want to see physical, environmental improvements in their own neighborhoods.'",
       "The trend has forced local financial institutions to restructure their offerings. The new 'Impact Yield' accounts automatically funnel interest from standard accounts into municipal eco-resilience projects, providing players with dual returns in stable cash yield and verified town reputation points."
     ],
     "category": [
-      2
+      "Finance"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Finance",
@@ -174,7 +128,7 @@
       "Tech companies in Sandbox's commercial district have denied any deliberate manipulation, claiming their engines merely reduce decision fatigue for overwhelmed junior staff. However, independent analysts suggest that this continuous algorithmic nudging creates a predictable workforce, leaving many to wonder if true individual agency still exists inside the town's borders."
     ],
     "category": [
-      4
+      "Tech"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Tech & Society",
@@ -214,8 +168,8 @@
       "Career advisor Liam Frost states: 'A side hustle is a double-edged sword. It accelerates early-game capital accumulation, but if you don't manage your stamina, you will face a severe burnout penalty before you hit your 30s.'"
     ],
     "category": [
-      2,
-      7
+      "Finance",
+      "Career"
     ],
     "requiredCategorySearches": 5,
     "source": "LifeHacker Work",
@@ -252,11 +206,10 @@
       "SANDBOX — If you've walked past the Downtown Cinema Complex this week, you've undoubtedly seen the massive, rain-blurred posters for 'Before the Last Train Leaves'. Scheduled to premiere early next month, this heavy, hyper-realistic romantic drama is already causing a massive stir among local cinephiles.",
       "Directed by Sandbox auteur Liam Vance, the film shuns predictable Hollywood happy endings and flashy romance tropes. Instead, it follows a bittersweet, slow-burn story of two young professionals trying to balance their corporate ambitions in a fast-paced city while their relationship quietly fractures under the pressure.",
       "To capture the raw, devastating emotion of a fading romance, Vance utilized an unusual filming method, keeping the two lead actors isolated from each other except during active takes. 'We wanted the audience to feel the genuine ache of distance,' Vance explained. 'When Clara weeps in the platform scene, those aren't just stage tears—that's pure, unfiltered emotional exhaustion.'",
-      "Early test screenings within Sandstone State have left audiences entirely devastated, with critics warning viewers to bring an entire box of tissues. Local entertainment blogs predict the movie will smash Sandbox box office records for the romance category upon its release.",
       "With its haunting acoustic soundtrack and deeply relatable themes of youth, love, and sacrifice, 'Before the Last Train Leaves' is poised to be the defining emotional masterpiece of this winter."
     ],
     "category": [
-      1
+      "Entertainment"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Entertainment",
@@ -291,15 +244,12 @@
     "content": [
       "\"SANDBOX — GreenLeaf Supermarket on Maple Street has officially launched its first-ever customer loyalty program, dubbed the 'Tuesday Club.' The initiative offers enrolled members a flat 20% discount on all store purchases every Tuesday, excluding alcohol and tobacco products.\",",
       "    \"The program is completely free to join and requires only a quick registration at the customer service desk or via the store's new digital kiosk. Members receive a physical loyalty card and a digital QR code for their Banana Phones, making checkout seamless.\",",
-      "    \"Store manager Patricia Okonkwo explained the rationale behind the Tuesday focus: 'We noticed that foot traffic dips significantly in the middle of the week. By offering a substantial discount on Tuesdays, we're not only rewarding our regular customers but also smoothing out our weekly staffing and inventory needs.'\",",
       "    \"Early feedback from Sandbox residents has been overwhelmingly positive. For a typical young professional spending $120 per week on groceries, the Tuesday discount translates to nearly $25 in weekly savings — over $1,200 annually, according to store calculations.\",",
-      "    \"The program also includes a digital points system: members earn 5 points per dollar spent on non-discount days, which can be redeemed for free produce or store-brand products. However, the Tuesday discount cannot be combined with the points system — a trade-off that most customers seem willing to accept.\",",
-      "    \"Local budget advisor Liam Frost commented: 'For citizens living in capsule co-living spaces or shared apartments, Tuesdays are now the most financially efficient day to do a full grocery run. Pair this with meal-prepping habits, and you're looking at serious monthly savings that can be redirected toward rent or investments.'\",",
       "    \"GreenLeaf has also partnered with nearby Umami House to offer Tuesday Club members a 10% discount at the restaurant when they show their loyalty card — an unexpected bonus that has already created a buzz on local social media feeds.\""
     ],
     "category": [
-      5,
-      8
+      "Lifestyle",
+      "News"
     ],
     "requiredCategorySearches": 5,
     "source": "LifeHacker Local",
@@ -326,14 +276,14 @@
         "user": "BudgetQueen_SBX",
         "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80",
         "text": "Finally! I've been waiting for GreenLeaf to do something like this. Tuesdays are now my official grocery day.",
-        "time": "2026-06-01 10:30:00 AM"
+        "time": "2026-02-01 10:30:00 AM"
       },
       {
         "id": "22",
         "user": "MidweekShopper",
         "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
         "text": "That Umami House tie-in is genius. Grocery run + dinner date on Tuesday = winning combination.",
-        "time": "2026-06-01 1:15:00 PM"
+        "time": "2026-02-01 1:15:00 PM"
       }
     ]
   },
@@ -348,7 +298,7 @@
       "Early reviews on social media praise the reasonable pricing. Health coaches in Sandbox are already recommending the market as a budget-friendly way for young corporate workers to fix their meal prep routines."
     ],
     "category": [
-      5
+      "Lifestyle"
     ],
     "requiredCategorySearches": 2,
     "source": "LifeHacker Lifestyle",
@@ -379,51 +329,6 @@
     ]
   },
   {
-    "id": 3,
-    "title": "E-Sports Welcomed as Official Demonstration Event in Upcoming Sandstone State Summer Games",
-    "summary": "A historic compromise opens the door for competitive video gaming to share the state athletic stage, featuring Sandbox's local gaming talent.",
-    "content": [
-      "SANDBOX — In a milestone announcement that has divided traditionalists and thrilled younger citizens, the Virtualization State Athletic Council has officially approved competitive electronic sports (E-sports) as a demonstration category for the upcoming State Summer Games.",
-      "Four major competitive titles have been selected for the regional tournament, covering tactical team arenas, high-octane racing simulators, and digital sports simulations. Competitors will represent their respective towns, with Sandbox sending its first-ever official esports delegation complete with team uniforms and tactical coaches.",
-      "While medals won in the E-sports categories will not count toward the official physical athletic tally, state planners see the move as an essential strategy to hook a generation of digital natives who bypass traditional track-and-field events.",
-      "Head of the Sandbox Gaming Coalition, Kenji Sato, remarked: 'This is the validation we have worked years for. The mental stamina, hand-eye coordination, and tactical genius required at elite-level gaming are fully on par with any corporate or athletic endeavor. Our local Sandbox players are grinding 8 hours a day after work to bring home the trophy next month.'"
-    ],
-    "category": [
-      3
-    ],
-    "requiredCategorySearches": 0,
-    "source": "LifeHacker Sports",
-    "author": "Kenji Sato",
-    "date": "2027-06-20 12:00:00 AM",
-    "imageUrl": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&auto=format&fit=crop&q=80",
-    "keys": [
-      "esports",
-      "gaming",
-      "state-games",
-      "sports",
-      "competition"
-    ],
-    "likes": 980,
-    "readTime": "3 min read",
-    "trending": true,
-    "comment": [
-      {
-        "id": "3",
-        "user": "TrackStar_92",
-        "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
-        "text": "Unbelievable. What's next, competitive spreadsheet entry? Keep gaming separate from physical sports at the State Games.",
-        "time": "2027-06-20 10:30:00 AM"
-      },
-      {
-        "id": "4",
-        "user": "PixelPusher",
-        "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&fit=crop&q=80",
-        "text": "Stamina and coordination are real! If you've tried to balance a 9-to-5 job and competitive matchmaking in Sandbox, you know how intense this is. Highly deserved!",
-        "time": "2027-06-20 2:15:00 PM"
-      }
-    ]
-  },
-  {
     "id": 20,
     "title": "From Grind to Growth: How to Level Up Your Professional Game in Sandbox",
     "summary": "Career coach Maya Torres shares four practical habits that separate high-performers from the overwhelmed — and they don't require working extra hours.",
@@ -435,7 +340,7 @@
       "Above all, Torres urges patience. 'Professional growth is a marathon, not a sprint. Consistency in small actions — showing up prepared, communicating clearly, and investing in yourself — compounds over time. In two years, you won't recognize the version of you who felt stuck.'"
     ],
     "category": [
-      7
+      "Career"
     ],
     "requiredCategorySearches": 2,
     "source": "LifeHacker Work",
@@ -461,7 +366,7 @@
         "user": "RisingStar_SBX",
         "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
         "text": "The weekly update to my manager has been a game-changer. Got recognized in our team meeting twice in a row now.",
-        "time": "2027-08-04 10:30:00 AM"
+        "time": "2025-02-04 10:30:00 AM"
       }
     ]
   },
@@ -472,16 +377,15 @@
     "content": [
       "\"SANDBOX — It started like any other Tuesday evening at the GreenLeaf Supermarket on Maple Street. For cashier Marcus Webb, the shift was dragging on as he scanned avocados and organic granola for the usual stream of after-work shoppers. Then, at exactly 6:42 PM, he scanned his own lottery ticket purchased during his lunch break — and the register screen froze.\",",
       "I thought the system had crashed, Webb recalled, still visibly shaking during an exclusive interview at his cramped capsule apartment. My manager ran over, we rebooted the terminal three times, and then the winning notification just flashed up in big green letters: $2.4 million. I literally fell off my stool.",
-      "The lucky ticket was purchased from the in-store lottery kiosk at the front of the supermarket, a small machine that hundreds of Sandbox citizens pass by daily without a second glance. According to state lottery officials, Webb's numbers matched all six digits in the Virtualization State Mega Draw — the first jackpot winner from Sandbox in over three years.",
       "When asked about his immediate plans, Webb didn't hesitate: \"I'm giving my two-week notice tomorrow. No more 6 AM shifts, no more scrubbing produce stains off my uniform. I've been grinding here for four years while trying to build a side hustle in graphic design, and honestly, I was running on fumes.",
-      "Webb plans to use a portion of his winnings to enroll full-time in the Virtualization State University's digital arts program, a move that career advisors say could effectively skip five years of slow corporate ladder-climbing.  I want to build something creative, not just survive until my next paycheck, he added.",
-      "The rest of his windfall will go toward a down payment on a modest studio — moving out of his capsule co-living pod — and a long-postponed visit to his family in the northern valleys. He also insisted on buying dinner for every colleague on his night shift, racking up a $900 tab at the newly opened Umami House.",
+      "Webb plans to use a portion of his winnings to enroll full-time in the Virtualization State University's digital arts program.  I want to build something creative, not just survive until my next paycheck, he added.",
+      "The rest of his windfall will go toward a down payment on a modest studio and a long-postponed visit to his family in the northern valleys. He also insisted on buying dinner for every colleague on his night shift, racking up a $900 tab at the newly opened Umami House.",
       "Local financial experts warn that sudden wealth can be just as stressful as financial strain. However, Webb seems grounded:  I've seen the articles about burnout and side-hustle exhaustion. This is my reset button. I'm not going to waste it.",
       "The GreenLeaf Supermarket management has already hung a framed copy of the winning ticket behind the customer service desk, calling it \"the greatest checkout moment in Sandbox retail history."
     ],
     "category": [
-      8,
-      2
+      "News",
+      "Finance"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Local",
@@ -505,7 +409,7 @@
         "user": "LuckyStrike_SBX",
         "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80",
         "text": "I buy a ticket from that same kiosk every Friday. Seeing this gives me hope. Congrats Marcus, you earned it!",
-        "time": "2028-07-08 10:30:00 AM"
+        "time": "2025-02-08 10:30:00 AM"
       },
       {
         "id": "17",
@@ -522,12 +426,11 @@
     "summary": "With inflation pressing down, the town's primary financial institution launches an aggressive entry-level savings product.",
     "content": [
       "SANDBOX — In a surprise market move, Sandbox National Bank (SNB) announced its new 'First-Step High-Yield Account', boasting a guaranteed 3.5% annual interest rate. The product is explicitly designed to help young citizens secure their early-career savings.",
-      "Unlike traditional wealth management portfolios that require hefty upfront capital, this new account features a low entry barrier, requiring a minimum deposit of just $500. Financial advisors note that this is a direct response to the growing anxiety among the town's 25-to-30 demographic regarding house down payments.",
-      "Chief Financial Analyst Sarah Jenkins stated: 'The first five years of your career dictate your long-term financial freedom. A 3.5% low-risk yield allows young workers to beat inflation while keeping their capital liquid for future career transitions or life milestones.'",
-      "Economists suggest that if a standard Sandbox citizen deposits 15% of their monthly starting salary into this account, they could significantly accelerate their financial independence tracker before turning 30."
+      "Unlike traditional wealth management portfolios that require hefty upfront capital, this new account features a low entry barrier, requiring a minimum deposit of just $500.",
+      "Chief Financial Analyst Sarah Jenkins stated: 'The first five years of your career dictate your long-term financial freedom. A 3.5% low-risk yield allows young workers to beat inflation while keeping their capital liquid for future career transitions or life milestones.'"
     ],
     "category": [
-      2
+      "Finance"
     ],
     "requiredCategorySearches": 5,
     "source": "LifeHacker Finance",
@@ -551,7 +454,7 @@
         "user": "CompoundInterestFan",
         "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80",
         "text": "Finally, a place to dump my emergency fund where it won't just rot. Moving my money tomorrow.",
-        "time": "2029-02-02 10:30:00 AM"
+        "time": "2025-02-02 10:30:00 AM"
       }
     ]
   },
@@ -566,7 +469,7 @@
       "Ultimately, Holt's message is one of gentle consistency. 'Sandbox culture glorifies exhaustion as a badge of honor. But burnout isn't a trophy — it's a warning sign. Prioritize rest, move your body daily, and protect your mental space. That's not laziness. That's survival.'"
     ],
     "category": [
-      5
+      "Lifestyle"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Lifestyle",
@@ -612,8 +515,8 @@
       "Store employees report a significant surge in ticket sales since the announcement, with many shoppers jokingly rubbing the machine for good luck."
     ],
     "category": [
-      2,
-      8
+      "Finance",
+      "News"
     ],
     "requiredCategorySearches": 1,
     "source": "LifeHacker Local",
@@ -669,7 +572,7 @@
       "Attending this event provides a relaxed, low-cost way to max out a character's Stress Relief counter and gives an opportunity to purchase affordable, original artwork to boost your home's aesthetic score."
     ],
     "category": [
-      5
+      "Lifestyle"
     ],
     "requiredCategorySearches": 3,
     "source": "LifeHacker Lifestyle",
@@ -705,11 +608,11 @@
     "content": [
       "SANDBOX — For those who feel the walls of Sandbox closing in after months of endless corporate tasks, a new startup called 'Wanderlust Itineraries' has opened its doors on Maple Street. Its mission? To help citizens curate customized travel experiences that offer a perspective on life outside the simulation.",
       "Wanderlust doesn't just book flights; they use personality quizzes and stress-level evaluations to build personalized 'sabbatical blueprints.' Whether it's a 3-day digital detox in the mountain ranges or a month-long cultural immersion, the plans focus heavily on mental restoration.",
-      "Agency founder Marcus Vance noted: 'We see so many 25-year-olds entering the workforce who immediately burn out because they think Sandbox is the entire universe. There is a massive world out there. Sometimes, taking a planned break actually advances your career more than grinding through the weekend.'",
+      "Agency founder Marcus Vance noted: 'We see so many young people who immediately burn out because they think Sandbox is the entire universe. There is a massive world out there. Sometimes, taking a planned break actually advances your career more than grinding through the weekend.'",
       "The agency also partners with local HR departments to promote 'well-being leaves,' allowing workers to pause their career progression counters temporarily without losing their job security."
     ],
     "category": [
-      6
+      "Travel"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Lifestyle",
@@ -749,8 +652,8 @@
       "Volunteer Coordinator Clara Higgins added: 'It’s a fantastic antidote to corporate isolation. Spending two hours here on a Saturday morning completely resets your mental stress parameters.'"
     ],
     "category": [
-      5,
-      7
+      "Lifestyle",
+      "Career"
     ],
     "requiredCategorySearches": 3,
     "source": "LifeHacker Local",
@@ -784,16 +687,16 @@
     "summary": "Ditch the fad diets and expensive superfoods — local nutritionists share simple, budget-friendly habits that actually stick.",
     "content": [
       "SANDBOX — Between corporate deadlines, side hustles, and social obligations, eating well often falls to the bottom of the priority list for Sandbox's 20-something workforce. The result? A cycle of vending machine snacks, midnight takeout, and the inevitable 3 PM energy crash.",
-      "Local nutritionist Dr. Amy Foster, who runs a small practice near the Downtown square, believes healthy eating doesn't require expensive meal kits or exotic ingredients. 'The biggest myth is that eating well is complicated and costly. In reality, it's about consistency, not perfection,' she says.",
-      "Foster recommends three foundational rules for busy professionals. First: always keep shelf-stable staples at home — brown rice, canned beans, oats, and frozen vegetables. 'These cost less than a single takeout meal and can form the base of five different dinners,' she explains.",
+      "Local nutritionist Dr. Amy Foster, believes healthy eating doesn't require expensive meal kits or exotic ingredients. 'The biggest myth is that eating well is complicated and costly. In reality, it's about consistency, not perfection,' she says.",
+      "Foster recommends three foundational rules for busy professionals. First: always keep shelf-stable staples at home — brown rice, canned beans, oats, and frozen vegetables. '",
       "Second: prioritize protein at breakfast. 'Skipping breakfast or eating sugary cereals sets off a blood-sugar rollercoaster. A simple scrambled egg on toast or Greek yogurt with fruit keeps you focused until lunch without the crash.'",
       "Third: hydrate before you caffeinate. 'Drink a full glass of water first thing in the morning and before every meal. Thirst is often mistaken for hunger, and it costs nothing to fix.'",
-      "The biggest obstacle, she admits, is mental. 'We're conditioned to think healthy food tastes bland. But a little olive oil, garlic, and salt can transform simple ingredients into something genuinely satisfying. You don't need culinary school — you just need ten extra minutes.'",
+      "The biggest obstacle, she admits, is mental. 'We're conditioned to think healthy food tastes bland. But a little olive oil, garlic, and salt can transform simple ingredients into something genuinely satisfying. You just need ten extra minutes.'",
       "For those who struggle with portion control, Foster suggests the 'plate method': fill half your plate with vegetables, a quarter with protein, and a quarter with whole grains. 'It's visual, it's easy, and it works regardless of what cuisine you're cooking.'",
       "Finally, she urges patience. 'Don't aim for a complete overhaul overnight. Start with one meal a day. Make that meal intentional. Once that becomes routine, build from there. Sustainable change is slow, but it's the only kind that lasts.'"
     ],
     "category": [
-      5
+      "Lifestyle"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Lifestyle",
@@ -828,11 +731,11 @@
     "content": [
       "SANDBOX — If you are walking through the Downtown commercial district this week, you might notice a vibrant group of people holding bright cardboard signs offering free, warm embraces to stressed commuters.",
       "The 'Free Hugs Sandbox' initiative was started by a group of local artists aimed at easing the seasonal depression and high anxiety levels often felt by young corporate workers during the grueling winter quarters.",
-      "Organizers state that urban loneliness peaks during this time of the year, especially for 20-somethings living away from their families for the first time in capsule apartments or studios.",
+      "Organizers state that urban loneliness peaks during this time of the year, especially for 20-somethings living away from their families for the first time.",
       "Psychology reports on LifeHacker indicate that a 10-second embrace triggers an instant release of oxytocin, providing a massive, completely free boost to a character's Mood meter when walking past the square."
     ],
     "category": [
-      5
+      "Lifestyle"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Culture",
@@ -874,7 +777,7 @@
       "   "
     ],
     "category": [
-      5
+      "Lifestyle"
     ],
     "requiredCategorySearches": 0,
     "source": "LifeHacker Local",

@@ -5,15 +5,21 @@ using QFramework;
 
 namespace QFramework.Example
 {
-	// Generate Id:93abd0e2-c653-4313-82e7-f78e29fdb12b
+	// Generate Id:aca65f87-9812-4ca9-9c25-175d0a99a8cb
 	public partial class UIEndPanel
 	{
 		public const string Name = "UIEndPanel";
 		
 		[SerializeField]
-		public UnityEngine.UI.Image Gallery;
+		public UnityEngine.RectTransform End;
 		[SerializeField]
-		public TMPro.TextMeshProUGUI Endroll;
+		public RectTransform Endroll;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI PlayerName;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI Init;
+		[SerializeField]
+		public TMPro.TextMeshProUGUI Farewell;
 		[SerializeField]
 		public UnityEngine.UI.Button BackBtn;
 		
@@ -21,8 +27,11 @@ namespace QFramework.Example
 		
 		protected override void ClearUIComponents()
 		{
-			Gallery = null;
+			End = null;
 			Endroll = null;
+			PlayerName = null;
+			Init = null;
+			Farewell = null;
 			BackBtn = null;
 			
 			mData = null;

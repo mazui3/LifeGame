@@ -18,10 +18,10 @@ public class BuildingCrowdEditor : Editor
     private void ReloadTable()
     {
         _idToName = new Dictionary<int, string>();
-        var text = Resources.Load<TextAsset>("Tables/Datapause/table_tbcrowd");
+        var text = Resources.Load<TextAsset>("Tables/Data/table_tbcrowd");
         if (text == null)
         {
-            Debug.LogWarning("[BuildingCrowdEditor] 读不到crowd表(Resources/Tables/Datapause/table_tbcrowd)");
+            Debug.LogWarning("[BuildingCrowdEditor] 读不到crowd表(Resources/Tables/Data/table_tbcrowd)");
             return;
         }
 
