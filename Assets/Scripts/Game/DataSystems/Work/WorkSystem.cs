@@ -31,6 +31,31 @@ public class WorkSystem : DataSystems
     // MoneySystem 算日薪时乘上它。只按完整年数涨，未满一年的零头不涨。
     public float SalaryMultiplier => Mathf.Pow(1f + CurrentAnnualRaiseRate, YearsWorked);
 
+    // 辞职(building 办公楼发邮件给老板)：摘掉 Employed 状态；
+    // 若玩家不是全日制学生，转成 Neet —— 之后 EnsureDefaultSchedules 会按 Neet 预设日程每月自动排满"全职炒股"(schedule19)。
+    // 已经不在职就什么都不做(幂等)。状态的落盘/通知在 PlayerModel.AddStatus/RemoveStatus 里。
+    public void QuitJob()
+    {
+        var player = this.GetModel<PlayerModel>();
+        if (!player.HasStatus(PlayerStatus.Employed)) return;
+
+        player.RemoveStatus(PlayerStatus.Employed);
+        if (!player.HasStatus(PlayerStatus.FullTimeStudent))
+            player.AddStatus(PlayerStatus.Neet);
+    }
+
+    // 复职(building 办公楼遇到以前的老板，诚恳请求回去上班)：摘掉 Neet，重新成为 Employed，
+    // 之后 EnsureDefaultSchedules 会按 Employed 预设日程恢复每月排班上班(DefaultWork)。
+    // 与 QuitJob 互为逆操作；不是 Neet(还在职/全日制学生)就什么都不做(幂等)。
+    public void ReturnToJob()
+    {
+        var player = this.GetModel<PlayerModel>();
+        if (!player.HasStatus(PlayerStatus.Neet)) return;
+
+        player.RemoveStatus(PlayerStatus.Neet);
+        player.AddStatus(PlayerStatus.Employed);
+    }
+
     // 月结算入口：每次 monthly summary 结算时调用一次。
     // 玩家当前还是在职(Employed)状态就把工作月数 +1，满12个月自然进位成多一年工龄。
     public void AccumulateWorkMonth()

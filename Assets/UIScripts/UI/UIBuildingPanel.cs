@@ -197,6 +197,13 @@ namespace QFramework.Example
 			// NightSchool日程(preCondition=GameCondition.UnlockNightSchool=20)随即通过解锁判定
 			var school = this.GetSystem<SchoolSystem>();
 			story.BindExternalFunction("unlockNightSchool", () => school.UnlockNightSchool());
+
+			// 办公楼(building)：发邮件辞职，摘掉Employed，非全日制学生转Neet，
+			// 之后EnsureDefaultSchedules按Neet预设日程每月自动排满全职炒股(schedule19)
+			var work = this.GetSystem<WorkSystem>();
+			story.BindExternalFunction("quitJob", () => work.QuitJob());
+			// 办公楼(building)：向老板求复职，摘掉Neet重新Employed(辞职的逆操作)
+			story.BindExternalFunction("rejoinJob", () => work.ReturnToJob());
 		}
 
 		// 把游戏里的实时数值推进 ink 变量，供 {schoolDebt} 这类内联显示/条件使用。
@@ -225,6 +232,11 @@ namespace QFramework.Example
 			if (_story.variablesState.GlobalVariableExistsWithName("isEmployed"))
 				_story.variablesState["isEmployed"] =
 					this.GetModel<PlayerModel>().HasStatus(PlayerStatus.Employed);
+
+			// isNeet 供building"向老板求复职"选项的显示判定(辞职后才出现)
+			if (_story.variablesState.GlobalVariableExistsWithName("isNeet"))
+				_story.variablesState["isNeet"] =
+					this.GetModel<PlayerModel>().HasStatus(PlayerStatus.Neet);
 
 			// nightSchoolUnlocked 供university隐藏已报名后的"Apply for night school"选项(跨次进门也生效)
 			if (_story.variablesState.GlobalVariableExistsWithName("nightSchoolUnlocked"))

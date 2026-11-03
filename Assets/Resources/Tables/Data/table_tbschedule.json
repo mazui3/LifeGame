@@ -318,5 +318,49 @@
       1
     ],
     "Icon": "Sprites/Icons/SmallIcon_Movie"
+  },
+  {
+    "id": 18,
+    "name": "Investment",
+    "scheduleCategory": 3,
+    "summaryCategory": 6,
+    "preCondition": [
+      0
+    ],
+    "isLocked": false,
+    "preConditionParam": [],
+    "timeCondition": [
+      0
+    ],
+    "timeCost": 1,
+    "EventId": [
+      16
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_Movie"
+  },
+  {
+    "id": 19,
+    "name": "DefaultInvestment",
+    "scheduleCategory": 3,
+    "summaryCategory": 6,
+    "preCondition": [
+      99
+    ],
+    "isLocked": true,
+    "preConditionParam": [],
+    "timeCondition": [
+      2
+    ],
+    "timeCost": 2,
+    "EventId": [
+      16
+    ],
+    "triggerRate": [
+      1
+    ],
+    "Icon": "Sprites/Icons/SmallIcon_Movie"
   }
 ]

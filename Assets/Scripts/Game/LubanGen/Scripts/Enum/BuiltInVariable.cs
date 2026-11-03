@@ -22,6 +22,8 @@ namespace cfg.Enum
         /// major表中直接决定
         /// </summary>
         TuitionDebt = 2,
+        CashWinningPercentage = 3,
+        CashLosingPercentage = 4,
     }
 
 } 

@@ -42,6 +42,17 @@ namespace QFramework.Example
 
 		private ScheduleType _currentCategory;
 
+#if UNITY_EDITOR
+		// ---- 作弊(仅编辑器)：面板打开时连敲 C C C，把当前显示月份所有空闲时段塞满 CityWalk ----
+		// KeyCode.C 判的是物理按键，大小写/Shift/CapsLock 都不影响，CCC 或 ccc 都认。
+		private const int CityWalkScheduleId = 8;        // TbSchedule 里 CityWalk 的主键
+		private const KeyCode CheatKey = KeyCode.C;
+		private const int CheatKeyRepeat = 3;            // 连敲几次触发
+		private const float CheatKeyResetSeconds = 1f;   // 相邻两次间隔超过这个秒数就重新计数
+		private int _cheatKeyCount;
+		private float _lastCheatKeyTime;
+#endif
+
 		protected override void OnInit(IUIData uiData = null)
 		{
 			mData = uiData as UICalendarPanelData ?? new UICalendarPanelData();
@@ -264,6 +275,57 @@ namespace QFramework.Example
 			if (_displayMonth > 12) { _displayMonth = 1; _displayYear++; }
 			RefreshView();
 		}
-		
+
+#if UNITY_EDITOR
+		// 作弊快捷键：面板打开(Update只在物体激活时跑)时连敲 CheatKeyRepeat 次 C
+		// (相邻间隔不超过 CheatKeyResetSeconds)即触发——把当前月空闲时段塞满 CityWalk。
+		private void Update()
+		{
+			if (!Input.GetKeyDown(CheatKey)) return;
+
+			if (Time.unscaledTime - _lastCheatKeyTime > CheatKeyResetSeconds) _cheatKeyCount = 0;
+			_lastCheatKeyTime = Time.unscaledTime;
+			_cheatKeyCount++;
+
+			if (_cheatKeyCount >= CheatKeyRepeat)
+			{
+				_cheatKeyCount = 0;
+				CheatFillFreeSlotsWithCityWalk();
+			}
+		}
+
+		// 把当前显示月份每一天的空闲时段全部塞满 CityWalk，再刷新日历视觉。
+		// 复用 TryPlaceSchedule(内部查时段容量 MaxTimePerDay 和时间条件)：每天循环放到放不下为止。
+		// CityWalk 的 timeCondition 是 Everyday，所以只会被"当天时段已满"挡住，正好填满空闲格。
+		private void CheatFillFreeSlotsWithCityWalk()
+		{
+			var cfg = TableManager.Instance.Tables.TbSchedule.GetOrDefault(CityWalkScheduleId);
+			if (cfg == null)
+			{
+				Debug.LogError($"[作弊] TbSchedule 里找不到 CityWalk(id={CityWalkScheduleId})");
+				return;
+			}
+
+			var scheduleSystem = this.GetSystem<ScheduleSystem>();
+			int daysInMonth = DateTime.DaysInMonth(_displayYear, _displayMonth);
+			int placed = 0;
+			for (int day = 1; day <= daysInMonth; day++)
+			{
+				// 每天最多放 MaxTimePerDay 个(CityWalk timeCost=1)，放到 TryPlaceSchedule 因容量不足返回 false 为止；
+				// 用 MaxTimePerDay 当硬上限兜底，杜绝任何意外的死循环
+				for (int guard = 0; guard < ScheduleSystem.MaxTimePerDay; guard++)
+				{
+					if (!scheduleSystem.TryPlaceSchedule(cfg, _displayYear, _displayMonth, day, "作弊:CityWalk填满", out _))
+						break;
+					placed++;
+				}
+			}
+
+			Debug.Log($"[作弊] {_displayYear}-{_displayMonth} 塞入 {placed} 个 CityWalk，已填满所有空闲时段");
+			SfxPlayer.Play("Sound/SFX/click3");
+			RefreshView(); // 从Model重读本月数据重新Render，格子立刻亮起来
+		}
+#endif
+
 	}
 }

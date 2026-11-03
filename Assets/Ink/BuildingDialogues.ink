@@ -30,6 +30,7 @@ VAR isEmployed = false
 //   nightSchoolUnlocked=已报名(由 C# 从 SchoolModel.UnlockNightSchool 写入)，已报名就不再出现"报名"选项
 VAR nightSchoolAsked = false
 VAR nightSchoolUnlocked = false
+VAR isNeet = false
 
 EXTERNAL keywordCount(key)
 EXTERNAL categoryCount(cat)
@@ -47,6 +48,10 @@ EXTERNAL checkLottery()
 EXTERNAL unlockDowntown()
 // 大学：报名夜校后置 SchoolModel.UnlockNightSchool，NightSchool 日程(preCondition=UnlockNightSchool)随即解锁
 EXTERNAL unlockNightSchool()
+// 办公楼：发邮件辞职，摘掉Employed；非全日制学生转Neet(之后默认天天炒股)
+EXTERNAL quitJob()
+// 办公楼：向老板求复职，摘掉Neet重新Employed(辞职的逆操作)
+EXTERNAL rejoinJob()
 
 // ---- fallback(仅编辑器预览用，运行时被 C# 绑定覆盖) ----
 === function keywordCount(key) ===
@@ -70,6 +75,10 @@ EXTERNAL unlockNightSchool()
 === function unlockDowntown() ===
 ~ return
 === function unlockNightSchool() ===
+~ return
+=== function quitJob() ===
+~ return
+=== function rejoinJob() ===
 ~ return
 
 
@@ -348,7 +357,25 @@ A tired old office building, with a little café corner off to the side.
 - else:
     You don't work here. Honestly, there's nothing about this place worth missing.
 }
++   { isEmployed } [Email your boss to resign] -> building_resign
++   { isNeet } [Ask your old boss about coming back] -> building_rejoin
 +   [Leave] -> building_leave
+
+= building_resign
+// 辞职：摘掉Employed，非全日制学生转Neet(之后默认天天炒股)。见WorkSystem.QuitJob
+~ quitJob()
+You open your laptop and type a short resignation email. For a long moment the cursor just hovers over Send.
+Then you click it.
+That's it — no more paycheck. From next month, your days are your own.
+-> building_leave
+
+= building_rejoin
+// 复职：摘掉Neet，重新成为Employed(之后默认日程恢复上班)。见WorkSystem.ReturnToJob
+~ rejoinJob()
+You run into your old boss by the café corner. Hat in hand, you ask — honestly, no excuses — whether there's any chance of coming back.
+They study you for a moment, then give a small nod. "We could use the help. Start next month?"
+From next month, you're back on the payroll.
+-> building_leave
 
 = building_leave
 (You head back out.)

@@ -38,5 +38,25 @@
         "yearly": []
       }
     ]
+  },
+  {
+    "id": 3,
+    "defaultSchedules": [
+      {
+        "scheduleId": 19,
+        "daily": [
+          -1
+        ],
+        "weekly": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "monthly": [],
+        "yearly": []
+      }
+    ]
   }
 ]

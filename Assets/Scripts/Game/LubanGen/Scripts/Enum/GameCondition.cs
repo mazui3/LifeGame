@@ -55,6 +55,7 @@ namespace cfg.Enum
         /// 跟BackToSchool不同，BackToSchool是全日制学生
         /// </summary>
         UnlockNightSchool = 20,
+        IsNeet = 21,
         AlwaysFalse = 99,
     }
 

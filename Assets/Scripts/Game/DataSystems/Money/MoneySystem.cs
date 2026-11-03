@@ -73,7 +73,20 @@ public class MoneySystem : DataSystems
             () => CalculateSalary());
         systemDataSystem.RegisterVariable(BuiltInVariable.TuitionDebt,
             () => CurrentSchoolDebt);
+
+        // 全职炒股(event16 Investment)的得失：按"当前现金的百分比"算，故做成变量在结算时实时取。
+        // 月结算是一笔笔应用的(GameEventSystem.ApplyEventOutcome)，每笔都重读当前现金 => 天然复利。
+        // 亏损必须返回负数：ApplySystemData 是"加 delta"，正数会变成加钱。
+        systemDataSystem.RegisterVariable(BuiltInVariable.CashWinningPercentage,
+            () =>  Mathf.RoundToInt(this.GetModel<MoneyModel>().CashAmount.Value * StockWinPct));
+        systemDataSystem.RegisterVariable(BuiltInVariable.CashLosingPercentage,
+            () => -Mathf.RoundToInt(this.GetModel<MoneyModel>().CashAmount.Value * StockLosePct));
     }
+
+    // 炒股单笔得失比例(占当前现金)。p=0.75成功 => 期望为正、几何增长也为正，但方差大、大起大落。
+    // 想更快达成100M现金目标就调高 StockWinPct；想更稳就缩小两者差距。
+    private const float StockWinPct = 0.30f;   // 成功：+30% 当前现金
+    private const float StockLosePct = 0.50f;  // 失败：-50% 当前现金
 
     private int CalculateSalary()
     {

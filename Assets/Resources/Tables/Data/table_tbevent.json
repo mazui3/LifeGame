@@ -605,5 +605,54 @@
     "showBackground": "Sprites/Background_Cinema",
     "showCharSuccess": "Sprites/Char05_WatchingMovie",
     "showCharFailure": "Sprites/Char05_WatchingMovie"
+  },
+  {
+    "id": 16,
+    "name": "Investment",
+    "preCondition": [
+      0
+    ],
+    "preConditionParam": [],
+    "successCondition": [
+      0
+    ],
+    "successConditionParam": [],
+    "SuccessRate": 0.75,
+    "timeCondition": [
+      0
+    ],
+    "cost": [
+      {
+        "type": 2,
+        "target": 0,
+        "amount": -5,
+        "variable": 0
+      },
+      {
+        "type": 4,
+        "target": 0,
+        "amount": 5,
+        "variable": 0
+      }
+    ],
+    "earn": [
+      {
+        "type": 1,
+        "target": 0,
+        "amount": 0,
+        "variable": 3
+      }
+    ],
+    "damage": [
+      {
+        "type": 1,
+        "target": 0,
+        "amount": 0,
+        "variable": 4
+      }
+    ],
+    "showBackground": "Sprites/TestBackground",
+    "showCharSuccess": "Sprites/TestCharacter",
+    "showCharFailure": "Sprites/TestCharacter"
   }
 ]

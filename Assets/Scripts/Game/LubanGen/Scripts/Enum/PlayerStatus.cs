@@ -16,6 +16,7 @@ namespace cfg.Enum
         Testing = 0,
         Employed = 1,
         FullTimeStudent = 2,
+        Neet = 3,
     }
 
 } 

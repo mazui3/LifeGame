@@ -18,6 +18,7 @@ namespace cfg.Enum
         Workout = 3,
         Housework = 4,
         Chill = 5,
+        Investment = 6,
     }
 
 } 

@@ -31206,13 +31206,59 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2650609006520710547, guid: 0fd4cbe0f34706d44a4c0adf2c9f07ab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5190430753678506202}
+    - targetCorrespondingSourceObject: {fileID: 2650609006520710547, guid: 0fd4cbe0f34706d44a4c0adf2c9f07ab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 110353633069805485}
   m_SourcePrefab: {fileID: 100100000, guid: 0fd4cbe0f34706d44a4c0adf2c9f07ab, type: 3}
 --- !u!4 &4421328764835901781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8395178412432223883, guid: 0fd4cbe0f34706d44a4c0adf2c9f07ab, type: 3}
   m_PrefabInstance: {fileID: 5321598204696747998}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &7859563679469038157 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2650609006520710547, guid: 0fd4cbe0f34706d44a4c0adf2c9f07ab, type: 3}
+  m_PrefabInstance: {fileID: 5321598204696747998}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5190430753678506202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7859563679469038157}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfd546b1d6c40a54297dd48024495aab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buildingId: 9
+  promptAnchor: {fileID: 0}
+--- !u!65 &110353633069805485
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7859563679469038157}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 17, y: 41.035442, z: 20.33152}
+  m_Center: {x: -2.6860065e-13, y: 20.517687, z: 3.665759}
 --- !u!1001 &5344726200650270249
 PrefabInstance:
   m_ObjectHideFlags: 0
