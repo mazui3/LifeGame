@@ -325,7 +325,7 @@
     "scheduleCategory": 3,
     "summaryCategory": 6,
     "preCondition": [
-      0
+      99
     ],
     "isLocked": false,
     "preConditionParam": [],

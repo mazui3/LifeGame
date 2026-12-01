@@ -557,9 +557,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e33856ff105de1241b8b0881c5324df3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  yearPrefab: {fileID: 4426149742059390026, guid: 2c64ef0e441b853459ad9295ced9d807, type: 3}
   yearlyRecordPrefab: {fileID: 4426149742059390026, guid: bc2f38f9f68ece84fb61e4d00e36f1a6, type: 3}
   goalChangePrefab: {fileID: 8661625406060423495, guid: 6a9c10bda8debc242a9561bd993e0fd2, type: 3}
-  scrollDuration: 55
+  scrollSpeed: 100
   endFadeDuration: 1
   goalIntro: {fileID: 784030788259459199}
   goalIntroText: {fileID: 2883920312703548040}

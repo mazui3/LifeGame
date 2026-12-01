@@ -15,12 +15,14 @@ namespace QFramework.Example
 	}
 	public partial class UIEndPanel : UIPanel, IController
 	{
-		// 动态生成的两种credits条目（拖对应prefab：EndingYearlyContent.prefab / EndingGoal.prefab）。
+		// 动态生成的岁数、年度内容和目标变更条目。
 		// 它们根上就是一个TMP_Text，实例化后取其文本填内容。
+		[SerializeField] private GameObject yearPrefab;
 		[SerializeField] private GameObject yearlyRecordPrefab;
 		[SerializeField] private GameObject goalChangePrefab;
 
-		[SerializeField] private float scrollDuration = 25f; // 整卷从下往上滚完的时长
+		[SerializeField, Min(0.01f), Tooltip("字幕滚动速度（UI单位/秒），数值越大滚动越快")]
+		private float scrollSpeed = 100f;
 		[SerializeField] private float endFadeDuration = 1f; // 滚完后End淡入时长
 
 		// 开场"goal"画面：先停留几秒再淡出，然后才开始滚字幕
@@ -60,7 +62,7 @@ namespace QFramework.Example
 		{
 		}
 
-		// 物体激活后再构建+滚动：填PlayerName/Init，按时间交错插入年份/改目标条目，
+		// 物体激活后再构建+滚动：填PlayerName/Init，按年份插入岁数/改目标/年度内容，
 		// 强制重排拿到内容高度，整卷从下往上滚，滚完reveal End。
 		protected override void OnShow()
 		{
@@ -92,7 +94,11 @@ namespace QFramework.Example
 			// 清掉上一次生成的条目（面板被复用时）
 			foreach (var row in _spawnedRows)
 			{
-				if (row != null) Destroy(row);
+				if (row != null)
+				{
+					row.SetActive(false); // Destroy延迟到帧末，先退出布局，避免重复打开时量到旧内容。
+					Destroy(row);
+				}
 			}
 			_spawnedRows.Clear();
 
@@ -103,40 +109,62 @@ namespace QFramework.Example
 			var lifeGoal = tables.TbLifeGoal.GetOrDefault(player.LifeGoalId.Value);
 			Init.text = $"Init Goal\n{(lifeGoal != null ? lifeGoal.Name : "")}";
 
-			// 中间按时间顺序交错：每年总结 + 每次改目标。用sortKey排：
-			// 同年里改目标(发生在年中)排在该年总结(年末定稿)之前
+			// 按岁数分组：年份标题 → 当年所有目标变更 → 一份年度内容。
 			int birthYear = LoadingSystem.PlayerBirthYear;
-			var entries = new List<(long sortKey, bool isGoal, string text)>();
+			int initialAge = GameDate.YearOf(LoadingSystem.DefaultStartDate) - birthYear;
+			var summaries = new SortedDictionary<int, Dictionary<int, int>>();
 
 			foreach (var yr in player.YearlyRecords)
 			{
-				long key = ((long)(birthYear + yr.Age) * 10000 + 1231) * 10 + 1;
-				entries.Add((key, false, BuildYearlyText(yr.Age, yr.Days)));
+				AddYearSummary(summaries, yr.Age, yr.Days);
 			}
 
-			// 当前这一(半)年还没到12月、没被FinalizeYear定稿，手动补成最后一条
+			// 尚未定稿的当前年也参与分组；年末刚翻年且没有内容时，不额外显示空白下一年。
 			if (player.CurrentYearSummary.Count > 0)
 			{
 				int currentAge = GameDate.YearOf(player.Today.Value) - birthYear;
-				long key = (long)player.Today.Value * 10 + 1;
-				entries.Add((key, false, BuildYearlyText(currentAge, player.CurrentYearSummary)));
+				AddYearSummary(summaries, currentAge, player.CurrentYearSummary);
 			}
 
-			foreach (var gc in player.GoalChanges)
-			{
-				entries.Add(((long)gc.DateKey * 10, true, BuildGoalText(gc.GoalId)));
-			}
+			var goalsByAge = player.GoalChanges
+				.OrderBy(gc => gc.DateKey)
+				.ToLookup(gc => GameDate.YearOf(gc.DateKey) - birthYear);
+			var ages = summaries.Keys.Concat(goalsByAge.Select(group => group.Key))
+				.Append(initialAge).Distinct().OrderBy(age => age);
 
-			entries.Sort((a, b) => a.sortKey.CompareTo(b.sortKey));
-
-			foreach (var e in entries)
+			foreach (int age in ages)
 			{
-				SpawnRow(e.isGoal ? goalChangePrefab : yearlyRecordPrefab, e.text);
+				// Init Goal保留在所有年份之前，各年的条目依次插在Farewell前。
+				SpawnRow(yearPrefab, age.ToString());
+				foreach (var gc in goalsByAge[age])
+				{
+					SpawnRow(goalChangePrefab, BuildGoalText(gc.GoalId));
+				}
+				if (summaries.TryGetValue(age, out var days))
+				{
+					string text = BuildYearlyText(days);
+					if (!string.IsNullOrEmpty(text)) SpawnRow(yearlyRecordPrefab, text);
+				}
 			}
 		}
 
-		// 年份条目：岁数 换行 "各summaryCategory X days"（按枚举值顺序，天数>0才列）
-		private static string BuildYearlyText(int age, IReadOnlyDictionary<int, int> days)
+		private static void AddYearSummary(SortedDictionary<int, Dictionary<int, int>> summaries,
+			int age, IReadOnlyDictionary<int, int> days)
+		{
+			if (!summaries.TryGetValue(age, out var summary))
+			{
+				summary = new Dictionary<int, int>();
+				summaries.Add(age, summary);
+			}
+			foreach (var entry in days)
+			{
+				summary.TryGetValue(entry.Key, out int count);
+				summary[entry.Key] = count + entry.Value;
+			}
+		}
+
+		// 年度内容只显示各summaryCategory的天数，岁数由独立的EndingYear显示。
+		private static string BuildYearlyText(IReadOnlyDictionary<int, int> days)
 		{
 			var parts = new List<string>();
 			foreach (var key in days.Keys.OrderBy(k => k))
@@ -145,7 +173,7 @@ namespace QFramework.Example
 				if (d <= 0) continue;
 				parts.Add($"{(ScheduleSummaryType)key} {d} days");
 			}
-			return $"{age}\n{string.Join(", ", parts)}";
+			return string.Join(", ", parts);
 		}
 
 		// 改目标条目：和prefab占位文案同款 "Goal changed!\n<新目标名>"
@@ -155,12 +183,12 @@ namespace QFramework.Example
 			return $"Goal changed!\n{(goal != null ? goal.Name : $"Goal {goalId}")}";
 		}
 
-		// 生成一条并插到Farewell之前（SetSiblingIndex到Farewell当前位置=顶到它前头，Farewell顺延下移）
+		// 生成一条并插到Farewell之前，保留Init Goal在所有动态条目之前。
 		private void SpawnRow(GameObject prefab, string text)
 		{
 			if (prefab == null)
 			{
-				Debug.LogError("[UIEndPanel] 没指定credits条目prefab（yearlyRecordPrefab/goalChangePrefab），请在Inspector里拖上");
+				Debug.LogError("[UIEndPanel] 没指定credits条目prefab（yearPrefab/yearlyRecordPrefab/goalChangePrefab），请在Inspector里拖上");
 				return;
 			}
 
@@ -206,6 +234,8 @@ namespace QFramework.Example
 		// 整卷从屏幕下方匀速升到全部移出上沿，滚完淡入End
 		private void StartRoll()
 		{
+			float distance = Mathf.Abs(_rollEndY - Endroll.anchoredPosition.y);
+			float scrollDuration = distance / Mathf.Max(0.01f, scrollSpeed);
 			Endroll.DOAnchorPosY(_rollEndY, scrollDuration)
 				.SetEase(Ease.Linear)
 				.SetLink(gameObject)

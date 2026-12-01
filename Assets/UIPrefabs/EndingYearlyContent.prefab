@@ -67,10 +67,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '25
-
-    Working 200 days, Fitting 100 days, Housework 100 days, Investment
-    200 days'
+  m_text: Working 200 days, Fitting 100 days, Housework 100 days, Investment 200
+    days
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 531b22d952239cc44984caab90b75c60, type: 2}
   m_sharedMaterial: {fileID: -3909443771900483648, guid: 531b22d952239cc44984caab90b75c60, type: 2}
